@@ -1,0 +1,1467 @@
+<!doctype html>
+<html lang="az">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Career Arena · Admin və Məktəb Paneli</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+:root{--font-sans:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--font-mono:'JetBrains Mono',ui-monospace,monospace;
+--brand:#0f7b5f;--brand-700:#0c6450;--brand-soft:#eaf4ef;--brand-200:#bfe0d3;--brand-fg:#0f7b5f;--gold:#d9a53a;--gold-deep:#a97a16;
+--sage-bg:#e3f2e9;--sage-fg:#25613f;--sage-bd:#c5e3d1;--amber-bg:#fbf1d6;--amber-fg:#855810;--amber-bd:#f1dca0;--red-bg:#fbe7e5;--red-fg:#b42318;--red-bd:#f2c4bf;
+--canvas:#f6f5f0;--surface:#fff;--inset:#faf9f6;--nav:rgba(255,255,255,.9);--border:#e8e6df;--border-soft:#f0eee8;--ink:#16211c;--muted:#6b7570;
+--shadow-calm:0 1px 2px rgba(22,33,28,.04);--shadow-lg:0 18px 48px rgba(22,33,28,.16)}
+.dark{--brand-fg:#6fd3b6;--brand-soft:#12261f;--brand-200:#1d4034;--sage-bg:#13261c;--sage-fg:#8ccaa6;--sage-bd:#23473a;--amber-bg:#2c220c;--amber-fg:#f0c75e;--amber-bd:#5a4413;--red-bg:#2e1513;--red-fg:#f5a49c;--red-bd:#6a2a25;
+--canvas:#0d1411;--surface:#141d19;--inset:#101814;--nav:rgba(13,20,17,.88);--border:#223029;--border-soft:#1a2621;--ink:#e8eeea;--muted:#8d9a93;--shadow-lg:0 18px 48px rgba(0,0,0,.55);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font-sans);font-size:14px;background:var(--canvas);color:var(--ink);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+h1{letter-spacing:-.02em}.mono{font-family:var(--font-mono);font-size:.92em}
+button,select,input,textarea{font-family:inherit}button:not(:disabled){cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
+.topbar{position:sticky;top:0;z-index:40;background:var(--nav);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.topbar-inner{max-width:1440px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand-wrap{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.logo-box{width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;position:relative}
+.logo-box::after{content:"";position:absolute;right:-2px;bottom:-2px;width:9px;height:9px;border-radius:50%;background:var(--gold);border:2px solid var(--canvas)}
+.badge-brand{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:var(--brand-soft);color:var(--brand-fg);padding:2px 7px;border-radius:5px}
+.theme-pill{display:inline-flex;padding:2px;border-radius:9px;border:1px solid var(--border)}
+.theme-btn{width:28px;height:28px;border-radius:7px;border:0;background:transparent;color:var(--muted);display:flex;align-items:center;justify-content:center}
+.theme-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.theme-btn.active{background:var(--brand-soft);color:var(--brand-fg)}
+.btn{height:36px;padding:0 14px;border-radius:9px;font-size:13px;font-weight:600;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .12s,border-color .12s;text-decoration:none;white-space:nowrap}
+.btn-brand,.btn-sage{background:var(--brand);color:#fff}.btn-brand:hover:not(:disabled),.btn-sage:hover:not(:disabled){background:var(--brand-700)}
+.btn-gold{background:transparent;color:var(--gold-deep);border-color:var(--gold)}.btn-gold:hover:not(:disabled){background:rgba(217,165,58,.12)}
+.dark .btn-gold{color:var(--gold)}
+.btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--border)}.btn-ghost:hover:not(:disabled){background:var(--inset);border-color:var(--muted)}
+.btn-soft{background:var(--brand-soft);color:var(--brand-fg)}.btn-soft:hover:not(:disabled){background:var(--brand-200)}
+.btn-danger{background:transparent;color:var(--red-fg);border-color:var(--red-bd)}.btn-danger:hover:not(:disabled){background:var(--red-bg)}
+.btn-sm{height:28px;padding:0 10px;border-radius:7px;font-size:12px}
+.sec-banner{background:var(--amber-bg);color:var(--amber-fg);border-bottom:1px solid var(--amber-bd);font-size:13px;font-weight:600}
+.sec-banner-inner{max-width:1440px;margin:0 auto;padding:8px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.input,.select,.textarea{width:100%;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--ink);padding:0 12px;font-size:13px;outline:none;transition:border-color .12s,box-shadow .12s}
+.input,.select{height:38px}.textarea{padding:9px 12px;resize:vertical}
+.input:focus,.select:focus,.textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(15,123,95,.14)}
+.field-label{display:block;font-size:12px;font-weight:600;margin-bottom:5px;color:var(--muted)}
+.login-shell{min-height:calc(100vh - 60px);display:flex;align-items:center;justify-content:center;padding:28px 16px}
+.login-card{width:100%;max-width:880px;display:grid;grid-template-columns:2fr 3fr;border-radius:18px;overflow:hidden;border:1px solid var(--border);background:var(--surface)}
+.login-aside{background:var(--brand);color:#fff;padding:34px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.login-aside .badge-brand{background:rgba(255,255,255,.16);color:#fff}.login-aside ul,.login-aside p,.login-aside li{color:rgba(255,255,255,.82)!important}
+.login-main{padding:40px 42px;display:flex;flex-direction:column;justify-content:center}
+.layout{max-width:1440px;margin:0 auto;padding:24px;display:grid;grid-template-columns:240px 1fr;gap:24px}
+.sidebar{background:transparent;padding:0;height:fit-content;position:sticky;top:84px}
+.nav-btn{width:100%;display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:9px;border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:600;margin-bottom:2px;text-align:left;transition:background .12s,color .12s}
+.nav-btn:hover{background:var(--surface);color:var(--ink)}.nav-btn.active{background:var(--surface);color:var(--brand-fg);box-shadow:inset 3px 0 0 var(--brand),0 0 0 1px var(--border)}
+.nav-count{font-size:11px;padding:1px 7px;border-radius:999px;background:var(--border-soft);color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi-val{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:6px 0 2px}
+.sub-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bar-track{height:6px;border-radius:999px;background:var(--border-soft);overflow:hidden}.bar-fill{height:100%;border-radius:999px;background:var(--brand)}.bar-fill.danger{background:#d92d20}
+.table-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--border);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:10px 14px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:12px 14px;border-bottom:1px solid var(--border-soft);vertical-align:middle}tr:last-child td{border-bottom:0}tbody tr:hover{background:var(--inset)}
+.pill{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid transparent;white-space:nowrap}
+.pill-ok{background:var(--sage-bg);color:var(--sage-fg);border-color:var(--sage-bd)}.pill-warn{background:var(--amber-bg);color:var(--amber-fg);border-color:var(--amber-bd)}
+.pill-bad{background:var(--red-bg);color:var(--red-fg);border-color:var(--red-bd)}.pill-muted{background:var(--inset);color:var(--muted);border-color:var(--border)}
+.empty-state{padding:40px 20px;text-align:center;color:var(--muted)}
+.modal-bg{position:fixed;inset:0;z-index:60;background:rgba(10,18,14,.5);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-box{width:100%;max-width:640px;max-height:90vh;overflow-y:auto;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;box-shadow:var(--shadow-lg)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.toast{position:fixed;bottom:20px;right:20px;z-index:70;padding:10px 16px;border-radius:10px;background:var(--ink);color:var(--surface);font-size:13px;font-weight:600;box-shadow:var(--shadow-lg)}
+.toast.err{background:var(--red-fg);color:#fff}
+.hidden{display:none!important}.flex-between{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.actions-row{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+.row-new{background:var(--brand-soft)}
+.audit-item{display:grid;grid-template-columns:140px 170px 130px 1fr;gap:12px;padding:10px 16px;border-bottom:1px solid var(--border-soft);font-size:12.5px;align-items:center}
+@media(max-width:980px){.login-card,.layout{grid-template-columns:1fr}.login-aside{display:none}.layout{padding:16px}
+.sidebar{position:static}#sb-nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:4px}.nav-btn{width:auto;white-space:nowrap;gap:8px;margin:0}
+.kpi-grid{grid-template-columns:repeat(2,1fr)}.sub-grid,.grid-2,.grid-3{grid-template-columns:1fr}.audit-item{grid-template-columns:1fr;gap:3px}.login-main{padding:28px 22px}}
+</style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="https://careerarena.dpdns.org/" target="_blank" rel="noopener noreferrer" class="brand-wrap">
+          <div class="logo-box">CA</div>
+          <div>
+            <div style="display: flex; align-items: center; gap: 6px">
+              <strong style="font-size: 16px; letter-spacing: -0.02em">Career Arena</strong>
+              <span id="role-badge-top" class="badge-brand">Admin</span>
+            </div>
+            <div id="org-subtitle-top" style="font-size: 11.5px; color: var(--muted)">İdarəetmə paneli</div>
+          </div>
+        </a>
+        <div style="display: flex; align-items: center; gap: 10px">
+          <div class="theme-pill" role="group" aria-label="Rəng rejimi">
+            <button id="btn-light" type="button" class="theme-btn active" title="İşıqlı rejim"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+            <button id="btn-dark" type="button" class="theme-btn" title="Qaranlıq rejim"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+          </div>
+          <button id="btn-logout" type="button" class="btn btn-ghost btn-sm hidden">Çıxış</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- İLKİN ŞİFRƏ XƏBƏRDARLIQ ZOLAĞI -->
+    <div id="default-pass-banner" class="sec-banner hidden">
+      <div class="sec-banner-inner">
+        <span>Hesabınız hələ ilkin şifrədən istifadə edir. Zəhmət olmasa dəyişin.</span>
+        <button type="button" class="btn btn-brand btn-sm" data-tab="security">İndi şifrəni dəyiş</button>
+      </div>
+    </div>
+
+    <!-- GİRİŞ EKRANI -->
+    <main id="view-login" class="login-shell">
+      <div class="login-card">
+        <aside class="login-aside">
+          <div>
+            <span class="badge-brand" style="display: inline-block; margin-bottom: 16px">Yalnız icazəli giriş</span>
+            <h2 style="margin: 0 0 14px; font-size: 27px; line-height: 1.22; font-weight: 800">
+              Career Arena İdarəetmə Paneli
+            </h2>
+            <ul style="margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.75; color: var(--muted)">
+              <li>Yalnız Baş Adminin təyin etdiyi adminlər, məktəblər və kurslar daxil ola bilər.</li>
+              <li>Hər dəyişiklik kimin tərəfindən edildiyi ilə jurnalda saxlanılır.</li>
+              <li>Məktəb və kurslar yalnız öz şagirdlərini, valideyn nömrələrini və WhatsApp hesabatlarını görür.</li>
+            </ul>
+          </div>
+          <p style="margin: 0; font-size: 12px; color: var(--muted)">
+            careerarena.dpdns.org
+          </p>
+        </aside>
+        <section class="login-main">
+          <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--brand-fg)">
+            Admin · Məktəb · Kurs girişi
+          </div>
+          <h1 style="margin: 6px 0 6px; font-size: 25px; font-weight: 800">Panelə daxil ol</h1>
+          <p style="margin: 0 0 20px; font-size: 13.5px; color: var(--muted)">
+            İstifadəçi adı və şifrənizi daxil edin.
+          </p>
+          <div id="login-error" class="pill pill-bad hidden" style="width: 100%; border-radius: 11px; padding: 10px 14px; margin-bottom: 14px"></div>
+          <form id="login-form" onsubmit="return false" style="display: grid; gap: 14px">
+            <div>
+              <label class="field-label" for="l-user">İstifadəçi adı</label>
+              <input id="l-user" class="input mono" placeholder="admin" autocomplete="username" required />
+            </div>
+            <div>
+              <label class="field-label" for="l-pass">Şifrə</label>
+              <input id="l-pass" type="password" class="input" placeholder="••••••••" autocomplete="current-password" required />
+            </div>
+            <button type="submit" class="btn btn-brand" style="height: 44px; width: 100%; font-size: 14px">
+              Panelə daxil ol
+            </button>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <!-- ƏSAS PANEL -->
+    <div id="view-app" class="layout hidden">
+      <aside class="sidebar">
+        <div style="display: flex; align-items: center; gap: 11px; padding-bottom: 14px; border-bottom: 1px solid var(--border-soft); margin-bottom: 12px">
+          <div id="sb-avatar" style="width: 40px; height: 40px; border-radius: 12px; background: var(--brand-soft); color: var(--brand-fg); font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0"></div>
+          <div style="min-width: 0">
+            <div id="sb-name" style="font-weight: 800; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"></div>
+            <div id="sb-user" class="mono" style="font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis"></div>
+            <span id="sb-role" class="badge-brand" style="display: inline-block; margin-top: 3px"></span>
+          </div>
+        </div>
+        <nav id="sb-nav"></nav>
+        <div id="sb-org-box" class="hidden" style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border-soft)"></div>
+      </aside>
+      <section id="main-content" style="min-width: 0; display: grid; gap: 20px; align-content: start"></section>
+    </div>
+
+    <div id="modal-root" class="modal-bg hidden"></div>
+    <div id="toast-root" class="toast hidden"></div>
+
+    <script>
+      'use strict';
+      window.addEventListener('error', (e) => { const el = document.getElementById('login-error'); if (el && !document.getElementById('view-login').classList.contains('hidden')) { el.textContent = 'Xəta: ' + e.message; el.classList.remove('hidden'); } });
+
+      const ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+      const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ESC_MAP[c]);
+      const STORAGE_KEY = 'ca_admin_panel_v4_live';
+
+      const SUBJECTS = { math: 'Riyaziyyat', aze: 'Azərbaycan dili', eng: 'İngilis dili' };
+      
+      const ROLES = { super_admin: 'Baş Admin', admin: 'Admin', institution: 'Məktəb / Kurs' };
+      const BILLING = {
+        paid: ['Ödənilib', 'pill-ok'],
+        pending: ['Ödəniş gözləyir', 'pill-warn'],
+        overdue: ['Gecikir', 'pill-bad'],
+      };
+
+      const money = (n) => `${Number(n || 0).toLocaleString('az-AZ', { maximumFractionDigits: 2 })} ₼`;
+      const scoreClass = (p) => (p >= 80 ? 'pill-ok' : p >= 55 ? 'pill-warn' : 'pill-bad');
+      const nowIso = () => new Date().toISOString();
+      const uid = () => Date.now().toString(36) + Math.random().toString(16).slice(2, 6);
+      const waNumber = (raw) => { let d = String(raw || '').replace(/\D/g, ''); if (d.startsWith('00')) d = d.slice(2); if (d.startsWith('0')) d = '994' + d.slice(1); else if (d.length === 9) d = '994' + d; return d; };
+      function renderKeep(id) { const el = document.getElementById(id); const pos = el ? el.selectionStart : 0; renderAll(); const n = document.getElementById(id); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch {} } }
+      const todayIso = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+      function fmtDate(iso) {
+        if (!iso) return '—';
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return String(iso);
+        return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${d.getFullYear()}`;
+      }
+      function fmtDateTime(iso) {
+        if (!iso) return '—';
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return '—';
+        return `${fmtDate(iso)} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}`;
+      }
+      function daysLeft(iso) {
+        if (!iso) return null;
+        return Math.ceil((new Date(iso).getTime() - Date.now()) / 86400000);
+      }
+      function addDaysIso(days, baseIso) {
+        const base = baseIso && new Date(baseIso).getTime() > Date.now() ? new Date(baseIso).getTime() : Date.now();
+        return new Date(base + days * 86400000).toISOString().slice(0, 10);
+      }
+      function genPassword(len = 10) {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$';
+        const arr = new Uint32Array(len);
+        crypto.getRandomValues(arr);
+        return Array.from(arr, (x) => chars[x % chars.length]).join('');
+      }
+      function downloadCsv(filename, rows) {
+        const csv = '\uFEFF' + rows.map((r) => r.map((c) => { let s = String(c ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; }).join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(a.href);
+      }
+
+      // TAM SIFIRLANMIŞ BAŞLANĞIC VƏZİYYƏTİ (İlkin giriş: admin / admin123)
+      function freshData() {
+        return {
+          settings: { monthlyExpenseLimit: 0, defaultPremiumPrice: 4.99 },
+          accounts: [
+            { id: 'adm-1', username: 'admin', password: 'admin123', fullName: 'Nazilə Gülməmmədova', role: 'super_admin', orgId: null, isActive: true, mustChange: true, lastLogin: null },
+            { id: 'adm-2', username: 'ulvi', password: 'admin123', fullName: 'Ülvi Əliyev', role: 'admin', orgId: null, isActive: true, mustChange: true, lastLogin: null },
+            { id: 'adm-3', username: 'feride', password: 'admin123', fullName: 'Fəridə Mikayılzadə', role: 'admin', orgId: null, isActive: true, mustChange: true, lastLogin: null },
+          ],
+          orgs: [],
+          individuals: [
+            { id: 'u-1', fullName: 'Ulvi Aliyev', email: 'ulvialiyev112@gmail.com', grade: 11, examGroup: 'Buraxılış', city: 'Bakı', source: 'Sayt (əvvəlki qeydiyyat)', status: 'active', plan: 'free', premiumExpiresAt: null, premiumPrice: 4.99, isVerified: true, mfaEnabled: true, lastLoginAt: '2026-11-15T14:57:57Z', lastIp: '—', lastDevice: 'Chrome · Windows', activeSessions: 0, notes: '', createdAt: '2026-11-15T14:24:28Z' },
+            { id: 'u-2', fullName: 'Nazilə Gülməmmədova', email: 'nazile@careerarena.az', grade: 11, examGroup: 'Buraxılış', city: 'Bakı', source: 'Sayt (əvvəlki qeydiyyat)', status: 'active', plan: 'free', premiumExpiresAt: null, premiumPrice: 4.99, isVerified: true, mfaEnabled: false, lastLoginAt: '2026-12-07T10:19:00Z', lastIp: '—', lastDevice: 'Chrome · Windows', activeSessions: 1, notes: '', createdAt: '2026-12-07T10:19:00Z' },
+          ],
+          orgStudents: [],
+          results: [
+            { id: 'att-3', studentId: 'u-1', subjectId: 'aze', grade: 11, total: 3, correct: 0, wrong: 3, blank: 0, percent: 0, createdAt: '2026-11-15T14:47:57Z' },
+          ],
+          payments: [],
+          expenses: [],
+          changeLog: [],
+        };
+      }
+
+      function loadStore() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return freshData();
+          return { ...freshData(), ...JSON.parse(raw) };
+        } catch {
+          return freshData();
+        }
+      }
+      function rollBilling() {
+        const ym = todayIso().slice(0, 7), day = new Date().getDate();
+        db.orgs.forEach((o) => {
+          if (!(Number(o.monthlyFee) > 0)) return;
+          o.billingStatus = (o.lastPaidAt || '').slice(0, 7) === ym ? 'paid' : day > (o.billingDay || 5) ? 'overdue' : 'pending';
+        });
+      }
+      let db = loadStore();
+      rollBilling();
+      function saveStore() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch {}
+      }
+
+      const ui = {
+        current: null,
+        tab: 'overview',
+        dockOpen: false,
+        dockActor: 'all',
+        dockSection: 'all',
+        orgQ: '', orgType: 'all', orgBill: 'all', orgActive: 'all',
+        indQ: '', indPlan: 'all', indGrade: 'all', indSource: 'all',
+        stQ: '', stGrade: 'all',
+        resQ: '', resSub: 'all',
+        finMonth: new Date().toISOString().slice(0, 7),
+      };
+
+      // Tema
+      function setDark(dark) {
+        document.documentElement.classList.toggle('dark', dark);
+        document.getElementById('btn-light').classList.toggle('active', !dark);
+        document.getElementById('btn-dark').classList.toggle('active', dark);
+        try { localStorage.setItem('ca-theme', dark ? 'dark' : 'light'); } catch {}
+      }
+      document.getElementById('btn-light').onclick = () => setDark(false);
+      document.getElementById('btn-dark').onclick = () => setDark(true);
+      try { const t = localStorage.getItem('ca-theme'); setDark(t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches); } catch {}
+
+      function toast(msg, err = false) {
+        const el = document.getElementById('toast-root');
+        el.textContent = msg;
+        el.className = 'toast' + (err ? ' err' : '');
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.add('hidden'), 3400);
+      }
+
+      function logEdit(section, action, details) {
+        if (!ui.current) return;
+        db.changeLog.unshift({
+          id: 'log-' + Date.now() + '-' + Math.random().toString(16).slice(2, 6),
+          actor: ui.current.fullName,
+          username: ui.current.username,
+          role: ui.current.role,
+          section,
+          action,
+          details,
+          at: nowIso(),
+        });
+        if (db.changeLog.length > 400) db.changeLog.length = 400;
+        saveStore();
+        renderAuditDock();
+      }
+
+      function indPlanState(u) {
+        if (u.status === 'frozen') return { key: 'frozen', label: 'Dondurulub', cls: 'pill-bad' };
+        if (u.plan === 'premium') {
+          if (u.premiumExpiresAt && u.premiumExpiresAt >= todayIso()) {
+            const d = daysLeft(u.premiumExpiresAt);
+            return { key: 'premium', label: `Aktiv Premium (${d} gün)`, cls: d <= 5 ? 'pill-warn' : 'pill-ok', expiringSoon: d <= 5 };
+          }
+          return { key: 'expired', label: 'Bitib · Ödəniş gözləyir', cls: 'pill-bad' };
+        }
+        return { key: 'free', label: 'Pulsuz (Free)', cls: 'pill-muted' };
+      }
+
+      function computeFinance(month) {
+        const monthPayments = db.payments.filter((p) => (p.paidAt || '').slice(0, 7) === month);
+        const totalRevenue = monthPayments.reduce((s, p) => s + Number(p.amount || 0), 0);
+        const expectedOrgs = db.orgs.filter((o) => o.isActive).reduce((s, o) => s + Number(o.monthlyFee || 0), 0);
+        const activePrem = db.individuals
+          .filter((u) => indPlanState(u).key === 'premium')
+          .reduce((s, u) => s + Number(u.premiumPrice || db.settings.defaultPremiumPrice || 4.99), 0);
+        const monthExpenses = db.expenses.filter((e) => e.month === month);
+        const totalExpense = monthExpenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+        return {
+          monthPayments,
+          monthExpenses,
+          totalRevenue,
+          projectedRevenue: expectedOrgs + activePrem,
+          totalExpense,
+          netBalance: totalRevenue - totalExpense,
+          projectedBalance: expectedOrgs + activePrem - totalExpense,
+        };
+      }
+
+      // Login / Logout
+      document.getElementById('login-form').onsubmit = (e) => {
+        e.preventDefault();
+        const u = document.getElementById('l-user').value.trim().toLowerCase();
+        const p = document.getElementById('l-pass').value;
+        const err = document.getElementById('login-error');
+        const acc = db.accounts.find((a) => a.username === u && a.password === p);
+        if (!acc) {
+          err.textContent = 'İstifadəçi adı və ya şifrə yanlışdır.';
+          err.classList.remove('hidden');
+          return;
+        }
+        const org = acc.orgId ? db.orgs.find((o) => o.id === acc.orgId) : null;
+        if (!acc.isActive || (org && !org.isActive)) {
+          err.textContent = 'Bu hesabın panelə giriş icazəsi dayandırılıb.';
+          err.classList.remove('hidden');
+          return;
+        }
+        err.classList.add('hidden');
+        document.getElementById('l-pass').value = '';
+        acc.lastLogin = nowIso();
+        ui.current = acc;
+        ui.tab = 'overview';
+        saveStore();
+        try { sessionStorage.setItem('ca_sess', acc.id); } catch {}
+        logEdit('Giriş', 'Panelə daxil oldu', `Rol: ${ROLES[acc.role]}`);
+        renderAll();
+        if (acc.mustChange) ui.tab = 'security', renderAll(), toast('Davam etmək üçün şifrənizi dəyişin.');
+      };
+
+      document.getElementById('btn-logout').onclick = () => {
+        ui.current = null;
+        try { sessionStorage.removeItem('ca_sess'); } catch {}
+        document.body.classList.remove('has-dock');
+        document.getElementById('view-app').classList.add('hidden');
+        document.getElementById('btn-logout').classList.add('hidden');
+        
+        
+        document.getElementById('default-pass-banner').classList.add('hidden');
+        document.getElementById('view-login').classList.remove('hidden');
+        document.getElementById('role-badge-top').textContent = 'Admin';
+        document.getElementById('org-subtitle-top').textContent = 'careerarena.dpdns.org · İdarəetmə portalı';
+      };
+
+      
+
+      function renderAuditDock() { return;
+        const dock = document.getElementById('audit-dock');
+        const body = document.getElementById('audit-dock-body');
+        if (!ui.current || ui.current.role === 'institution') {
+          dock.classList.add('hidden');
+          document.body.classList.remove('has-dock');
+          return;
+        }
+        dock.classList.remove('hidden');
+        document.body.classList.add('has-dock');
+        document.getElementById('dock-count').textContent = `${db.changeLog.length} qeyd`;
+        document.getElementById('dock-toggle').textContent = ui.dockOpen ? 'Yığ ▼' : 'Genişləndir ▲';
+        const latest = db.changeLog[0];
+        document.getElementById('dock-latest').innerHTML = latest
+          ? `Son redaktə: <strong>${esc(latest.actor)}</strong> — [${esc(latest.section)}] ${esc(latest.action)} (${esc(latest.details)}) · <span class="mono">${esc(fmtDateTime(latest.at))}</span>`
+          : 'Hələ heç bir redaktə qeydə alınmayıb.';
+
+        if (!ui.dockOpen) {
+          body.classList.add('hidden');
+          return;
+        }
+        body.classList.remove('hidden');
+        const actors = Array.from(new Set(db.changeLog.map((x) => x.actor)));
+        const sections = Array.from(new Set(db.changeLog.map((x) => x.section)));
+        const filtered = db.changeLog.filter((x) => {
+          if (ui.dockActor !== 'all' && x.actor !== ui.dockActor) return false;
+          if (ui.dockSection !== 'all' && x.section !== ui.dockSection) return false;
+          return true;
+        });
+
+        body.innerHTML = `
+          <div style="display:flex;gap:8px;padding:10px 0;flex-wrap:wrap;align-items:center">
+            <select id="dock-f-actor" class="select" style="width:auto;height:32px;font-size:12px">
+              <option value="all">Bütün adminlər</option>
+              ${actors.map((a) => `<option value="${esc(a)}" ${ui.dockActor === a ? 'selected' : ''}>${esc(a)}</option>`).join('')}
+            </select>
+            <select id="dock-f-sec" class="select" style="width:auto;height:32px;font-size:12px">
+              <option value="all">Bütün bölmələr</option>
+              ${sections.map((s) => `<option value="${esc(s)}" ${ui.dockSection === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}
+            </select>
+          </div>
+          ${
+            filtered.length
+              ? filtered
+                  .slice(0, 80)
+                  .map(
+                    (l) => `<div class="audit-item">
+                  <span class="mono" style="font-size:11.5px;color:var(--muted)">${esc(fmtDateTime(l.at))}</span>
+                  <strong>${esc(l.actor)}</strong>
+                  <span class="badge-brand" style="width:fit-content">${esc(l.section)}</span>
+                  <span><strong>${esc(l.action)}:</strong> <span style="color:var(--muted)">${esc(l.details)}</span></span>
+                </div>`,
+                  )
+                  .join('')
+              : '<div style="padding:18px 0;text-align:center;color:var(--muted);font-size:12.5px">Uyğun redaktə qeydi yoxdur.</div>'
+          }
+        `;
+        document.getElementById('dock-f-actor').onchange = (e) => { ui.dockActor = e.target.value; renderAuditDock(); };
+        document.getElementById('dock-f-sec').onchange = (e) => { ui.dockSection = e.target.value; renderAuditDock(); };
+      }
+
+      function showModal(html) {
+        const root = document.getElementById('modal-root');
+        root.innerHTML = `<div class="modal-box">${html}</div>`;
+        root.classList.remove('hidden');
+      }
+      function closeModal() {
+        document.getElementById('modal-root').classList.add('hidden');
+        document.getElementById('modal-root').innerHTML = '';
+      }
+      document.getElementById('modal-root').addEventListener('click', (e) => {
+        if (e.target.id === 'modal-root') closeModal();
+      });
+
+      function renderAll() {
+        const acc = ui.current;
+        if (!acc) return;
+        const isSuper = acc.role === 'super_admin';
+        const isAdmin = isSuper || acc.role === 'admin';
+        const isOrg = acc.role === 'institution';
+        const myOrg = isOrg ? db.orgs.find((o) => o.id === acc.orgId) : null;
+
+        document.getElementById('view-login').classList.add('hidden');
+        document.getElementById('view-app').classList.remove('hidden');
+        document.getElementById('btn-logout').classList.remove('hidden');
+        
+        document.getElementById('default-pass-banner').classList.toggle('hidden', !acc.mustChange);
+
+        document.getElementById('role-badge-top').textContent = isOrg ? (myOrg?.type === 'course' ? 'Kurs' : 'Məktəb') : 'Admin';
+        document.getElementById('org-subtitle-top').textContent = isOrg ? myOrg?.name || '' : 'İdarəetmə paneli';
+        document.getElementById('sb-avatar').textContent = acc.fullName.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+        document.getElementById('sb-name').textContent = acc.fullName;
+        document.getElementById('sb-user').textContent = '@' + acc.username;
+        document.getElementById('sb-role').textContent = ROLES[acc.role];
+
+        const myStudents = isOrg ? db.orgStudents.filter((s) => s.orgId === acc.orgId) : db.orgStudents;
+        const myResults = isOrg ? db.results.filter((r) => myStudents.some((s) => s.id === r.studentId)) : db.results;
+
+        const nav = [
+          { id: 'overview', label: isAdmin ? 'Aylıq statistika' : 'Ümumi baxış' },
+          ...(isAdmin
+            ? [
+                { id: 'orgs', label: 'Məktəb və Kurslar', count: db.orgs.length },
+                { id: 'individuals', label: 'Fərdi İstifadəçilər', count: db.individuals.length },
+              ]
+            : [{ id: 'students', label: 'Şagirdlərim', count: myStudents.length }]),
+          { id: 'results', label: 'İmtahan Nəticələri', count: myResults.length },
+          ...(isAdmin
+            ? [
+                { id: 'finance', label: 'Maliyyə və Xərclər' },
+                { id: 'admins', label: 'Admin Heyəti', count: db.accounts.filter((a) => a.role !== 'institution').length },
+                { id: 'audit', label: 'Fəaliyyət jurnalı', count: db.changeLog.length },
+              ]
+            : []),
+          { id: 'security', label: 'Şifrə və Sistem' },
+        ];
+
+        document.getElementById('sb-nav').innerHTML = nav
+          .map(
+            (n) => `<button type="button" class="nav-btn ${ui.tab === n.id ? 'active' : ''}" data-tab="${esc(n.id)}">
+              <span>${esc(n.label)}</span>
+              ${n.count !== undefined ? `<span class="nav-count">${esc(n.count)}</span>` : ''}
+            </button>`,
+          )
+          .join('');
+
+        const orgBox = document.getElementById('sb-org-box');
+        if (isOrg && myOrg) {
+          orgBox.classList.remove('hidden');
+          const [bl, bc] = BILLING[myOrg.billingStatus] || BILLING.pending;
+          const pct = Math.min(100, Math.round((myStudents.length / Math.max(1, myOrg.maxStudents)) * 100));
+          orgBox.innerHTML = `
+            <div style="padding:12px;border-radius:14px;background:var(--brand-soft);border:1px solid var(--brand-200);margin-bottom:12px">
+              <div class="flex-between" style="font-size:11px;font-weight:800;color:var(--brand-fg)">
+                <span>AYLIQ ÖDƏNİŞ</span>
+                <span class="pill ${bc}" style="font-size:10px;padding:1px 7px">${esc(bl)}</span>
+              </div>
+              <div class="mono" style="font-size:21px;font-weight:800;margin:4px 0">${esc(money(myOrg.monthlyFee))}</div>
+              <div style="font-size:11px;color:var(--muted)">Ödəniş günü: Hər ayın ${esc(myOrg.billingDay || 5)}-i</div>
+              <div style="font-size:11px;color:var(--muted)">Son ödəniş: ${esc(fmtDate(myOrg.lastPaidAt))}</div>
+            </div>
+            <div class="flex-between" style="font-size:12px;margin-bottom:5px"><span style="color:var(--muted)">Şagird limiti</span><strong class="mono">${myStudents.length} / ${myOrg.maxStudents}</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+          `;
+        } else {
+          orgBox.classList.add('hidden');
+        }
+
+        renderMain(isSuper, isAdmin, isOrg, myOrg, myStudents, myResults);
+        renderAuditDock();
+      }
+
+      function renderMain(isSuper, isAdmin, isOrg, myOrg, myStudents, myResults) {
+        const main = document.getElementById('main-content');
+        const fin = computeFinance(ui.tab === 'finance' ? ui.finMonth : todayIso().slice(0, 7));
+        const avgRes = myResults.length ? Math.round(myResults.reduce((s, r) => s + r.percent, 0) / myResults.length) : 0;
+
+        if (ui.tab === 'overview') {
+          const totalUsers = db.individuals.length + db.orgStudents.length;
+          const activePrem = db.individuals.filter((u) => indPlanState(u).key === 'premium').length;
+          const expiredPrem = db.individuals.filter((u) => indPlanState(u).key === 'expired').length;
+          const expiringOrgs = db.orgs.filter((o) => { const d = daysLeft(o.contractEnd); return d !== null && d <= 14; });
+          const expiringPrem = db.individuals.filter((u) => indPlanState(u).expiringSoon);
+
+          main.innerHTML = `
+            <div class="flex-between">
+              <div>
+                <h1 style="margin:0;font-size:24px;font-weight:800">${esc(isOrg ? myOrg.name : 'Platforma icmalı')}</h1>
+                <p style="margin:4px 0 0;font-size:13.5px;color:var(--muted)">${esc(
+                  isOrg ? 'Öz şagirdlərinizi əlavə edin, nəticələri izləyin və valideynlərə WhatsApp hesabatı göndərin.' : 'Platformanın cari vəziyyəti bir baxışda.',
+                )}</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                ${
+                  isAdmin
+                    ? `
+                       <button type="button" class="btn btn-gold" data-action="open-org-form">+ Məktəb / Kurs əlavə et</button>
+                       <button type="button" class="btn btn-brand" data-action="open-ind-form">+ Fərdi istifadəçi</button>`
+                    : `<button type="button" class="btn btn-brand" data-action="open-st-form">+ Şagird əlavə et</button>`
+                }
+              </div>
+            </div>
+            ${
+              isAdmin && (expiringOrgs.length || expiringPrem.length || expiredPrem)
+                ? `<div class="card" style="border-color:var(--amber-bd);background:var(--amber-bg);color:var(--amber-fg);padding:14px 18px;font-size:13px">
+                    <strong>Diqqət tələb edən abunəliklər:</strong>
+                    ${expiringOrgs.length ? `${expiringOrgs.length} məktəb/kursun müqaviləsi 14 günə bitir. ` : ''}
+                    ${expiringPrem.length ? `${expiringPrem.length} fərdi Premium abunəliyi 5 günə bitir. ` : ''}
+                    ${expiredPrem ? `${expiredPrem} istifadəçinin Premium müddəti bitib (ödəniş gözləyir).` : ''}
+                  </div>`
+                : ''
+            }
+            <div class="kpi-grid">
+              <div class="card"><div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase">${isOrg ? 'Şagirdlərim' : 'Cəmi İstifadəçi'}</div><div class="kpi-val">${isOrg ? myStudents.length : totalUsers}</div><div style="font-size:12px;color:var(--muted)">${isOrg ? `Limit: ${myOrg.maxStudents}` : `Fərdi: ${db.individuals.length} · Məktəb: ${db.orgStudents.length}`}</div></div>
+              <div class="card"><div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase">Tamamlanan Sınaq</div><div class="kpi-val">${myResults.length}</div><div style="font-size:12px;color:var(--muted)">Orta nəticə: ${avgRes}%</div></div>
+              ${
+                isAdmin
+                  ? `<div class="card"><div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase">Məktəb / Kurs</div><div class="kpi-val">${db.orgs.filter((o) => o.isActive).length} / ${db.orgs.length}</div><div style="font-size:12px;color:var(--muted)">Prem: ${activePrem} · Bitmiş: ${expiredPrem}</div></div>
+                     <div class="card"><div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase">Cari Ay Balans</div><div class="kpi-val" style="color:${fin.netBalance >= 0 ? 'var(--brand-fg)' : 'var(--red-fg)'}">${esc(money(fin.netBalance))}</div><div style="font-size:12px;color:var(--muted)">Gəlir: ${esc(money(fin.totalRevenue))} · Xərc: ${esc(money(fin.totalExpense))}</div></div>`
+                  : `<div class="card"><div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase">Orta Nəticə</div><div class="kpi-val" style="color:var(--brand-fg)">${avgRes}%</div><div style="font-size:12px;color:var(--muted)">Bütün fənlər</div></div>
+                     <div class="card"><div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase">Aylıq Ödəniş</div><div class="kpi-val">${esc(money(myOrg.monthlyFee))}</div><div style="font-size:12px;color:var(--muted)">${esc((BILLING[myOrg.billingStatus] || BILLING.pending)[0])}</div></div>`
+              }
+            </div>
+            ${
+              isAdmin
+                ? `<div class="table-wrap">
+                    <div class="flex-between" style="padding:14px 18px;border-bottom:1px solid var(--border)">
+                      <div>
+                        <strong>Son qeydiyyatlar</strong>
+                        <div style="font-size:12px;color:var(--muted)">Ən son əlavə olunan fərdi istifadəçilər.</div>
+                      </div>
+                      <button type="button" class="btn btn-soft btn-sm" data-tab="individuals">Bütün istifadəçilər →</button>
+                    </div>
+                    <table>
+                      <thead><tr><th>İstifadəçi</th><th>Təsdiq & 2FA</th><th>IP / Cihaz</th><th>Qeydiyyat</th><th>Plan</th><th style="text-align:right">Baxış</th></tr></thead>
+                      <tbody>
+                        ${db.individuals
+                          .slice(0, 8)
+                          .map((u) => `<tr class="${(Date.now() - new Date(u.createdAt).getTime() < 864e5) ? 'row-new' : ''}">
+                            <td><div style="display:flex;align-items:center;gap:6px"><strong>${esc(u.fullName)}</strong>${(Date.now() - new Date(u.createdAt).getTime() < 864e5) ? '<span class="pill pill-ok">Yeni</span>' : ''}</div><div class="mono" style="font-size:11.5px;color:var(--muted)">${esc(u.email)}</div></td>
+                            <td><span class="pill ${u.isVerified ? 'pill-ok' : 'pill-warn'}">${u.isVerified ? 'Təsdiqli' : 'Gözləyir'}</span> ${u.mfaEnabled ? '<span class="pill pill-ok">2FA</span>' : ''}</td>
+                            <td style="font-size:12px"><div class="mono">${esc(u.lastIp || '—')}</div><div style="color:var(--muted)">${esc(u.lastDevice || 'Brauzer')}</div></td>
+                            <td class="mono" style="font-size:11.5px;color:var(--muted)">${esc(fmtDateTime(u.createdAt))}</td>
+                            <td><span class="pill ${indPlanState(u).cls}">${esc(indPlanState(u).label)}</span></td>
+                            <td style="text-align:right"><button type="button" class="btn btn-soft btn-sm" data-action="view-cabinet" data-id="${esc(u.id)}">Tam məlumat</button></td>
+                          </tr>`)
+                          .join('')}
+                      </tbody>
+                    </table>
+                  </div>`
+                : ''
+            }
+            <div class="card">
+              <h2 style="margin:0 0 14px;font-size:15px;font-weight:800">Fənlər üzrə orta göstəricilər</h2>
+              <div class="sub-grid">
+                ${['math', 'aze', 'eng']
+                  .map((sid) => {
+                    const list = myResults.filter((r) => r.subjectId === sid);
+                    const p = list.length ? Math.round(list.reduce((s, x) => s + x.percent, 0) / list.length) : 0;
+                    return `<div style="padding:14px;border-radius:14px;background:var(--inset);border:1px solid var(--border)">
+                      <div class="flex-between" style="margin-bottom:8px"><strong>${esc(SUBJECTS[sid])}</strong><strong class="mono" style="color:var(--brand-fg)">${p}%</strong></div>
+                      <div class="bar-track"><div class="bar-fill" style="width:${p}%"></div></div>
+                      <div style="font-size:12px;color:var(--muted);margin-top:8px">${list.length} sınaq nəticəsi</div>
+                    </div>`;
+                  })
+                  .join('')}
+              </div>
+            </div>`;
+        } else if (ui.tab === 'orgs' && isAdmin) {
+          const list = db.orgs.filter((o) => {
+            if (ui.orgType !== 'all' && o.type !== ui.orgType) return false;
+            if (ui.orgBill !== 'all' && o.billingStatus !== ui.orgBill) return false;
+            if (ui.orgActive === 'active' && !o.isActive) return false;
+            if (ui.orgActive === 'inactive' && o.isActive) return false;
+            if (ui.orgQ) {
+              const hay = `${o.name} ${o.city} ${o.contactName} ${o.username} ${o.contractNo || ''}`.toLowerCase();
+              if (!hay.includes(ui.orgQ.toLowerCase())) return false;
+            }
+            return true;
+          });
+          const totalMonthlyExpected = db.orgs.filter((o) => o.isActive).reduce((s, o) => s + Number(o.monthlyFee || 0), 0);
+          const overdueCount = db.orgs.filter((o) => o.billingStatus === 'overdue').length;
+          main.innerHTML = `
+            <div class="flex-between">
+              <div><h1 style="margin:0;font-size:24px;font-weight:800">Məktəb və Kurslar (Ətraflı CRM)</h1><p style="margin:4px 0 0;font-size:13.5px;color:var(--muted)">Müqavilə №, VÖEN, məsul şəxs, müəllim sayı, şagird doluluğu, ödəniş günü, ödəniş tarixçəsi və panel girişi. (Şagird/valideyn telefonları gizlidir.)</p></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button type="button" class="btn btn-ghost" data-action="export-orgs-csv">CSV yüklə</button>
+                <button type="button" class="btn btn-gold" data-action="open-org-form">+ Yeni Məktəb / Kurs</button>
+              </div>
+            </div>
+            <div class="kpi-grid">
+              <div class="card"><div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase">Cəmi Müəssisə</div><div class="kpi-val">${db.orgs.length}</div><div style="font-size:12px;color:var(--muted)">Məktəb: ${db.orgs.filter((o) => o.type === 'school').length} · Kurs: ${db.orgs.filter((o) => o.type === 'course').length}</div></div>
+              <div class="card"><div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase">Aylıq Gözlənilən</div><div class="kpi-val" style="color:var(--brand-fg)">${esc(money(totalMonthlyExpected))}</div><div style="font-size:12px;color:var(--muted)">Aktiv müqavilələr</div></div>
+              <div class="card"><div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase">Ödənişi Gecikən</div><div class="kpi-val" style="color:${overdueCount ? 'var(--red-fg)' : 'var(--ink)'}">${overdueCount}</div><div style="font-size:12px;color:var(--muted)">Nəzarət tələb edir</div></div>
+              <div class="card"><div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase">Məktəb Şagirdləri</div><div class="kpi-val">${db.orgStudents.length}</div><div style="font-size:12px;color:var(--muted)">Ümumi limit: ${db.orgs.reduce((s, o) => s + Number(o.maxStudents || 0), 0)}</div></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <input id="f-oq" class="input" style="max-width:260px;height:38px" placeholder="Ad, şəhər, müqavilə №, @user..." value="${esc(ui.orgQ)}" />
+              <select id="f-ot" class="select" style="width:auto;height:38px"><option value="all">Bütün növlər</option><option value="school" ${ui.orgType === 'school' ? 'selected' : ''}>Məktəb</option><option value="course" ${ui.orgType === 'course' ? 'selected' : ''}>Kurs</option></select>
+              <select id="f-ob" class="select" style="width:auto;height:38px"><option value="all">Bütün ödənişlər</option><option value="paid" ${ui.orgBill === 'paid' ? 'selected' : ''}>Ödənilib</option><option value="pending" ${ui.orgBill === 'pending' ? 'selected' : ''}>Gözləyir</option><option value="overdue" ${ui.orgBill === 'overdue' ? 'selected' : ''}>Gecikir</option></select>
+              <select id="f-oa" class="select" style="width:auto;height:38px"><option value="all">Bütün statuslar</option><option value="active" ${ui.orgActive === 'active' ? 'selected' : ''}>Aktiv</option><option value="inactive" ${ui.orgActive === 'inactive' ? 'selected' : ''}>Dayandırılıb</option></select>
+            </div>
+            <div class="table-wrap">${
+              list.length
+                ? `<table><thead><tr><th>Müəssisə & Müqavilə</th><th>Məsul Şəxs & Giriş</th><th>Müddət</th><th>Doluluq</th><th>Aylıq Ödəniş</th><th style="text-align:right">Əməliyyat</th></tr></thead><tbody>${list
+                    .map((o) => {
+                      const stCount = db.orgStudents.filter((s) => s.orgId === o.id).length;
+                      const pct = Math.min(100, Math.round((stCount / Math.max(1, o.maxStudents)) * 100));
+                      const [bl, bc] = BILLING[o.billingStatus] || BILLING.pending;
+                      const dLeft = daysLeft(o.contractEnd);
+                      return `<tr>
+                    <td><strong>${esc(o.name)}</strong> <span class="badge-brand">${o.type === 'school' ? 'Məktəb' : 'Kurs'}</span>
+                      <div style="font-size:12px;color:var(--muted)">${esc(o.city)}${o.contractNo ? ' · № ' + esc(o.contractNo) : ''}${o.teachersCount ? ' · ' + esc(o.teachersCount) + ' müəllim' : ''}</div></td>
+                    <td><div style="font-weight:600">${esc(o.contactName || '—')} <span style="font-size:11px;color:var(--muted)">${esc(o.contactRole ? '(' + o.contactRole + ')' : '')}</span></div>
+                      <div class="mono" style="font-size:11.5px;color:var(--muted)">@${esc(o.username)} · ${esc(o.phone || '—')}</div></td>
+                    <td class="mono" style="font-size:11.5px;color:var(--muted)">${esc(fmtDate(o.contractStart))} → ${esc(fmtDate(o.contractEnd))}${dLeft !== null ? `<div><span class="pill ${dLeft <= 14 ? 'pill-warn' : 'pill-muted'}" style="margin-top:3px">${dLeft > 0 ? dLeft + ' gün qalıb' : 'Bitib'}</span></div>` : ''}</td>
+                    <td style="min-width:125px"><div class="flex-between" style="font-size:11.5px"><strong class="mono">${stCount}/${o.maxStudents}</strong><span class="mono">${pct}%</span></div><div class="bar-track" style="margin-top:4px"><div class="bar-fill" style="width:${pct}%"></div></div></td>
+                    <td><strong class="mono">${esc(money(o.monthlyFee))}</strong><div style="font-size:11px;color:var(--muted)">Ayın ${esc(o.billingDay || 5)}-i</div><span class="pill ${bc}" style="margin-top:2px">${esc(bl)}</span></td>
+                    <td><div class="actions-row">
+                      <button type="button" class="btn btn-soft btn-sm" data-action="org-detail" data-id="${esc(o.id)}">Ətraflı</button>
+                      <button type="button" class="btn btn-ghost btn-sm" data-action="open-org-form" data-id="${esc(o.id)}">Redaktə</button>
+                      ${o.billingStatus !== 'paid' ? `<button type="button" class="btn btn-sage btn-sm" data-action="pay-org" data-id="${esc(o.id)}">Ödənildi</button>` : ''}
+                      <button type="button" class="btn btn-ghost btn-sm" data-action="toggle-org" data-id="${esc(o.id)}">${o.isActive ? 'Bağla' : 'Aç'}</button>
+                      <button type="button" class="btn btn-danger btn-sm" data-action="del-org" data-id="${esc(o.id)}">Sil</button>
+                    </div></td>
+                  </tr>`;
+                    })
+                    .join('')}</tbody></table>`
+                : '<div class="empty-state">Hələ heç bir məktəb və ya kurs əlavə edilməyib. Yuxarıdakı <strong>"+ Yeni Məktəb / Kurs"</strong> düyməsi ilə başlayın.</div>'
+            }</div>`;
+          document.getElementById('f-oq').oninput = (e) => { ui.orgQ = e.target.value; renderKeep(e.target.id); };
+          document.getElementById('f-ot').onchange = (e) => { ui.orgType = e.target.value; renderAll(); };
+          document.getElementById('f-ob').onchange = (e) => { ui.orgBill = e.target.value; renderAll(); };
+          document.getElementById('f-oa').onchange = (e) => { ui.orgActive = e.target.value; renderAll(); };
+        } else if (ui.tab === 'individuals' && isAdmin) {
+          const list = db.individuals.filter((u) => {
+            const st = indPlanState(u);
+            if (ui.indPlan !== 'all' && st.key !== ui.indPlan) return false;
+            if (ui.indGrade !== 'all' && String(u.grade) !== ui.indGrade) return false;
+            if (ui.indSource !== 'all' && (u.source || 'Üzvi') !== ui.indSource) return false;
+            if (ui.indQ && !`${u.fullName} ${u.email} ${u.city} ${u.examGroup || ''}`.toLowerCase().includes(ui.indQ.toLowerCase())) return false;
+            return true;
+          });
+          const premCount = db.individuals.filter((u) => indPlanState(u).key === 'premium').length;
+          const expCount = db.individuals.filter((u) => indPlanState(u).key === 'expired').length;
+          const totalIndRev = db.payments.filter((p) => p.sourceType === 'premium').reduce((s, p) => s + Number(p.amount || 0), 0);
+          main.innerHTML = `
+            <div class="flex-between">
+              <div><h1 style="margin:0;font-size:24px;font-weight:800">Fərdi İstifadəçilər (Ətraflı CRM)</h1><p style="margin:4px 0 0;font-size:13.5px;color:var(--muted)">Free və Premium abunəliklər, imtahan qrupu, mənbə, ödəniş tarixçəsi (LTV), fənn performansı və şəxsi kabinet. Bitmiş Premium ödəniş olmadan aktivləşmir.</p></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button type="button" class="btn btn-ghost" data-action="export-ind-csv">CSV yüklə</button>
+                <button type="button" class="btn btn-brand" data-action="open-ind-form">+ Fərdi istifadəçi əlavə et</button>
+              </div>
+            </div>
+            <div class="kpi-grid">
+              <div class="card"><div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase">Cəmi Fərdi</div><div class="kpi-val">${db.individuals.length}</div><div style="font-size:12px;color:var(--muted)">Pulsuz: ${db.individuals.filter((u) => indPlanState(u).key === 'free').length}</div></div>
+              <div class="card"><div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase">Aktiv Premium</div><div class="kpi-val" style="color:var(--gold-deep)">${premCount}</div><div style="font-size:12px;color:var(--muted)">Aylıq qiymət: ${esc(money(db.settings.defaultPremiumPrice))}</div></div>
+              <div class="card"><div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase">Bitib (Ödəniş gözləyir)</div><div class="kpi-val" style="color:${expCount ? 'var(--red-fg)' : 'var(--ink)'}">${expCount}</div><div style="font-size:12px;color:var(--muted)">Ödənişsiz açılmır</div></div>
+              <div class="card"><div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase">Ümumi Premium Gəliri</div><div class="kpi-val" style="color:var(--brand-fg)">${esc(money(totalIndRev))}</div><div style="font-size:12px;color:var(--muted)">Cəmi ödənişlər (LTV)</div></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <input id="f-iq" class="input" style="max-width:250px;height:38px" placeholder="Ad, e-poçt, şəhər, qrup..." value="${esc(ui.indQ)}" />
+              <select id="f-ip" class="select" style="width:auto;height:38px">
+                <option value="all">Bütün planlar</option>
+                <option value="free" ${ui.indPlan === 'free' ? 'selected' : ''}>Pulsuz (Free)</option>
+                <option value="premium" ${ui.indPlan === 'premium' ? 'selected' : ''}>Aktiv Premium</option>
+                <option value="expired" ${ui.indPlan === 'expired' ? 'selected' : ''}>Bitib · Ödəniş gözləyir</option>
+                <option value="frozen" ${ui.indPlan === 'frozen' ? 'selected' : ''}>Dondurulub</option>
+              </select>
+              <select id="f-ig" class="select" style="width:auto;height:38px">
+                <option value="all">Bütün siniflər</option>
+                <option value="9" ${ui.indGrade === '9' ? 'selected' : ''}>9-cu sinif</option>
+                <option value="10" ${ui.indGrade === '10' ? 'selected' : ''}>10-cu sinif</option>
+                <option value="11" ${ui.indGrade === '11' ? 'selected' : ''}>11-ci sinif</option>
+              </select>
+              <select id="f-isrc" class="select" style="width:auto;height:38px">
+                <option value="all">Bütün mənbələr</option>
+                <option value="Üzvi" ${ui.indSource === 'Üzvi' ? 'selected' : ''}>Üzvi / Sayt</option>
+                <option value="Instagram" ${ui.indSource === 'Instagram' ? 'selected' : ''}>Instagram</option>
+                <option value="Tövsiyə" ${ui.indSource === 'Tövsiyə' ? 'selected' : ''}>Tövsiyə</option>
+                <option value="Məktəb" ${ui.indSource === 'Məktəb' ? 'selected' : ''}>Məktəb</option>
+              </select>
+            </div>
+            <div class="table-wrap">${
+              list.length
+                ? `<table><thead><tr><th>İstifadəçi & Mənbə</th><th>Sinif & Qrup</th><th>Plan / Abunəlik</th><th>Bitmə / LTV</th><th>Performans</th><th style="text-align:right">Əməliyyat</th></tr></thead><tbody>${list
+                    .map((u) => {
+                      const st = indPlanState(u);
+                      const ur = db.results.filter((r) => r.studentId === u.id);
+                      const avg = ur.length ? Math.round(ur.reduce((s, r) => s + r.percent, 0) / ur.length) : 0;
+                      const ltv = db.payments.filter((p) => p.sourceId === u.id).reduce((s, p) => s + Number(p.amount || 0), 0);
+                      return `<tr>
+                    <td><strong>${esc(u.fullName)}</strong><div class="mono" style="font-size:11.5px;color:var(--muted)">${esc(u.email)}</div><div style="font-size:11px;color:var(--muted)">${esc(u.city || 'Bakı')} · ${esc(u.source || 'Üzvi')}</div></td>
+                    <td><span class="mono">${esc(u.grade)}-ci sinif</span><div style="font-size:11.5px;color:var(--muted)">${esc(u.examGroup || 'Buraxılış')}</div></td>
+                    <td><span class="pill ${st.cls}">${esc(st.label)}</span></td>
+                    <td class="mono" style="font-size:11.5px"><div>${esc(fmtDate(u.premiumExpiresAt))}</div><div style="color:var(--brand-fg);font-weight:700">Cəmi: ${esc(money(ltv))}</div></td>
+                    <td><span class="pill mono ${scoreClass(avg)}">${avg}% (${ur.length})</span></td>
+                    <td><div class="actions-row">
+                      <button type="button" class="btn btn-soft btn-sm" data-action="ind-cabinet" data-id="${esc(u.id)}">Kabinet</button>
+                      <button type="button" class="btn btn-gold btn-sm" data-action="ind-pay" data-id="${esc(u.id)}">Ödəniş (+30g)</button>
+                      <button type="button" class="btn btn-ghost btn-sm" data-action="open-ind-form" data-id="${esc(u.id)}">Redaktə</button>
+                      <button type="button" class="btn btn-danger btn-sm" data-action="del-ind" data-id="${esc(u.id)}">Sil</button>
+                    </div></td>
+                  </tr>`;
+                    })
+                    .join('')}</tbody></table>`
+                : '<div class="empty-state">Hələ fərdi istifadəçi əlavə edilməyib. Yuxarıdakı <strong>"+ Fərdi istifadəçi əlavə et"</strong> düyməsi ilə başlayın.</div>'
+            }</div>`;
+          document.getElementById('f-iq').oninput = (e) => { ui.indQ = e.target.value; renderKeep(e.target.id); };
+          document.getElementById('f-ip').onchange = (e) => { ui.indPlan = e.target.value; renderAll(); };
+          document.getElementById('f-ig').onchange = (e) => { ui.indGrade = e.target.value; renderAll(); };
+          document.getElementById('f-isrc').onchange = (e) => { ui.indSource = e.target.value; renderAll(); };
+        } else if (ui.tab === 'students' && isOrg) {
+          const list = myStudents.filter((s) => {
+            if (ui.stGrade !== 'all' && String(s.grade) !== ui.stGrade) return false;
+            if (ui.stQ && !`${s.fullName} ${s.email}`.toLowerCase().includes(ui.stQ.toLowerCase())) return false;
+            return true;
+          });
+          main.innerHTML = `
+            <div class="flex-between">
+              <div><h1 style="margin:0;font-size:24px;font-weight:800">Şagirdlərim</h1><p style="margin:4px 0 0;font-size:13.5px;color:var(--muted)">Şagird və valideyn nömrələri tam məxfidir (sayt adminlərinə görünmür). Nəticələri birbaşa WhatsApp-da göndərə bilərsiniz.</p></div>
+              <button type="button" class="btn btn-brand" data-action="open-st-form">+ Şagird əlavə et</button>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <input id="f-sq" class="input" style="max-width:250px;height:38px" placeholder="Ad və ya e-poçt..." value="${esc(ui.stQ)}" />
+              <select id="f-sg" class="select" style="width:auto;height:38px"><option value="all">Bütün siniflər</option><option value="9" ${ui.stGrade === '9' ? 'selected' : ''}>9-cu sinif</option><option value="10" ${ui.stGrade === '10' ? 'selected' : ''}>10-cu sinif</option><option value="11" ${ui.stGrade === '11' ? 'selected' : ''}>11-ci sinif</option></select>
+            </div>
+            <div class="table-wrap">${
+              list.length
+                ? `<table><thead><tr><th>Şagird</th><th>Sinif</th><th>Şagird / Valideyn (Məxfi)</th><th>Orta Bal</th><th style="text-align:right">Əməliyyat</th></tr></thead><tbody>${list
+                    .map((s) => {
+                      const sr = db.results.filter((r) => r.studentId === s.id);
+                      const avg = sr.length ? Math.round(sr.reduce((a, b) => a + b.percent, 0) / sr.length) : 0;
+                      return `<tr>
+                    <td><strong>${esc(s.fullName)}</strong><div class="mono" style="font-size:11.5px;color:var(--muted)">${esc(s.email)}</div></td>
+                    <td class="mono">${esc(s.grade)}-ci sinif</td>
+                    <td style="font-size:12px"><div class="mono">${esc(s.studentPhone || '—')}</div><div style="color:var(--muted)">${esc(s.parentName || 'Valideyn')}: <span class="mono">${esc(s.parentPhone || '—')}</span></div></td>
+                    <td><span class="pill mono ${scoreClass(avg)}">${avg}% (${sr.length})</span></td>
+                    <td><div class="actions-row">
+                      <button type="button" class="btn btn-sage btn-sm" data-action="wa-student" data-id="${esc(s.id)}">WhatsApp</button>
+                      <button type="button" class="btn btn-ghost btn-sm" data-action="open-st-form" data-id="${esc(s.id)}">Redaktə</button>
+                      <button type="button" class="btn btn-danger btn-sm" data-action="del-st" data-id="${esc(s.id)}">Sil</button>
+                    </div></td>
+                  </tr>`;
+                    })
+                    .join('')}</tbody></table>`
+                : '<div class="empty-state">Hələ şagird əlavə edilməyib.</div>'
+            }</div>`;
+          document.getElementById('f-sq').oninput = (e) => { ui.stQ = e.target.value; renderKeep(e.target.id); };
+          document.getElementById('f-sg').onchange = (e) => { ui.stGrade = e.target.value; renderAll(); };
+        } else if (ui.tab === 'results') {
+          const allPeople = [...db.individuals, ...db.orgStudents];
+          const list = myResults.filter((r) => {
+            if (ui.resSub !== 'all' && r.subjectId !== ui.resSub) return false;
+            const p = allPeople.find((x) => x.id === r.studentId);
+            if (ui.resQ && !(p?.fullName || '').toLowerCase().includes(ui.resQ.toLowerCase())) return false;
+            return true;
+          });
+          main.innerHTML = `
+            <div class="flex-between">
+              <div><h1 style="margin:0;font-size:24px;font-weight:800">İmtahan Nəticələri</h1><p style="margin:4px 0 0;font-size:13.5px;color:var(--muted)">Real sınaq nəticələrini qeyd edin, filtrləyin və izləyin.</p></div>
+              <button type="button" class="btn btn-brand" data-action="open-res-form">+ Nəticə əlavə et</button>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <input id="f-rq" class="input" style="max-width:250px;height:38px" placeholder="Şagird adı..." value="${esc(ui.resQ)}" />
+              <select id="f-rs" class="select" style="width:auto;height:38px"><option value="all">Bütün fənlər</option><option value="math" ${ui.resSub === 'math' ? 'selected' : ''}>Riyaziyyat</option><option value="aze" ${ui.resSub === 'aze' ? 'selected' : ''}>Azərbaycan dili</option><option value="eng" ${ui.resSub === 'eng' ? 'selected' : ''}>İngilis dili</option></select>
+            </div>
+            <div class="table-wrap">${
+              list.length
+                ? `<table><thead><tr><th>Şagird</th><th>Fənn / Sinif</th><th>D / S / B</th><th>Faiz</th><th>Tarix</th><th style="text-align:right">Əməliyyat</th></tr></thead><tbody>${list
+                    .map((r) => {
+                      const p = allPeople.find((x) => x.id === r.studentId);
+                      return `<tr>
+                    <td><strong>${esc(p?.fullName || '—')}</strong></td>
+                    <td><strong>${esc(SUBJECTS[r.subjectId])}</strong> · <span class="mono">${esc(r.grade)}-ci sinif</span></td>
+                    <td class="mono"><strong style="color:var(--sage-fg)">${r.correct}</strong> / <strong style="color:var(--red-fg)">${r.wrong}</strong> / ${r.blank}</td>
+                    <td><span class="pill mono ${scoreClass(r.percent)}">${r.percent}%</span></td>
+                    <td class="mono" style="font-size:12px;color:var(--muted)">${esc(fmtDate(r.createdAt))}</td>
+                    <td><div class="actions-row">
+                      ${isOrg ? `<button type="button" class="btn btn-sage btn-sm" data-action="wa-result" data-id="${esc(r.id)}">WhatsApp</button>` : ''}
+                      <button type="button" class="btn btn-danger btn-sm" data-action="del-res" data-id="${esc(r.id)}">Sil</button>
+                    </div></td>
+                  </tr>`;
+                    })
+                    .join('')}</tbody></table>`
+                : '<div class="empty-state">Hələ imtahan nəticəsi qeydə alınmayıb.</div>'
+            }</div>`;
+          document.getElementById('f-rq').oninput = (e) => { ui.resQ = e.target.value; renderKeep(e.target.id); };
+          document.getElementById('f-rs').onchange = (e) => { ui.resSub = e.target.value; renderAll(); };
+        } else if (ui.tab === 'finance' && isAdmin) {
+          const limit = Number(db.settings.monthlyExpenseLimit || 0);
+          const limPct = limit > 0 ? Math.round((fin.totalExpense / limit) * 100) : 0;
+          main.innerHTML = `
+            <div class="flex-between">
+              <div><h1 style="margin:0;font-size:24px;font-weight:800">Maliyyə, Aylıq Xərclər və Limitlər</h1><p style="margin:4px 0 0;font-size:13.5px;color:var(--muted)">Ümumi gəlir və balans avtomatik hesablanır; xərcləri və limitləri özünüz redaktə edirsiniz.</p></div>
+              <div style="display:flex;gap:8px;align-items:center">
+                <input id="fin-m" type="month" class="input mono" style="width:auto;height:38px" value="${esc(ui.finMonth)}" />
+                <button type="button" class="btn btn-brand" data-action="open-exp-form">+ Xərc əlavə et</button>
+              </div>
+            </div>
+            <div class="kpi-grid">
+              <div class="card"><div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase">Faktiki Gəlir</div><div class="kpi-val" style="color:var(--sage-fg)">${esc(money(fin.totalRevenue))}</div><div style="font-size:12px;color:var(--muted)">Gözlənilən: ${esc(money(fin.projectedRevenue))}</div></div>
+              <div class="card"><div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase">Aylıq Xərclər</div><div class="kpi-val" style="color:var(--red-fg)">${esc(money(fin.totalExpense))}</div><div style="font-size:12px;color:var(--muted)">Limit: ${esc(money(limit))}</div></div>
+              <div class="card"><div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase">Xalis Balans (Avto)</div><div class="kpi-val" style="color:${fin.netBalance >= 0 ? 'var(--brand-fg)' : 'var(--red-fg)'}">${esc(money(fin.netBalance))}</div><div style="font-size:12px;color:var(--muted)">Proqnoz: ${esc(money(fin.projectedBalance))}</div></div>
+              <div class="card"><div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase">Limit İstifadəsi</div><div class="kpi-val">${limPct}%</div><div class="bar-track" style="margin-top:6px"><div class="bar-fill ${limPct > 100 ? 'danger' : ''}" style="width:${Math.min(100, limPct)}%"></div></div></div>
+            </div>
+            <form id="fin-set-form" class="card" style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end">
+              <div style="width:220px"><label class="field-label">Ümumi aylıq xərc limiti (₼)</label><input id="fs-l" type="number" min="0" step="0.01" class="input mono" value="${esc(limit)}" /></div>
+              <div style="width:220px"><label class="field-label">Standart Premium qiyməti (₼)</label><input id="fs-p" type="number" min="1" step="0.01" class="input mono" value="${esc(db.settings.defaultPremiumPrice)}" /></div>
+              <button type="submit" class="btn btn-brand">Limitləri yadda saxla</button>
+            </form>
+            <div class="table-wrap">${
+              fin.monthExpenses.length
+                ? `<table><thead><tr><th>Xərc Maddəsi</th><th>Kateqoriya</th><th>Faktiki Xərc</th><th>Xərc Limiti</th><th>Status</th><th style="text-align:right">Əməliyyat</th></tr></thead><tbody>${fin.monthExpenses
+                    .map((ex) => {
+                      const over = ex.limitAmount > 0 && ex.amount > ex.limitAmount;
+                      return `<tr>
+                    <td><strong>${esc(ex.title)}</strong></td>
+                    <td style="color:var(--muted)">${esc(ex.category)}</td>
+                    <td class="mono"><strong>${esc(money(ex.amount))}</strong></td>
+                    <td class="mono" style="color:var(--muted)">${esc(money(ex.limitAmount))}</td>
+                    <td><span class="pill ${over ? 'pill-bad' : 'pill-ok'}">${over ? 'Limit aşılıb' : 'Normal'}</span></td>
+                    <td><div class="actions-row">
+                      <button type="button" class="btn btn-ghost btn-sm" data-action="open-exp-form" data-id="${esc(ex.id)}">Redaktə</button>
+                      <button type="button" class="btn btn-danger btn-sm" data-action="del-exp" data-id="${esc(ex.id)}">Sil</button>
+                    </div></td>
+                  </tr>`;
+                    })
+                    .join('')}</tbody></table>`
+                : '<div class="empty-state">Bu ay üçün xərc qeydi yoxdur.</div>'
+            }</div>`;
+          document.getElementById('fin-m').onchange = (e) => { ui.finMonth = e.target.value; renderAll(); };
+          document.getElementById('fin-set-form').onsubmit = (e) => {
+            e.preventDefault();
+            const oldL = db.settings.monthlyExpenseLimit;
+            const newL = Number(document.getElementById('fs-l').value) || 0;
+            const newP = Number(document.getElementById('fs-p').value) || 4.99;
+            db.settings.monthlyExpenseLimit = newL;
+            db.settings.defaultPremiumPrice = newP;
+            logEdit('Maliyyə', 'Limitlər yeniləndi', `Aylıq limit: ${oldL} ₼ → ${newL} ₼, Premium: ${newP} ₼`);
+            toast('Maliyyə limitləri yeniləndi.');
+            renderAll();
+          };
+        } else if (ui.tab === 'admins' && isAdmin) {
+          const list = db.accounts.filter((a) => a.role !== 'institution');
+          main.innerHTML = `
+            <div class="flex-between">
+              <div><h1 style="margin:0;font-size:24px;font-weight:800">Admin Heyəti</h1><p style="margin:4px 0 0;font-size:13.5px;color:var(--muted)">Yalnız Baş Admin yeni admin təyin edə, deaktiv edə və silə bilər. Hər admin öz şifrəsini dəyişə bilər.</p></div>
+              ${isSuper ? '<button type="button" class="btn btn-brand" data-action="open-adm-form">+ Yeni admin</button>' : ''}
+            </div>
+            <div class="table-wrap"><table><thead><tr><th>Ad və Soyad</th><th>İstifadəçi adı</th><th>Rol</th><th>Status</th><th>Son giriş</th><th style="text-align:right">Əməliyyat</th></tr></thead><tbody>${list
+              .map(
+                (a) => `<tr>
+              <td><strong>${esc(a.fullName)}</strong></td>
+              <td class="mono">@${esc(a.username)}</td>
+              <td><span class="badge-brand">${esc(ROLES[a.role])}</span></td>
+              <td><span class="pill ${a.isActive ? 'pill-ok' : 'pill-bad'}">${a.isActive ? 'Aktiv' : 'Dayandırılıb'}</span></td>
+              <td class="mono" style="font-size:12px;color:var(--muted)">${esc(fmtDateTime(a.lastLogin))}</td>
+              <td><div class="actions-row">
+                ${isSuper ? `<button type="button" class="btn btn-ghost btn-sm" data-action="reset-pass" data-id="${esc(a.id)}">Şifrə yenilə</button>` : ''}
+                ${
+                  isSuper && a.role !== 'super_admin'
+                    ? `<button type="button" class="btn btn-ghost btn-sm" data-action="toggle-adm" data-id="${esc(a.id)}">${a.isActive ? 'Dayandır' : 'Aktiv et'}</button>
+                       <button type="button" class="btn btn-danger btn-sm" data-action="del-adm" data-id="${esc(a.id)}">Sil</button>`
+                    : ''
+                }
+              </div></td>
+            </tr>`,
+              )
+              .join('')}</tbody></table></div>`;
+        } else if (ui.tab === 'audit' && isAdmin) {
+          const actors = [...new Set(db.changeLog.map((x) => x.actor))], secs = [...new Set(db.changeLog.map((x) => x.section))];
+          const rows = db.changeLog.filter((x) => (ui.dockActor === 'all' || x.actor === ui.dockActor) && (ui.dockSection === 'all' || x.section === ui.dockSection)).slice(0, 100);
+          main.innerHTML = `
+            <div><h1 style="margin:0;font-size:24px;font-weight:700">Fəaliyyət jurnalı</h1><p style="margin:4px 0 0;color:var(--muted)">Kim, nəyi, nə vaxt dəyişib. Son 400 qeyd saxlanılır.</p></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <select id="dock-f-actor" class="select" aria-label="Admin" style="width:auto"><option value="all">Bütün adminlər</option>${actors.map((a) => `<option ${ui.dockActor === a ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select>
+              <select id="dock-f-sec" class="select" aria-label="Bölmə" style="width:auto"><option value="all">Bütün bölmələr</option>${secs.map((s) => `<option ${ui.dockSection === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select>
+            </div>
+            <div class="table-wrap">${rows.length ? rows.map((l) => `<div class="audit-item"><span class="mono" style="color:var(--muted)">${esc(fmtDateTime(l.at))}</span><strong>${esc(l.actor)}</strong><span class="badge-brand" style="width:fit-content">${esc(l.section)}</span><span><strong>${esc(l.action)}</strong> <span style="color:var(--muted)">${esc(l.details)}</span></span></div>`).join('') : '<div class="empty-state">Hələ qeyd yoxdur.</div>'}</div>`;
+          document.getElementById('dock-f-actor').onchange = (e) => { ui.dockActor = e.target.value; renderAll(); };
+          document.getElementById('dock-f-sec').onchange = (e) => { ui.dockSection = e.target.value; renderAll(); };
+        } else if (ui.tab === 'security') {
+          main.innerHTML = `
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px">
+              <div class="card">
+                <h2 style="margin:0 0 6px;font-size:18px;font-weight:800">Öz istifadəçi adım və şifrəm</h2>
+                <p style="margin:0 0 16px;font-size:13px;color:var(--muted)">Şifrənizi mütləq güclü və yalnız sizə məlum olan şifrə ilə əvəz edin.</p>
+                <form id="own-pass-form" style="display:grid;gap:11px">
+                  <div><label class="field-label">İstifadəçi adı</label><input id="op-u" class="input mono" value="${esc(ui.current.username)}" required /></div>
+                  <div><label class="field-label">Cari şifrə</label><input id="op-c" type="password" class="input" required /></div>
+                  <div><label class="field-label">Yeni şifrə (min. 6 simvol)</label><input id="op-n" type="password" class="input" required minlength="6" /></div>
+                  <div><label class="field-label">Yeni şifrə (təkrar)</label><input id="op-n2" type="password" class="input" required minlength="6" /></div>
+                  <button type="submit" class="btn btn-brand" style="width:fit-content">Yadda saxla</button>
+                </form>
+              </div>
+              ${
+                isSuper
+                  ? `<div class="card">
+                      <h2 style="margin:0 0 6px;font-size:18px;font-weight:800">Ehtiyat nüsxə və Sıfırlama</h2>
+                      <p style="margin:0 0 16px;font-size:13px;color:var(--muted)">Ehtiyat nüsxə şagird/valideyn telefonlarını da ehtiva edir, onu təhlükəsiz saxlayın.</p>
+                      <div style="display:flex;gap:10px;flex-wrap:wrap">
+                        <button type="button" class="btn btn-ghost" data-action="export-json">JSON ehtiyat nüsxə</button>
+                        <label class="btn btn-ghost">Bərpa et<input id="import-json" type="file" accept="application/json" hidden /></label>
+                        <button type="button" class="btn btn-danger" data-action="factory-reset">Bütün datanı sıfırla</button>
+                      </div>
+                    </div>`
+                  : ''
+              }
+            </div>`;
+          const imp = document.getElementById('import-json');
+          if (imp) imp.onchange = (e) => {
+            const f = e.target.files[0]; if (!f) return;
+            const rd = new FileReader();
+            rd.onload = () => { try { const d = JSON.parse(rd.result); if (!Array.isArray(d.accounts) || !d.accounts.some((a) => a.role === 'super_admin')) throw 0; if (!confirm('Mövcud data bu fayldakı ilə əvəz olunacaq. Davam edək?')) return; db = { ...freshData(), ...d }; saveStore(); location.reload(); } catch { toast('Fayl düzgün ehtiyat nüsxə deyil.', true); } };
+            rd.readAsText(f);
+          };
+          document.getElementById('own-pass-form').onsubmit = (e) => {
+            e.preventDefault();
+            if (document.getElementById('op-c').value !== ui.current.password) return toast('Cari şifrə yanlışdır.', true);
+            const newU = document.getElementById('op-u').value.trim().toLowerCase();
+            if (newU !== ui.current.username && db.accounts.some((a) => a.username === newU)) return toast('Bu istifadəçi adı artıq tutulub.', true);
+            const n = document.getElementById('op-n').value;
+            if (n !== document.getElementById('op-n2').value) return toast('Şifrələr uyğun gəlmir.', true);
+            const oldU = ui.current.username;
+            ui.current.username = newU;
+            ui.current.password = n;
+            ui.current.mustChange = false;
+            saveStore();
+            logEdit('Təhlükəsizlik', 'Giriş məlumatlarını yenilədi', oldU !== newU ? `@${oldU} → @${newU} (və şifrə)` : `@${newU} (şifrə yeniləndi)`);
+            e.target.reset();
+            toast('İstifadəçi adı və şifrə yeniləndi.');
+            renderAll();
+          };
+        }
+      }
+
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+      try { const sid = sessionStorage.getItem('ca_sess'); const a = db.accounts.find((x) => x.id === sid && x.isActive); if (a) { ui.current = a; ui.tab = a.mustChange ? 'security' : 'overview'; renderAll(); } } catch {}
+
+      // Event Delegation
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('[data-close-modal]')) return closeModal();
+        const tBtn = e.target.closest('[data-tab]');
+        if (tBtn) { ui.tab = tBtn.dataset.tab; return renderAll(); }
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const act = btn.dataset.action;
+        const id = btn.dataset.id;
+
+        if (act === 'export-orgs-csv') {
+          downloadCsv(`career-arena-mektebler-${todayIso()}.csv`, [
+            ['Ad', 'Növ', 'Şəhər', 'Müqavilə №', 'VÖEN', 'Məsul şəxs', 'Telefon', 'Aylıq (AZN)', 'Status', 'Şagird limiti', 'Panel @user'],
+            ...db.orgs.map((o) => [o.name, o.type === 'school' ? 'Məktəb' : 'Kurs', o.city, o.contractNo, o.voen, o.contactName, o.phone, o.monthlyFee, BILLING[o.billingStatus]?.[0], o.maxStudents, o.username]),
+          ]);
+          return toast('Məktəb/kurs siyahısı CSV olaraq yükləndi.');
+        }
+        if (act === 'export-ind-csv') {
+          downloadCsv(`career-arena-ferdi-${todayIso()}.csv`, [
+            ['Ad Soyad', 'E-poçt', 'Sinif', 'Şəhər', 'Qrup', 'Mənbə', 'Plan', 'Bitmə tarixi'],
+            ...db.individuals.map((u) => [u.fullName, u.email, u.grade, u.city, u.examGroup, u.source, indPlanState(u).label, fmtDate(u.premiumExpiresAt)]),
+          ]);
+          return toast('Fərdi istifadəçilər CSV olaraq yükləndi.');
+        }
+
+        if (act === 'open-org-form') {
+          const o = id ? db.orgs.find((x) => x.id === id) : null;
+          showModal(`
+            <h3 style="margin:0 0 14px;font-size:18px;font-weight:800">${o ? 'Müəssisəni redaktə et' : 'Yeni Məktəb / Kurs'}</h3>
+            <form id="f-org" style="display:grid;gap:10px">
+              <div class="grid-2">
+                <div><label class="field-label">Müəssisənin adı *</label><input id="o-name" class="input" required value="${esc(o?.name || '')}" /></div>
+                <div><label class="field-label">Müqavilə №</label><input id="o-cno" class="input mono" value="${esc(o?.contractNo || '')}" placeholder="CA-2026-01" /></div>
+              </div>
+              <div class="grid-3">
+                <div><label class="field-label">Növ</label><select id="o-type" class="select"><option value="school" ${o?.type === 'school' ? 'selected' : ''}>Məktəb</option><option value="course" ${o?.type === 'course' ? 'selected' : ''}>Hazırlıq kursu</option></select></div>
+                <div><label class="field-label">Şəhər / Rayon</label><input id="o-city" class="input" value="${esc(o?.city || 'Bakı')}" /></div>
+                <div><label class="field-label">Müəllim / Koordinator sayı</label><input id="o-tch" type="number" min="0" class="input mono" value="${esc(o?.teachersCount ?? 0)}" /></div>
+              </div>
+              <div class="grid-2"><div><label class="field-label">VÖEN</label><input id="o-voen" class="input mono" maxlength="10" value="${esc(o?.voen || '')}" /></div><div></div></div>
+              <div><label class="field-label">Tam ünvan</label><input id="o-addr" class="input" value="${esc(o?.address || '')}" placeholder="Küçə, bina..." /></div>
+              <div class="grid-3">
+                <div><label class="field-label">Məsul şəxs</label><input id="o-cname" class="input" value="${esc(o?.contactName || '')}" /></div>
+                <div><label class="field-label">Vəzifə</label><input id="o-crole" class="input" value="${esc(o?.contactRole || 'Direktor')}" /></div>
+                <div><label class="field-label">Əlaqə telefonu</label><input id="o-phone" class="input mono" value="${esc(o?.phone || '')}" placeholder="+994..." /></div>
+              </div>
+              <div class="grid-3">
+                <div><label class="field-label">Aylıq ödəniş (₼)</label><input id="o-fee" type="number" min="0" step="0.01" class="input mono" value="${esc(o?.monthlyFee ?? 0)}" /></div>
+                <div><label class="field-label">Ödəniş günü (1-28)</label><input id="o-bday" type="number" min="1" max="28" class="input mono" value="${esc(o?.billingDay ?? 5)}" /></div>
+                <div><label class="field-label">Şagird limiti</label><input id="o-lim" type="number" min="5" class="input mono" value="${esc(o?.maxStudents ?? 200)}" /></div>
+              </div>
+              <div class="grid-3">
+                <div><label class="field-label">Müqavilə başlama</label><input id="o-cs" type="date" class="input mono" value="${esc(o?.contractStart || todayIso())}" /></div>
+                <div><label class="field-label">Müqavilə bitmə</label><input id="o-ce" type="date" class="input mono" value="${esc(o?.contractEnd || addDaysIso(365))}" /></div>
+                <div><label class="field-label">E-poçt</label><input id="o-email" type="email" class="input" value="${esc(o?.email || '')}" /></div>
+              </div>
+              ${
+                !o
+                  ? `<div class="grid-2">
+                      <div><label class="field-label">Panel istifadəçi adı *</label><input id="o-user" class="input mono" required placeholder="mekteb132" /></div>
+                      <div><label class="field-label">Panel şifrəsi *</label><input id="o-pass" class="input mono" required value="${esc(genPassword())}" /></div>
+                    </div>`
+                  : `<div style="font-size:12px;color:var(--muted)">Ödəniş statusu ödəniş qeydlərinə və ödəniş gününə görə avtomatik hesablanır.</div>`
+              }
+              <div><label class="field-label">Daxili qeydlər</label><textarea id="o-notes" rows="2" class="textarea">${esc(o?.notes || '')}</textarea></div>
+              <div class="actions-row"><button type="button" class="btn btn-ghost" data-close-modal="1">Ləğv et</button><button type="submit" class="btn btn-gold">${o ? 'Yadda saxla' : 'Yarat'}</button></div>
+            </form>`);
+          document.getElementById('f-org').onsubmit = (ev) => {
+            ev.preventDefault();
+            const payload = {
+              name: document.getElementById('o-name').value.trim(),
+              contractNo: document.getElementById('o-cno').value.trim(),
+              voen: document.getElementById('o-voen').value.trim(),
+              type: document.getElementById('o-type').value,
+              city: document.getElementById('o-city').value.trim(),
+              teachersCount: Number(document.getElementById('o-tch').value) || 0,
+              address: document.getElementById('o-addr').value.trim(),
+              contactName: document.getElementById('o-cname').value.trim(),
+              contactRole: document.getElementById('o-crole').value.trim(),
+              phone: document.getElementById('o-phone').value.trim(),
+              monthlyFee: Number(document.getElementById('o-fee').value) || 0,
+              billingDay: Math.min(28, Math.max(1, Number(document.getElementById('o-bday').value) || 5)),
+              maxStudents: Number(document.getElementById('o-lim').value) || 200,
+              contractStart: document.getElementById('o-cs').value,
+              contractEnd: document.getElementById('o-ce').value,
+              email: document.getElementById('o-email').value.trim(),
+              notes: document.getElementById('o-notes').value.trim(),
+            };
+            if (o) {
+              const oldFee = o.monthlyFee;
+              
+              Object.assign(o, payload);
+              logEdit('Məktəb/Kurs', 'Redaktə edildi', `${o.name} (Aylıq: ${oldFee}₼ → ${o.monthlyFee}₼)`);
+            } else {
+              const uname = document.getElementById('o-user').value.trim().toLowerCase();
+              const pass = document.getElementById('o-pass').value;
+              if (db.accounts.some((a) => a.username === uname)) return toast('Bu istifadəçi adı artıq var.', true);
+              const oid = 'org-' + Date.now();
+              db.orgs.unshift({ id: oid, ...payload, username: uname, billingStatus: 'pending', lastPaidAt: null, isActive: true, createdAt: nowIso() });
+              db.accounts.push({ id: 'acc-' + Date.now(), username: uname, password: pass, fullName: payload.contactName || payload.name, role: 'institution', orgId: oid, isActive: true, mustChange: true, lastLogin: null });
+              logEdit('Məktəb/Kurs', 'Yeni müəssisə əlavə edildi', `${payload.name} (@${uname}, ${payload.monthlyFee} ₼/ay)`);
+            }
+            saveStore(); closeModal(); toast('Yadda saxlanıldı.'); renderAll();
+          };
+        } else if (act === 'org-detail') {
+          const o = db.orgs.find((x) => x.id === id);
+          const sts = db.orgStudents.filter((s) => s.orgId === id);
+          const pays = db.payments.filter((p) => p.sourceId === id);
+          const totalPaid = pays.reduce((s, p) => s + Number(p.amount || 0), 0);
+          showModal(`
+            <h3 style="margin:0 0 12px;font-size:18px;font-weight:800">${esc(o.name)} · Ətraflı Profil</h3>
+            <div class="grid-2" style="margin-bottom:12px;font-size:12.5px">
+              <div style="padding:12px;border-radius:12px;background:var(--inset)">
+                <strong>Məsul şəxs:</strong> ${esc(o.contactName || '—')} (${esc(o.contactRole || '—')})<br/>
+                <strong>Telefon:</strong> <span class="mono">${esc(o.phone || '—')}</span><br/>
+                <strong>E-poçt:</strong> ${esc(o.email || '—')}<br/>
+                <strong>Ünvan:</strong> ${esc(o.city)}${o.address ? ', ' + esc(o.address) : ''}
+              </div>
+              <div style="padding:12px;border-radius:12px;background:var(--inset)">
+                <strong>Panel girişi:</strong> <span class="mono">@${esc(o.username)}</span><br/>
+                <strong>Müqavilə №:</strong> <span class="mono">${esc(o.contractNo || '—')}</span><br/>
+                <strong>Aylıq ödəniş:</strong> <span class="mono">${esc(money(o.monthlyFee))}</span> (Ayın ${esc(o.billingDay || 5)}-i)<br/>
+                <strong>Cəmi ödənilib:</strong> <strong class="mono" style="color:var(--sage-fg)">${esc(money(totalPaid))}</strong>
+              </div>
+            </div>
+            ${o.notes ? `<div style="padding:10px 12px;border-radius:10px;background:var(--inset);font-size:12px;margin-bottom:12px"><strong>Daxili qeyd:</strong> ${esc(o.notes)}</div>` : ''}
+            <div style="font-size:12px;font-weight:700;margin-bottom:6px">Şagirdlər (${sts.length}/${o.maxStudents}) <span style="font-weight:500;color:var(--muted)">— şagird/valideyn telefonları məxfidir</span></div>
+            <div style="display:grid;gap:5px;margin-bottom:14px">${sts.map((s) => `<div class="flex-between" style="padding:7px 11px;border-radius:9px;background:var(--inset);font-size:12px"><strong>${esc(s.fullName)}</strong><span class="mono">${esc(s.grade)}-ci sinif</span></div>`).join('') || '<div style="font-size:12px;color:var(--muted)">Şagird yoxdur.</div>'}</div>
+            <div style="font-size:12px;font-weight:700;margin-bottom:6px">Ödəniş tarixçəsi (${pays.length})</div>
+            <div style="display:grid;gap:5px;margin-bottom:16px">${pays.map((p) => `<div class="flex-between" style="padding:7px 11px;border-radius:9px;background:var(--inset);font-size:12px"><span>${esc(fmtDate(p.paidAt))} · ${esc(p.recordedBy)}</span><strong class="mono" style="color:var(--sage-fg)">${esc(money(p.amount))}</strong></div>`).join('') || '<div style="font-size:12px;color:var(--muted)">Ödəniş qeydi yoxdur.</div>'}</div>
+            <div class="actions-row"><button type="button" class="btn btn-brand" data-close-modal="1">Bağla</button></div>`);
+        } else if (act === 'pay-org') {
+          const o = db.orgs.find((x) => x.id === id);
+          if (o.monthlyFee <= 0) return toast('Əvvəlcə aylıq ödəniş məbləğini təyin edin.', true);
+          o.lastPaidAt = nowIso();
+          o.billingStatus = 'paid';
+          db.payments.unshift({ id: 'pay-' + Date.now(), sourceType: 'organization', sourceId: o.id, sourceName: o.name, amount: o.monthlyFee, paidAt: nowIso(), recordedBy: ui.current.fullName });
+          logEdit('Məktəb/Kurs', 'Ödəniş qeydə alındı', `${o.name} — ${o.monthlyFee} ₼`);
+          toast('Ödəniş qeydə alındı.');
+          renderAll();
+        } else if (act === 'toggle-org') {
+          const o = db.orgs.find((x) => x.id === id);
+          o.isActive = !o.isActive;
+          const acc = db.accounts.find((a) => a.orgId === o.id);
+          if (acc) acc.isActive = o.isActive;
+          logEdit('Məktəb/Kurs', o.isActive ? 'Giriş açıldı' : 'Giriş bağlandı', o.name);
+          renderAll();
+        } else if (act === 'del-org') {
+          const o = db.orgs.find((x) => x.id === id);
+          if (!confirm(`"${o.name}" müəssisəsini silmək istəyirsiniz?`)) return;
+          db.orgs = db.orgs.filter((x) => x.id !== id);
+          db.accounts = db.accounts.filter((a) => a.orgId !== id);
+          const gone = db.orgStudents.filter((s) => s.orgId === id).map((s) => s.id);
+          db.orgStudents = db.orgStudents.filter((s) => s.orgId !== id);
+          db.results = db.results.filter((r) => !gone.includes(r.studentId));
+          saveStore();
+          logEdit('Məktəb/Kurs', 'Silindi', o.name);
+          renderAll();
+        } else if (act === 'open-ind-form') {
+          const u = id ? db.individuals.find((x) => x.id === id) : null;
+          showModal(`
+            <h3 style="margin:0 0 14px;font-size:18px;font-weight:800">${u ? 'Fərdi istifadəçini redaktə et' : 'Yeni fərdi istifadəçi'}</h3>
+            <form id="f-ind" style="display:grid;gap:10px">
+              <div class="grid-2">
+                <div><label class="field-label">Ad və soyad *</label><input id="i-name" class="input" required value="${esc(u?.fullName || '')}" /></div>
+                <div><label class="field-label">E-poçt *</label><input id="i-email" type="email" class="input" required value="${esc(u?.email || '')}" /></div>
+              </div>
+              <div class="grid-3">
+                <div><label class="field-label">Sinif</label><select id="i-grade" class="select"><option value="9" ${u?.grade === 9 ? 'selected' : ''}>9-cu sinif</option><option value="10" ${u?.grade === 10 ? 'selected' : ''}>10-cu sinif</option><option value="11" ${!u || u.grade === 11 ? 'selected' : ''}>11-ci sinif</option></select></div>
+                <div><label class="field-label">İmtahan qrupu</label><select id="i-grp" class="select">
+                  ${['Buraxılış', 'I qrup', 'II qrup', 'III qrup', 'IV qrup'].map((g) => `<option value="${g}" ${u?.examGroup === g ? 'selected' : ''}>${g}</option>`).join('')}
+                </select></div>
+                <div><label class="field-label">Şəhər</label><input id="i-city" class="input" value="${esc(u?.city || 'Bakı')}" /></div>
+              </div>
+              <div class="grid-2">
+                <div><label class="field-label">Qeydiyyat mənbəyi</label><select id="i-src" class="select">
+                  ${['Üzvi', 'Instagram', 'Tövsiyə', 'Məktəb'].map((s) => `<option value="${s}" ${u?.source === s ? 'selected' : ''}>${s}</option>`).join('')}
+                </select></div>
+                <div><label class="field-label">Hesab statusu</label><select id="i-st" class="select"><option value="active" ${u?.status !== 'frozen' ? 'selected' : ''}>Aktiv</option><option value="frozen" ${u?.status === 'frozen' ? 'selected' : ''}>Dondurulub</option></select></div>
+              </div>
+              <div><label class="field-label">Admin qeydi</label><textarea id="i-notes" rows="2" class="textarea">${esc(u?.notes || '')}</textarea></div>
+              <p style="margin:0;font-size:11.5px;color:var(--muted)">Qeyd: Premium abunəlik yalnız "Ödəniş (+30g)" əməliyyatı ilə aktivləşir.</p>
+              <div class="actions-row"><button type="button" class="btn btn-ghost" data-close-modal="1">Ləğv et</button><button type="submit" class="btn btn-brand">Yadda saxla</button></div>
+            </form>`);
+          document.getElementById('f-ind').onsubmit = (ev) => {
+            ev.preventDefault();
+            const payload = {
+              fullName: document.getElementById('i-name').value.trim(),
+              email: document.getElementById('i-email').value.trim().toLowerCase(),
+              grade: Number(document.getElementById('i-grade').value),
+              examGroup: document.getElementById('i-grp').value,
+              city: document.getElementById('i-city').value.trim(),
+              source: document.getElementById('i-src').value,
+              status: document.getElementById('i-st').value,
+              notes: document.getElementById('i-notes').value.trim(),
+            };
+            if (db.individuals.some((x) => x.email === payload.email && x.id !== u?.id)) return toast('Bu e-poçt artıq qeydiyyatdadır.', true);
+            if (u) {
+              Object.assign(u, payload);
+              logEdit('Fərdi İstifadəçi', 'Redaktə edildi', `${u.fullName} (${u.grade}-ci sinif, ${u.examGroup})`);
+            } else {
+              db.individuals.unshift({ id: 'ind-' + Date.now(), ...payload, plan: 'free', premiumExpiresAt: null, premiumPrice: db.settings.defaultPremiumPrice, createdAt: nowIso() });
+              logEdit('Fərdi İstifadəçi', 'Əlavə edildi', `${payload.fullName} (${payload.email})`);
+            }
+            saveStore(); closeModal(); toast('Yadda saxlanıldı.'); renderAll();
+          };
+        } else if (act === 'ind-pay') {
+          const u = db.individuals.find((x) => x.id === id);
+          const price = Number(db.settings.defaultPremiumPrice || 4.99);
+          if (!confirm(`"${u.fullName}" üçün ${money(price)} ödəniş qəbul edilib Premium 30 gün aktivləşdirilsin?`)) return;
+          u.plan = 'premium';
+          u.premiumPrice = price;
+          u.premiumExpiresAt = addDaysIso(30, u.premiumExpiresAt);
+          db.payments.unshift({ id: 'pay-' + Date.now(), sourceType: 'premium', sourceId: u.id, sourceName: u.fullName, amount: price, paidAt: nowIso(), recordedBy: ui.current.fullName });
+          logEdit('Fərdi İstifadəçi', 'Premium ödəniş (+30g)', `${u.fullName} — ${price} ₼, bitmə: ${fmtDate(u.premiumExpiresAt)}`);
+          toast('Premium aktivləşdirildi.');
+          renderAll();
+        } else if (act === 'ind-cabinet') {
+          const u = db.individuals.find((x) => x.id === id);
+          const ur = db.results.filter((r) => r.studentId === id);
+          const pays = db.payments.filter((p) => p.sourceId === id);
+          const st = indPlanState(u);
+          showModal(`
+            <h3 style="margin:0 0 12px;font-size:18px;font-weight:800">Şəxsi Kabinet · ${esc(u.fullName)}</h3>
+            <div style="padding:12px;border-radius:12px;background:var(--inset);font-size:12.5px;display:grid;gap:5px;margin-bottom:12px">
+              <div class="flex-between"><span>E-poçt:</span><strong class="mono">${esc(u.email)}</strong></div>
+              <div class="flex-between"><span>Sinif / Qrup:</span><strong>${esc(u.grade)}-ci sinif · ${esc(u.examGroup || 'Buraxılış')}</strong></div>
+              <div class="flex-between"><span>Şəhər / Mənbə:</span><span>${esc(u.city || 'Bakı')} · ${esc(u.source || 'Üzvi')}</span></div>
+              <div class="flex-between"><span>Plan:</span><span class="pill ${st.cls}">${esc(st.label)}</span></div>
+            </div>
+            <div class="grid-3" style="margin-bottom:12px">${['math', 'aze', 'eng']
+              .map((sid) => {
+                const sub = ur.filter((r) => r.subjectId === sid);
+                const p = sub.length ? Math.round(sub.reduce((a, b) => a + b.percent, 0) / sub.length) : 0;
+                return `<div style="padding:10px;border-radius:11px;background:var(--inset);text-align:center"><div style="font-size:11px;color:var(--muted)">${esc(SUBJECTS[sid])}</div><div class="mono" style="font-size:16px;font-weight:800;color:var(--brand-fg)">${p}%</div></div>`;
+              })
+              .join('')}</div>
+            <div style="font-size:12px;font-weight:700;margin-bottom:6px">Ödəniş tarixçəsi (${pays.length})</div>
+            <div style="display:grid;gap:5px;margin-bottom:12px">${pays.map((p) => `<div class="flex-between" style="padding:7px 10px;border-radius:8px;background:var(--inset);font-size:12px"><span>${esc(fmtDate(p.paidAt))} · ${esc(p.recordedBy)}</span><strong class="mono" style="color:var(--sage-fg)">${esc(money(p.amount))}</strong></div>`).join('') || '<div style="font-size:12px;color:var(--muted)">Ödəniş yoxdur.</div>'}</div>
+            <div style="font-size:12px;font-weight:700;margin-bottom:6px">Sınaq nəticələri (${ur.length})</div>
+            <div style="display:grid;gap:5px;margin-bottom:14px">${ur.map((r) => `<div class="flex-between" style="padding:7px 10px;border-radius:8px;background:var(--inset);font-size:12px"><span>${esc(SUBJECTS[r.subjectId])} · ${esc(fmtDate(r.createdAt))}</span><strong class="mono">${r.percent}% (${r.correct}/${r.total})</strong></div>`).join('') || '<div style="font-size:12px;color:var(--muted)">Nəticə yoxdur.</div>'}</div>
+            <div class="actions-row"><button type="button" class="btn btn-brand" data-close-modal="1">Bağla</button></div>`);
+        } else if (act === 'del-ind') {
+          const u = db.individuals.find((x) => x.id === id);
+          if (!confirm(`"${u.fullName}" istifadəçisini silmək istəyirsiniz?`)) return;
+          db.individuals = db.individuals.filter((x) => x.id !== id);
+          db.results = db.results.filter((r) => r.studentId !== id);
+          saveStore();
+          logEdit('Fərdi İstifadəçi', 'Silindi', `${u.fullName} (${u.email})`);
+          renderAll();
+        } else if (act === 'open-st-form') {
+          const s = id ? db.orgStudents.find((x) => x.id === id) : null;
+          showModal(`
+            <h3 style="margin:0 0 12px;font-size:18px;font-weight:800">${s ? 'Şagirdi redaktə et' : 'Yeni şagird əlavə et'}</h3>
+            <form id="f-st" style="display:grid;gap:10px">
+              <div class="grid-2">
+                <div><label class="field-label">Ad və soyad *</label><input id="s-n" class="input" required value="${esc(s?.fullName || '')}" /></div>
+                <div><label class="field-label">E-poçt *</label><input id="s-e" type="email" class="input" required value="${esc(s?.email || '')}" /></div>
+              </div>
+              <div class="grid-2">
+                <div><label class="field-label">Sinif</label><select id="s-g" class="select"><option value="9" ${s?.grade === 9 ? 'selected' : ''}>9-cu sinif</option><option value="10" ${s?.grade === 10 ? 'selected' : ''}>10-cu sinif</option><option value="11" ${!s || s.grade === 11 ? 'selected' : ''}>11-ci sinif</option></select></div>
+                <div><label class="field-label">Şagird telefonu (məxfi)</label><input id="s-sp" class="input mono" value="${esc(s?.studentPhone || '')}" placeholder="+994..." /></div>
+              </div>
+              <div class="grid-2">
+                <div><label class="field-label">Valideyn adı (məxfi)</label><input id="s-pn" class="input" value="${esc(s?.parentName || '')}" /></div>
+                <div><label class="field-label">Valideyn WhatsApp (məxfi)</label><input id="s-pp" class="input mono" value="${esc(s?.parentPhone || '')}" placeholder="+994..." /></div>
+              </div>
+              <div class="actions-row"><button type="button" class="btn btn-ghost" data-close-modal="1">Ləğv et</button><button type="submit" class="btn btn-brand">Yadda saxla</button></div>
+            </form>`);
+          document.getElementById('f-st').onsubmit = (ev) => {
+            ev.preventDefault();
+            const payload = {
+              fullName: document.getElementById('s-n').value.trim(),
+              email: document.getElementById('s-e').value.trim().toLowerCase(),
+              grade: Number(document.getElementById('s-g').value),
+              studentPhone: document.getElementById('s-sp').value.trim(),
+              parentName: document.getElementById('s-pn').value.trim(),
+              parentPhone: document.getElementById('s-pp').value.trim(),
+            };
+            if (!s && db.orgStudents.filter((x) => x.orgId === ui.current.orgId).length >= (db.orgs.find((o) => o.id === ui.current.orgId)?.maxStudents || 0)) return toast('Şagird limitinə çatılıb.', true);
+            if (db.orgStudents.some((x) => x.email === payload.email && x.orgId === ui.current.orgId && x.id !== s?.id)) return toast('Bu e-poçt artıq əlavə olunub.', true);
+            if (s) Object.assign(s, payload);
+            else db.orgStudents.unshift({ id: 'st-' + Date.now(), orgId: ui.current.orgId, ...payload, createdAt: nowIso() });
+            saveStore(); closeModal(); toast('Şagird yadda saxlanıldı.'); renderAll();
+          };
+        } else if (act === 'del-st') {
+          if (!confirm('Bu şagirdi silmək istəyirsiniz?')) return;
+          db.orgStudents = db.orgStudents.filter((x) => x.id !== id);
+          db.results = db.results.filter((r) => r.studentId !== id);
+          saveStore(); renderAll();
+        } else if (act === 'wa-student' || act === 'wa-result') {
+          const org = db.orgs.find((o) => o.id === ui.current.orgId);
+          let st, msg;
+          if (act === 'wa-student') {
+            st = db.orgStudents.find((x) => x.id === id);
+            const sr = db.results.filter((r) => r.studentId === id);
+            const avg = sr.length ? Math.round(sr.reduce((a, b) => a + b.percent, 0) / sr.length) : 0;
+            msg = `Salam, ${st.parentName || 'Hörmətli valideyn'}!\n${org.name} · Career Arena hesabatı:\nŞagird: ${st.fullName} (${st.grade}-ci sinif)\nSınaq sayı: ${sr.length}\nOrta nəticə: ${avg}%`;
+          } else {
+            const r = db.results.find((x) => x.id === id);
+            st = db.orgStudents.find((x) => x.id === r.studentId);
+            msg = `Salam, ${st?.parentName || 'Hörmətli valideyn'}!\n${org.name} · Career Arena imtahan hesabatı:\nŞagird: ${st?.fullName} (${r.grade}-ci sinif)\nFənn: ${SUBJECTS[r.subjectId]}\nNəticə: ${r.percent}% (${r.correct}/${r.total})`;
+          }
+          showModal(`
+            <h3 style="margin:0 0 12px;font-size:18px;font-weight:800">WhatsApp hesabatı</h3>
+            <div style="display:grid;gap:10px">
+              <div><label class="field-label">Valideyn WhatsApp nömrəsi</label><input id="wa-p" class="input mono" value="${esc(st?.parentPhone || '')}" /></div>
+              <div><label class="field-label">Mətn</label><textarea id="wa-m" rows="6" class="textarea">${esc(msg)}</textarea></div>
+              <div class="actions-row"><button type="button" class="btn btn-ghost" data-close-modal="1">Ləğv et</button><button type="button" class="btn btn-sage" id="wa-go">WhatsApp-da aç</button></div>
+            </div>`);
+          document.getElementById('wa-go').onclick = () => {
+            const d = waNumber(document.getElementById('wa-p').value);
+            if (!d) return toast('Valideyn nömrəsini daxil edin.', true);
+            window.open(`https://wa.me/${d}?text=${encodeURIComponent(document.getElementById('wa-m').value)}`, '_blank', 'noopener,noreferrer');
+            closeModal();
+          };
+        } else if (act === 'open-res-form') {
+          const people = ui.current.role === 'institution' ? db.orgStudents.filter((s) => s.orgId === ui.current.orgId) : [...db.individuals, ...db.orgStudents];
+          if (!people.length) return toast('Əvvəlcə şagird və ya fərdi istifadəçi əlavə edin.', true);
+          showModal(`
+            <h3 style="margin:0 0 12px;font-size:18px;font-weight:800">Yeni imtahan nəticəsi</h3>
+            <form id="f-res" style="display:grid;gap:10px">
+              <div><label class="field-label">Şagird</label><select id="r-st" class="select">${people.map((p) => `<option value="${esc(p.id)}">${esc(p.fullName)} (${p.grade}-ci sinif)</option>`).join('')}</select></div>
+              <div class="grid-3">
+                <div><label class="field-label">Fənn</label><select id="r-sub" class="select"><option value="math">Riyaziyyat</option><option value="aze">Azərbaycan dili</option><option value="eng">İngilis dili</option></select></div>
+                <div><label class="field-label">Ümumi sual</label><input id="r-tot" type="number" min="1" class="input mono" value="25" /></div>
+                <div><label class="field-label">Düzgün</label><input id="r-cor" type="number" min="0" class="input mono" value="20" /></div>
+              </div>
+              <div class="actions-row"><button type="button" class="btn btn-ghost" data-close-modal="1">Ləğv et</button><button type="submit" class="btn btn-brand">Əlavə et</button></div>
+            </form>`);
+          document.getElementById('f-res').onsubmit = (ev) => {
+            ev.preventDefault();
+            const sid = document.getElementById('r-st').value;
+            const p = people.find((x) => x.id === sid);
+            const tot = Math.max(1, Number(document.getElementById('r-tot').value));
+            const cor = Math.min(tot, Math.max(0, Number(document.getElementById('r-cor').value)));
+            const sub = document.getElementById('r-sub').value;
+            const pct = Math.round((cor / tot) * 100);
+            db.results.unshift({ id: 'res-' + Date.now(), studentId: sid, subjectId: sub, grade: p.grade, total: tot, correct: cor, wrong: tot - cor, blank: 0, percent: pct, createdAt: nowIso() });
+            logEdit('Nəticələr', 'Nəticə əlavə edildi', `${p.fullName} — ${SUBJECTS[sub]} ${pct}%`);
+            saveStore(); closeModal(); renderAll();
+          };
+        } else if (act === 'del-res') {
+          if (!confirm('Bu nəticəni silmək istəyirsiniz?')) return;
+          db.results = db.results.filter((x) => x.id !== id);
+          logEdit('Nəticələr', 'Nəticə silindi', id);
+          renderAll();
+        } else if (act === 'open-exp-form') {
+          const ex = id ? db.expenses.find((x) => x.id === id) : null;
+          showModal(`
+            <h3 style="margin:0 0 12px;font-size:18px;font-weight:800">${ex ? 'Xərci redaktə et' : 'Yeni aylıq xərc'}</h3>
+            <form id="f-exp" style="display:grid;gap:10px">
+              <div><label class="field-label">Xərcin adı *</label><input id="e-t" class="input" required value="${esc(ex?.title || '')}" /></div>
+              <div><label class="field-label">Kateqoriya</label><input id="e-c" class="input" value="${esc(ex?.category || 'Əməliyyat')}" /></div>
+              <div class="grid-2">
+                <div><label class="field-label">Faktiki xərc (₼)</label><input id="e-a" type="number" min="0" step="0.01" class="input mono" value="${esc(ex?.amount ?? 0)}" /></div>
+                <div><label class="field-label">Xərc limiti (₼)</label><input id="e-l" type="number" min="0" step="0.01" class="input mono" value="${esc(ex?.limitAmount ?? 0)}" /></div>
+              </div>
+              <div class="actions-row"><button type="button" class="btn btn-ghost" data-close-modal="1">Ləğv et</button><button type="submit" class="btn btn-brand">Yadda saxla</button></div>
+            </form>`);
+          document.getElementById('f-exp').onsubmit = (ev) => {
+            ev.preventDefault();
+            const d = { title: document.getElementById('e-t').value.trim(), category: document.getElementById('e-c').value.trim(), amount: Number(document.getElementById('e-a').value) || 0, limitAmount: Number(document.getElementById('e-l').value) || 0, month: ui.finMonth };
+            if (ex) {
+              const old = ex.amount;
+              Object.assign(ex, d);
+              logEdit('Maliyyə', 'Xərc redaktə edildi', `${d.title}: ${old}₼ → ${d.amount}₼ (Limit: ${d.limitAmount}₼)`);
+            } else {
+              db.expenses.unshift({ id: 'exp-' + Date.now(), ...d });
+              logEdit('Maliyyə', 'Yeni xərc əlavə edildi', `${d.title}: ${d.amount}₼ / Limit ${d.limitAmount}₼`);
+            }
+            saveStore(); closeModal(); renderAll();
+          };
+        } else if (act === 'del-exp') {
+          const ex = db.expenses.find((x) => x.id === id);
+          if (!confirm(`"${ex.title}" xərcini silmək istəyirsiniz?`)) return;
+          db.expenses = db.expenses.filter((x) => x.id !== id);
+          logEdit('Maliyyə', 'Xərc silindi', `${ex.title} (${ex.amount}₼)`);
+          renderAll();
+        } else if (act === 'open-adm-form') {
+          showModal(`
+            <h3 style="margin:0 0 12px;font-size:18px;font-weight:800">Yeni admin əlavə et</h3>
+            <form id="f-adm" style="display:grid;gap:10px">
+              <div><label class="field-label">Ad və soyad *</label><input id="a-n" class="input" required /></div>
+              <div><label class="field-label">İstifadəçi adı *</label><input id="a-u" class="input mono" required /></div>
+              <div><label class="field-label">İlkin şifrə *</label><input id="a-p" class="input mono" required value="${esc(genPassword())}" /></div>
+              <div class="actions-row"><button type="button" class="btn btn-ghost" data-close-modal="1">Ləğv et</button><button type="submit" class="btn btn-brand">Yarat</button></div>
+            </form>`);
+          document.getElementById('f-adm').onsubmit = (ev) => {
+            ev.preventDefault();
+            const u = document.getElementById('a-u').value.trim().toLowerCase();
+            if (db.accounts.some((a) => a.username === u)) return toast('Bu istifadəçi adı artıq var.', true);
+            const n = document.getElementById('a-n').value.trim();
+            db.accounts.push({ id: 'adm-' + Date.now(), username: u, password: document.getElementById('a-p').value, fullName: n, role: 'admin', orgId: null, isActive: true, mustChange: true, lastLogin: null });
+            logEdit('Adminlər', 'Yeni admin təyin edildi', `${n} (@${u})`);
+            saveStore(); closeModal(); renderAll();
+          };
+        } else if (act === 'reset-pass') {
+          const a = db.accounts.find((x) => x.id === id);
+          if (ui.current.role !== 'super_admin' && a.id !== ui.current.id) return toast('Bu əməliyyat üçün icazəniz yoxdur.', true);
+          a.mustChange = true;
+          const np = genPassword();
+          a.password = np;
+          logEdit('Təhlükəsizlik', 'Şifrə sıfırlandı', `${a.fullName} (@${a.username})`);
+          showModal(`<h3 style="margin:0 0 10px">Yeni şifrə · ${esc(a.fullName)}</h3><div class="mono" style="padding:12px;border-radius:10px;background:var(--inset);margin-bottom:14px">İstifadəçi: <strong>@${esc(a.username)}</strong><br/>Yeni şifrə: <strong style="color:var(--brand-fg)">${esc(np)}</strong></div><div class="actions-row"><button type="button" class="btn btn-brand" data-close-modal="1">Bağla</button></div>`);
+        } else if (act === 'toggle-adm') {
+          const a = db.accounts.find((x) => x.id === id);
+          a.isActive = !a.isActive;
+          logEdit('Adminlər', a.isActive ? 'Aktiv edildi' : 'Dayandırıldı', `${a.fullName} (@${a.username})`);
+          renderAll();
+        } else if (act === 'del-adm') {
+          const a = db.accounts.find((x) => x.id === id);
+          if (!confirm(`"${a.fullName}" hesabını silmək istəyirsiniz?`)) return;
+          db.accounts = db.accounts.filter((x) => x.id !== id);
+          logEdit('Adminlər', 'Silindi', `${a.fullName} (@${a.username})`);
+          renderAll();
+        } else if (act === 'export-json') {
+          const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `career-arena-backup-${todayIso()}.json`;
+          a.click();
+          toast('Ehtiyat nüsxə yükləndi.');
+        } else if (act === 'factory-reset') {
+          if (prompt('Bütün data silinəcək. Təsdiq üçün SIFIRLA yazın:') !== 'SIFIRLA') return;
+          db = freshData();
+          saveStore();
+          try { sessionStorage.removeItem('ca_sess'); } catch {}
+          location.reload();
+        }
+      });
+    </script>
+  </body>
+</html>
