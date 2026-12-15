@@ -1,0 +1,432 @@
+<!DOCTYPE html><html lang="az"><head>
+  <meta charset="UTF-8">
+  <script>try{var t=localStorage.getItem('career_arena_theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Arena — Şirkət İşə Qəbul Portalı (Gələcək Modul)</title>
+  <meta name="description" content="Şirkət portalı: vakansiya və namizəd kəşfi (gələcək modul).">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/img/aren.svg">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta property="og:title" content="Career Arena — Şirkət İşə Qəbul Portalı (Gələcək Modul)">
+  <meta property="og:description" content="Şirkət portalı: vakansiya və namizəd kəşfi (gələcək modul).">
+  <meta property="og:type" content="website">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="../assets/css/tailwind.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <meta name="theme-color" content="#2F5D50">
+  <link rel="stylesheet" href="../assets/css/shared.css">
+  <link rel="stylesheet" href="../assets/css/dark.css">
+</head>
+<body class="bg-surface-page text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <a href="#main-content" class="skip-link">Əsas məzmuna keç</a>
+
+  <!-- Root App Shell (min-h-screen, never h-screen) -->
+  <div class="min-h-[1024px] flex bg-surface-page">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 z-30 bg-on-surface/30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Separate Recruiter Left Sidebar (264px on desktop) -->
+    <aside id="app-sidebar" aria-label="İşə qəbul portalı naviqasiyası" class="fixed inset-y-0 left-0 z-40 w-[264px] min-h-[1024px] bg-surface border-r border-outline-subtle flex flex-col justify-between transition-transform duration-surface-enter ease-surface-enter -translate-x-full lg:translate-x-0 lg:static lg:shrink-0">
+      <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+        <!-- Career Arena Brand Logo + Mobile Close -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <a href="#recruiter-overview" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green rounded-sm">
+            <div class="w-9 h-9 rounded-md bg-forest-green flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 3L4 8V16L12 21L20 16V8L12 3Z" stroke="#FFFFFF" stroke-width="1.75" stroke-linejoin="round"></path>
+                <path d="M12 7.5L16 10V14L12 16.5L8 14V10L12 7.5Z" fill="#CFAA5B"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-on-surface tracking-tight">Career Arena</span>
+              <span class="font-label text-label-sm text-gold-text">Şirkət Portalı</span>
+            </div>
+          </a>
+          <button id="sidebar-close-btn" type="button" aria-label="Menyunu bağla" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Workspace Switcher: Recruitment Portal (Future Module) -->
+        <div class="px-3 py-2.5 rounded-md bg-surface-subtle border border-outline-subtle flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="w-2 h-2 rounded-full bg-gold-accent shrink-0" aria-hidden="true"></span>
+            <span class="font-label text-label-lg text-forest-green truncate">Recruitment Portal</span>
+          </div>
+          <span class="px-1.5 py-0.5 rounded-sm bg-gold-container text-on-gold-container font-label text-label-sm shrink-0">Yeni</span>
+        </div>
+
+        <!-- Recruiter-Specific Navigation -->
+        <nav class="flex flex-col gap-1" aria-label="İşə qəbul bölmələri">
+          <a href="dashboard.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-forest-green text-on-forest-green transition-colors duration-state-change shadow-sm">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg">İşə Qəbul Paneli</span>
+          </a>
+
+          <a href="#job-posting-section" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">post_add</span>
+            <span class="font-body text-body-md">Vakansiya Elanı</span>
+          </a>
+
+          <a href="#candidate-discovery-section" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person_search</span>
+            <span class="font-body text-body-md">Namizəd Kəşfi</span>
+          </a>
+
+          <a href="#application-pipeline-section" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">view_kanban</span>
+            <span class="font-body text-body-md">Müraciət Mərhələləri</span>
+          </a>
+
+          <a href="#privacy-trust-section" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+            <span class="font-body text-body-md">Məxfilik &amp; Razılıq</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Sidebar: Switch back to Candidate Interview Arena -->
+      <div class="p-gutter-lg pt-gutter-md border-t border-outline-subtle flex flex-col gap-gutter-md">
+        <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded bg-surface-page border border-outline-subtle text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-forest-green" aria-hidden="true">swap_horiz</span>
+          <span class="font-label text-label-md">Interview Arena-ya keç</span>
+        </a>
+
+        <a id="sidebar-journey" href="dashboard.html" class="p-3 rounded-md bg-surface-page border border-outline-subtle flex flex-col gap-2 hover:border-forest-green"></a>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Persistent Top Bar (72px) -->
+      <header class="sticky top-0 z-20 min-h-[72px] bg-surface border-b border-outline-subtle px-gutter-md md:px-gutter-xl py-3 flex items-center justify-between gap-gutter-md">
+        <!-- Left: Mobile Toggle + Breadcrumbs & Page Title -->
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button id="sidebar-open-btn" type="button" aria-label="Menyunu aç" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface border border-outline-subtle text-on-surface hover:bg-surface-subtle transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+
+          <div class="flex flex-col min-w-0">
+            <nav aria-label="Yol göstəricisi" class="flex items-center gap-1.5 text-on-surface-muted">
+              <a href="../index.html" class="font-label text-label-sm">Career Arena</a>
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">chevron_right</span>
+              <span class="font-label text-label-sm">Şirkət Portalı</span>
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">chevron_right</span>
+              <span class="font-label text-label-sm text-forest-green">İşə Qəbul</span>
+            </nav>
+            <h2 class="font-headline text-headline-sm text-on-surface">Şirkət İşə Qəbul Portalı</h2>
+          </div>
+        </div>
+
+        <!-- Right: Search, Recruiter Profile -->
+        <div class="flex items-center gap-gutter-sm md:gap-gutter-md shrink-0">
+          <div class="relative hidden md:flex items-center w-64 lg:w-72">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input id="global-recruiter-search" type="search" placeholder="Namizəd və ya bacarıq axtar..." aria-label="Namizəd və ya bacarıq axtar" class="w-full pl-9 pr-12 py-2 rounded bg-surface-page border border-outline-subtle font-body text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-forest-green focus:ring-1 focus:ring-forest-green transition-colors duration-state-change">
+            <span class="font-mono text-mono-sm text-on-surface-muted bg-surface border border-outline-subtle rounded-sm px-1.5 py-0.5 absolute right-2 pointer-events-none">⌘K</span>
+          </div>
+
+          <!-- Recruiter Profile (Neutral Initials Avatar) -->
+          <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-outline-subtle">
+            <div role="img" aria-label="Kamran Əliyev rekruter nişanı" class="w-10 h-10 rounded-full bg-forest-green text-on-forest-green border border-outline-subtle flex items-center justify-center shrink-0">
+              <span class="font-label text-label-md">KƏ</span>
+            </div>
+            <div class="hidden sm:flex flex-col">
+              <span class="font-label text-label-lg text-on-surface leading-tight">Kamran Əliyev</span>
+              <span class="font-label text-label-sm text-on-surface-muted">HR &amp; İstedad Rəhbəri</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main id="main-content" tabindex="-1" class="flex-1 p-gutter-md md:p-gutter-xl pb-24 max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- ========================================================= -->
+        <!-- 1. RECRUITER DASHBOARD OVERVIEW                           -->
+        <!-- ========================================================= -->
+        <section id="recruiter-overview" aria-label="İşə qəbul idarə paneli" class="flex flex-col gap-gutter-md">
+          <div class="bg-surface border border-outline-subtle rounded-xl p-gutter-lg md:p-gutter-xl shadow-[0_1px_2px_rgba(22,29,27,0.04),0_6px_20px_-4px_rgba(22,29,27,0.03)] flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs max-w-2xl">
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-subtle text-forest-green w-fit">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">corporate_fare</span>
+                  <span class="font-label text-label-sm">Gələcək Modul • Şirkətlər üçün B2B</span>
+                </span>
+              </div>
+              <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+                Təsdiqlənmiş bacarıqlara əsaslanan şəffaf işə qəbul
+              </h1>
+              <p class="font-body text-body-md text-on-surface-muted text-pretty">
+                Exam Arena və Video Müsahibə nəticələri ilə təsdiqlənmiş namizədləri kəşf edin. Şəxsi CV məlumatlarına yalnız namizəd icazəsi ilə baxılır.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+              <a href="#job-posting-section" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-forest-green hover:bg-forest-green-hover text-on-forest-green font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green transition-colors duration-state-change shadow-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                <span>Yeni vakansiya yarat</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 4 Recruiter KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+            <div class="bg-forest-green text-on-forest-green rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-sm shadow-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-forest-green/80">Aktiv vakansiyalar</span>
+                <span class="material-symbols-outlined text-[20px] text-gold-accent" aria-hidden="true">work</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span id="kpi-vacancies" class="font-headline text-headline-lg tabular-nums">4</span>
+                <span class="font-label text-label-sm text-gold-container">Bakı &amp; Hibrid</span>
+              </div>
+              <p class="font-body text-body-sm text-on-forest-green/90">Məhsul, Data və Mühəndislik</p>
+            </div>
+
+            <div class="bg-surface border border-outline-subtle rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-sm shadow-[0_1px_2px_rgba(22,29,27,0.04)]">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-surface-muted">Namizəd hovuzu</span>
+                <span class="material-symbols-outlined text-[18px] text-forest-green" aria-hidden="true">groups</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-headline text-headline-lg text-on-surface tabular-nums">48</span>
+                <span class="font-label text-label-sm text-forest-green tabular-nums">+12 bu həftə</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted">Razılıq əsaslı profillər</p>
+            </div>
+
+            <div class="bg-surface border border-outline-subtle rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-sm shadow-[0_1px_2px_rgba(22,29,27,0.04)]">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-surface-muted">Qısa siyahı</span>
+                <span class="material-symbols-outlined text-[18px] text-forest-green" aria-hidden="true">fact_check</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span id="kpi-shortlisted" class="font-headline text-headline-lg text-on-surface tabular-nums">2</span>
+                <span class="font-label text-label-sm text-gold-text">85%+ uyğunluq</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted">Bacarıq əsaslı seçim</p>
+            </div>
+
+            <div class="bg-surface border border-outline-subtle rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-sm shadow-[0_1px_2px_rgba(22,29,27,0.04)]">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-surface-muted">Müsahibə mərhələsi</span>
+                <span class="material-symbols-outlined text-[18px] text-forest-green" aria-hidden="true">videocam</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span id="kpi-interviews" class="font-headline text-headline-lg text-on-surface tabular-nums">1</span>
+                <span class="font-label text-label-sm text-forest-green">Planlaşdırılıb</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted">Bu həftə aktiv görüşlər</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. CANDIDATE DISCOVERY + 4. MATCHING + 6. PIPELINE        -->
+        <!-- ========================================================= -->
+        <section id="candidate-discovery-section" aria-label="Namizəd kəşfi və uyğunluq" class="bg-surface border border-outline-subtle rounded-xl p-gutter-lg shadow-[0_1px_2px_rgba(22,29,27,0.04)] flex flex-col gap-gutter-md">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-subtle">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Namizəd Kəşfi və Şəffaf Uyğunluq</h2>
+              <p class="font-body text-body-sm text-on-surface-muted mt-0.5">
+                Aktiv vakansiya: <strong class="font-label text-forest-green">Baş Məhsul Meneceri — AzərFinTech ASC</strong> • Sıralama yalnız bacarıq və qiymətləndirmə nəticələrinə əsaslanır.
+              </p>
+            </div>
+
+            <!-- Anti-Bias / Fairness Badge -->
+            <div class="px-3 py-2 rounded-md bg-surface-subtle border border-outline-subtle flex items-center gap-2 shrink-0">
+              <span class="material-symbols-outlined text-[18px] text-forest-green" aria-hidden="true">balance</span>
+              <span class="font-label text-label-sm text-forest-green">Qərəzsiz sıralama: Yaş, cins və foto nəzərə alınmır</span>
+            </div>
+          </div>
+
+          <!-- Discovery Filters -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div>
+              <label for="filter-skill" class="sr-only">Bacarıq axtar</label>
+              <input id="filter-skill" type="search" placeholder="Bacarıq (məs. SQL, Agile)..." class="w-full px-3 py-2 rounded bg-surface-page border border-outline-subtle font-body text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-forest-green focus-visible:ring-2 focus-visible:ring-forest-green">
+            </div>
+            <div>
+              <label for="filter-field" class="sr-only">Karyera sahəsi</label>
+              <select id="filter-field" class="w-full px-3 py-2 rounded bg-surface-page border border-outline-subtle font-body text-body-sm text-on-surface focus:outline-none focus:border-forest-green focus-visible:ring-2 focus-visible:ring-forest-green">
+                <option value="all">Bütün sahələr</option>
+                <option value="Məhsul İdarəetməsi">Məhsul İdarəetməsi</option>
+                <option value="Data Analitikası">Data Analitikası</option>
+              </select>
+            </div>
+            <div>
+              <label for="filter-exp" class="sr-only">Təcrübə səviyyəsi</label>
+              <select id="filter-exp" class="w-full px-3 py-2 rounded bg-surface-page border border-outline-subtle font-body text-body-sm text-on-surface focus:outline-none focus:border-forest-green focus-visible:ring-2 focus-visible:ring-forest-green">
+                <option value="all">Bütün təcrübə səviyyələri</option>
+                <option value="3-5 il">3–5 il təcrübə</option>
+                <option value="5+ il">5+ il təcrübə</option>
+              </select>
+            </div>
+            <div>
+              <label for="filter-loc" class="sr-only">Məkan</label>
+              <select id="filter-loc" class="w-full px-3 py-2 rounded bg-surface-page border border-outline-subtle font-body text-body-sm text-on-surface focus:outline-none focus:border-forest-green focus-visible:ring-2 focus-visible:ring-forest-green">
+                <option value="all">Bütün məkanlar</option>
+                <option value="Bakı">Bakı</option>
+                <option value="Uzaqdan">Uzaqdan</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 6. Application Pipeline Stage Filter Pills -->
+          <div id="application-pipeline-section" class="flex flex-wrap items-center gap-1.5 pt-1" role="tablist" aria-label="Müraciət mərhələləri filtri">
+            <button type="button" data-stage-filter="all" class="stage-filter-btn px-3 py-1.5 rounded-full bg-forest-green text-on-forest-green font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green">Hamısı (4)</button>
+            <button type="button" data-stage-filter="Yeni" class="stage-filter-btn px-3 py-1.5 rounded-full bg-surface-page border border-outline-subtle text-on-surface-muted hover:text-on-surface font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green">Yeni</button>
+            <button type="button" data-stage-filter="Baxılır" class="stage-filter-btn px-3 py-1.5 rounded-full bg-surface-page border border-outline-subtle text-on-surface-muted hover:text-on-surface font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green">Baxılır</button>
+            <button type="button" data-stage-filter="Qısa siyahı" class="stage-filter-btn px-3 py-1.5 rounded-full bg-surface-page border border-outline-subtle text-on-surface-muted hover:text-on-surface font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green">Qısa siyahı</button>
+            <button type="button" data-stage-filter="Müsahibə" class="stage-filter-btn px-3 py-1.5 rounded-full bg-surface-page border border-outline-subtle text-on-surface-muted hover:text-on-surface font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green">Müsahibə</button>
+            <button type="button" data-stage-filter="Rədd edildi" class="stage-filter-btn px-3 py-1.5 rounded-full bg-surface-page border border-outline-subtle text-on-surface-muted hover:text-on-surface font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green">Rədd edildi</button>
+          </div>
+
+          <!-- Candidate Cards Grid (Rendered by JS) -->
+          <div id="candidates-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md items-stretch"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2. JOB POSTING FORM + 7. PRIVACY & TRUST                  -->
+        <!-- ========================================================= -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Left 7 Cols: 2. Job Posting Form -->
+          <section id="job-posting-section" aria-label="Yeni vakansiya elanı" class="xl:col-span-7 bg-surface border border-outline-subtle rounded-xl p-gutter-lg shadow-[0_1px_2px_rgba(22,29,27,0.04)] flex flex-col gap-gutter-md">
+            <div class="pb-gutter-sm border-b border-outline-subtle flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-md bg-surface-subtle text-forest-green flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">post_add</span>
+              </span>
+              <div>
+                <h2 class="font-headline text-headline-sm text-on-surface">Yeni Vakansiya Yerləşdir</h2>
+                <p class="font-body text-body-sm text-on-surface-muted">Vakansiya tələbləri namizədlərlə avtomatik bacarıq uyğunluğu üçün istifadə olunur.</p>
+              </div>
+            </div>
+
+            <form id="job-post-form" class="flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-1.5">
+                  <label for="job-title" class="font-label text-label-md text-on-surface">Vakansiya adı</label>
+                  <input id="job-title" type="text" required placeholder="məs. Baş Məhsul Meneceri" class="w-full px-3 py-2 rounded bg-surface-page border border-outline-subtle font-body text-body-sm text-on-surface focus:outline-none focus:border-forest-green focus-visible:ring-2 focus-visible:ring-forest-green">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="job-company" class="font-label text-label-md text-on-surface">Şirkət adı</label>
+                  <input id="job-company" type="text" value="AzərFinTech ASC" required class="w-full px-3 py-2 rounded bg-surface-page border border-outline-subtle font-body text-body-sm text-on-surface focus:outline-none focus:border-forest-green focus-visible:ring-2 focus-visible:ring-forest-green">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="job-location" class="font-label text-label-md text-on-surface">Məkan</label>
+                  <input id="job-location" type="text" value="Bakı, Azərbaycan" required class="w-full px-3 py-2 rounded bg-surface-page border border-outline-subtle font-body text-body-sm text-on-surface focus:outline-none focus:border-forest-green focus-visible:ring-2 focus-visible:ring-forest-green">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="job-type" class="font-label text-label-md text-on-surface">İş formatı</label>
+                  <select id="job-type" class="w-full px-3 py-2 rounded bg-surface-page border border-outline-subtle font-body text-body-sm text-on-surface focus:outline-none focus:border-forest-green focus-visible:ring-2 focus-visible:ring-forest-green">
+                    <option selected>Tam ştat • Hibrid</option>
+                    <option>Tam ştat • Ofis</option>
+                    <option>Uzaqdan (Remote)</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="job-skills" class="font-label text-label-md text-on-surface">Tələb olunan bacarıqlar</label>
+                  <input id="job-skills" type="text" placeholder="Product Strategy, SQL, Agile" class="w-full px-3 py-2 rounded bg-surface-page border border-outline-subtle font-body text-body-sm text-on-surface focus:outline-none focus:border-forest-green focus-visible:ring-2 focus-visible:ring-forest-green">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="job-exp" class="font-label text-label-md text-on-surface">Təcrübə səviyyəsi</label>
+                  <select id="job-exp" class="w-full px-3 py-2 rounded bg-surface-page border border-outline-subtle font-body text-body-sm text-on-surface focus:outline-none focus:border-forest-green focus-visible:ring-2 focus-visible:ring-forest-green">
+                    <option>Başlanğıc (1–2 il)</option>
+                    <option selected>Orta (3–5 il)</option>
+                    <option>Baş (5+ il)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="job-desc" class="font-label text-label-md text-on-surface">Vakansiya təsviri</label>
+                <textarea id="job-desc" rows="3" placeholder="Vəzifə öhdəlikləri və gözlənilən nəticələr..." class="w-full px-3 py-2 rounded bg-surface-page border border-outline-subtle font-body text-body-sm text-on-surface focus:outline-none focus:border-forest-green focus-visible:ring-2 focus-visible:ring-forest-green"></textarea>
+              </div>
+
+              <div class="flex items-center justify-end">
+                <button type="submit" class="px-5 py-2.5 rounded bg-forest-green hover:bg-forest-green-hover text-on-forest-green font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green transition-colors duration-state-change">
+                  Vakansiyanı dərc et
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Right 5 Cols: 7. Privacy & Trust Architecture -->
+          <section id="privacy-trust-section" aria-label="Məxfilik və etibar prinsipləri" class="xl:col-span-5 bg-surface border border-outline-subtle rounded-xl p-gutter-lg shadow-[0_1px_2px_rgba(22,29,27,0.04)] flex flex-col gap-gutter-md">
+            <div class="pb-gutter-sm border-b border-outline-subtle flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-md bg-surface-subtle text-forest-green flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield</span>
+              </span>
+              <div>
+                <h2 class="font-headline text-headline-sm text-on-surface">Məxfilik və Etibar Standartı</h2>
+                <p class="font-body text-body-sm text-on-surface-muted">Namizəd məlumatlarına giriş yalnız razılıq əsasında mümkündür.</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <div class="p-3 rounded-lg bg-surface-page border border-outline-subtle flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-[18px] text-forest-green shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
+                <div>
+                  <p class="font-label text-label-md text-on-surface">Açıq Namizəd Razılığı</p>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Rekruterlər yalnız namizəd “Profilimi işəgötürənlərə aç” icazəsini aktiv etdikdə tam profil və CV-ni görə bilər.</p>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-lg bg-surface-page border border-outline-subtle flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-[18px] text-forest-green shrink-0 mt-0.5" aria-hidden="true">lock</span>
+                <div>
+                  <p class="font-label text-label-md text-on-surface">Gizli Məlumatların Qorunması</p>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-0.5">İcazə verilməmiş namizədlərin əlaqə vasitələri və fərdi CV sənədləri şifrəli qalır.</p>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-lg bg-surface-page border border-outline-subtle flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-[18px] text-gold-text shrink-0 mt-0.5" aria-hidden="true">balance</span>
+                <div>
+                  <p class="font-label text-label-md text-on-surface">Qərəzsiz Uyğunluq Alqoritmi</p>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Sıralamada yaş, cins, foto və ya şəxsi xüsusiyyətlər deyil, yalnız təsdiqlənmiş bacarıq və test nəticələri istifadə olunur.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: 5. CANDIDATE PROFILE & CONSENT CHECK               -->
+  <!-- ========================================================= -->
+  <div id="candidate-profile-modal" class="hidden fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="cand-modal-title">
+    <div class="bg-surface border border-outline-subtle rounded-xl max-w-2xl w-full max-h-[921px] flex flex-col shadow-[0_20px_50px_-10px_rgba(22,29,27,0.25)]">
+      <div class="p-gutter-lg border-b border-outline-subtle flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px] text-forest-green" aria-hidden="true">person</span>
+          <h3 id="cand-modal-title" class="font-headline text-headline-sm text-on-surface">Namizəd Profili</h3>
+        </div>
+        <button type="button" id="close-cand-modal-btn" aria-label="Bağla" class="w-8 h-8 rounded-sm text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="cand-modal-body" class="p-gutter-lg overflow-y-auto flex-1 flex flex-col gap-gutter-md"></div>
+    </div>
+  </div>
+
+
+
+
+  <script src="../config/integration.config.js"></script>
+  <script src="../assets/js/seed-data.js"></script>
+  <script src="../assets/js/store.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/integration.js"></script>
+  <script src="../assets/js/pages/recruiter-portal.js"></script>
+  <script src="../assets/js/journey.js"></script>
+</body></html>

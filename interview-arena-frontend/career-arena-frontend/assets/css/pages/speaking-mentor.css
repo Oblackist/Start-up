@@ -1,0 +1,8 @@
+@keyframes wavePulse {
+  0%, 100% { transform: scaleY(0.45); opacity: 0.65; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+.wave-bar-active {
+  animation: wavePulse 0.9s ease-in-out infinite;
+  transform-origin: center;
+}

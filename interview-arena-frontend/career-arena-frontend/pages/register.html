@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <script>try{var t=localStorage.getItem('career_arena_theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qeydiyyat | Career Arena</title>
+  <meta name="description" content="Career Arena hesabı yarat.">
+  <meta name="theme-color" content="#2F5D50">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tailwind.css">
+  <link rel="stylesheet" href="../assets/css/shared.css">
+  <link rel="stylesheet" href="../assets/css/dark.css">
+</head>
+<body class="bg-surface-page text-on-surface font-body antialiased">
+  <a href="#main-content" class="skip-link">Əsas məzmuna keç</a>
+  <div class="min-h-screen flex flex-col">
+    <header class="bg-surface border-b border-outline-subtle">
+      <div class="max-w-[1100px] mx-auto px-gutter-md md:px-gutter-xl min-h-[72px] flex items-center justify-between gap-gutter-md">
+      <a href="../index.html" class="flex items-center gap-gutter-sm rounded-sm" aria-label="Career Arena">
+        <span class="w-9 h-9 rounded-md bg-forest-green flex items-center justify-center" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3L4 8V16L12 21L20 16V8L12 3Z" stroke="#FFFFFF" stroke-width="1.75" stroke-linejoin="round"/><path d="M12 7.5L16 10V14L12 16.5L8 14V10L12 7.5Z" fill="#CFAA5B"/></svg>
+        </span>
+        <span class="font-headline text-headline-sm">Career Arena</span>
+      </a>
+      <span data-theme-slot></span>
+      </div>
+    </header>
+    <main id="main-content" tabindex="-1" class="flex-1 max-w-[1100px] w-full mx-auto px-gutter-md md:px-gutter-xl py-gutter-xl grid md:grid-cols-2 gap-gutter-xl items-center">
+      <section aria-label="Career Arena haqqında" class="hidden md:flex flex-col gap-gutter-lg">
+        <img src="../assets/img/aren.svg" alt="" width="120" height="120" class="self-start">
+        <h2 class="font-display text-display-lg">Karyera hədəfinə bir platformada</h2>
+        <p class="font-body text-body-lg text-on-surface-muted max-w-prose">CV təhlili, karyera uyğunluğu, müsahibə hazırlığı və imtahanlar eyni hesabda.</p>
+      </section>
+      <section aria-labelledby="auth-title" class="bg-surface border border-outline-subtle rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg shadow-[0_1px_2px_rgba(22,29,27,0.04),0_6px_20px_-4px_rgba(22,29,27,0.03)]">
+        <div>
+          <h1 id="auth-title" class="font-headline text-headline-md">Hesab yarat</h1>
+          <p class="font-body text-body-md text-on-surface-muted mt-1">Bir neçə addımda karyera planına başla.</p>
+        </div>
+        <div id="auth-error" role="alert" class="hidden p-gutter-sm rounded-md bg-error-container text-on-error-container font-body text-body-sm"></div>
+        <form id="register" data-auth-form="register" class="flex flex-col gap-gutter-md" novalidate>
+        <div class="flex flex-col gap-1.5">
+          <label for="name" class="font-label text-label-md text-on-surface">Ad və soyad</label>
+          <input id="name" name="name" type="text" placeholder="Ad Soyad" autocomplete="name" required  class="w-full px-3 py-2.5 rounded bg-surface-page border border-outline-subtle font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:outline-none focus:ring-2 focus:ring-forest-green">
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label for="email" class="font-label text-label-md text-on-surface">E-poçt</label>
+          <input id="email" name="email" type="email" placeholder="ad@nümunə.az" autocomplete="email" required  class="w-full px-3 py-2.5 rounded bg-surface-page border border-outline-subtle font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:outline-none focus:ring-2 focus:ring-forest-green">
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label for="password" class="font-label text-label-md text-on-surface">Şifrə</label>
+          <input id="password" name="password" type="password" placeholder="Ən azı 8 simvol" autocomplete="new-password" required minlength="8" class="w-full px-3 py-2.5 rounded bg-surface-page border border-outline-subtle font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:outline-none focus:ring-2 focus:ring-forest-green">
+        </div>
+        <label class="flex items-start gap-2 font-body text-body-sm text-on-surface-muted">
+          <input id="consent" name="consent" type="checkbox" required class="mt-0.5 rounded border-outline-subtle text-forest-green focus:ring-forest-green">
+          <span><a class="text-forest-green hover:underline" href="terms.html" target="_blank" rel="noopener">İstifadə şərtləri</a> və <a class="text-forest-green hover:underline" href="privacy.html" target="_blank" rel="noopener">Məxfilik siyasəti</a> ilə razıyam.</span>
+        </label>
+        <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-forest-green text-on-forest-green font-label text-label-lg hover:bg-forest-green-hover disabled:opacity-60">Hesab yarat</button>
+        </form>
+        <p class="font-body text-body-sm text-on-surface-muted text-center">Artıq hesabın var? <a class="text-forest-green hover:underline" href="login.html">Daxil ol</a></p>
+      </section>
+    </main>
+  </div>
+  <script src="../config/integration.config.js"></script>
+  <script src="../assets/js/seed-data.js"></script>
+  <script src="../assets/js/store.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/pages/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,713 @@
+<!DOCTYPE html><html lang="az"><head>
+  <meta charset="UTF-8">
+  <script>try{var t=localStorage.getItem('career_arena_theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interview Arena — Video Müsahibə | Career Arena</title>
+  <meta name="description" content="AI Video Müsahibə: müsahibə sualları və özünəinam məşqi.">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/img/aren.svg">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta property="og:title" content="Interview Arena — Video Müsahibə | Career Arena">
+  <meta property="og:description" content="AI Video Müsahibə: müsahibə sualları və özünəinam məşqi.">
+  <meta property="og:type" content="website">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="../assets/css/tailwind.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <meta name="theme-color" content="#2F5D50">
+  <link rel="stylesheet" href="../assets/css/shared.css">
+  <link rel="stylesheet" href="../assets/css/dark.css">
+  <link rel="stylesheet" href="../assets/css/pages/video-interview.css">
+</head>
+<body class="bg-surface-page text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <a href="#main-content" class="skip-link">Əsas məzmuna keç</a>
+
+  <!-- Root App Shell (min-h-screen, never h-screen) -->
+  <div class="min-h-[1024px] flex bg-surface-page">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 z-30 bg-on-surface/30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Persistent Left Sidebar (264px on desktop, slide-over drawer on mobile/tablet) -->
+    <aside id="app-sidebar" aria-label="Əsas naviqasiya" class="fixed inset-y-0 left-0 z-40 w-[264px] min-h-[1024px] bg-surface border-r border-outline-subtle flex flex-col justify-between transition-transform duration-surface-enter ease-surface-enter -translate-x-full lg:translate-x-0 lg:static lg:shrink-0">
+      <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+        <!-- Career Arena Brand Logo + Mobile Close -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <a href="dashboard.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green rounded-sm">
+            <div class="w-9 h-9 rounded-md bg-forest-green flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 3L4 8V16L12 21L20 16V8L12 3Z" stroke="#FFFFFF" stroke-width="1.75" stroke-linejoin="round"></path>
+                <path d="M12 7.5L16 10V14L12 16.5L8 14V10L12 7.5Z" fill="#CFAA5B"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-on-surface tracking-tight">Career Arena</span>
+            </div>
+          </a>
+          <button id="sidebar-close-btn" type="button" aria-label="Menyunu bağla" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Active Product Workspace Switcher: Interview Arena -->
+        <div class="px-3 py-2.5 rounded-md bg-surface-subtle border border-outline-subtle flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="w-2 h-2 rounded-full bg-gold-accent shrink-0" aria-hidden="true"></span>
+            <span class="font-label text-label-lg text-forest-green truncate">Interview Arena</span>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-forest-green shrink-0" aria-hidden="true">unfold_more</span>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav class="flex flex-col gap-1" aria-label="Interview Arena bölmələri">
+          <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span class="font-body text-body-md">Ümumi baxış</span>
+          </a>
+
+          <a href="cv-analyzer.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
+            <span class="font-body text-body-md">CV Analizatoru</span>
+          </a>
+
+          <a href="career-matching.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">work_outline</span>
+            <span class="font-body text-body-md">Karyera Uyğunluğu</span>
+          </a>
+
+          <a href="roadmap.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">route</span>
+            <span class="font-body text-body-md">İnkişaf Yol Xəritəsi</span>
+          </a>
+
+          <a href="speaking-mentor.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">record_voice_over</span>
+            <span class="font-body text-body-md">Danışıq Mentoru</span>
+          </a>
+
+          <a href="video-interview.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-forest-green text-on-forest-green transition-colors duration-state-change shadow-sm">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">videocam</span>
+            <span class="font-label text-label-lg">Video Müsahibə</span>
+          </a>
+
+          <a href="course-library.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+            <span class="font-body text-body-md">Kurs Kitabxanası</span>
+          </a>
+
+          <a href="personal-branding.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person_pin</span>
+            <span class="font-body text-body-md">Şəxsi Brendinq</span>
+          </a>
+
+          <a href="analytics.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">analytics</span>
+            <span class="font-body text-body-md">Analitika</span>
+          </a>
+
+          <div class="my-1.5 border-t border-outline-subtle"></div>
+
+          <a data-exam-arena-link href="exam-arena-preview.html" title="Exam Arena veb-saytını yeni tabda açır" class="flex items-center justify-between gap-2 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="flex items-center gap-3 min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-forest-green" aria-hidden="true">fact_check</span>
+              <span class="font-body text-body-md">Exam Arena</span>
+            </span>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-muted shrink-0" aria-hidden="true">open_in_new</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Sidebar: Settings & Plan Status -->
+      <div class="p-gutter-lg pt-gutter-md border-t border-outline-subtle flex flex-col gap-gutter-md">
+        <a href="settings.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span class="font-body text-body-md">Ayarlar</span>
+        </a>
+
+        <a id="sidebar-journey" href="dashboard.html" class="p-3 rounded-md bg-surface-page border border-outline-subtle flex flex-col gap-2 hover:border-forest-green"></a>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Persistent Top Bar (72px) -->
+      <header class="sticky top-0 z-20 min-h-[72px] bg-surface border-b border-outline-subtle px-gutter-md md:px-gutter-xl py-3 flex items-center justify-between gap-gutter-md">
+        <!-- Left: Mobile Toggle + Breadcrumbs & Page Title -->
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button id="sidebar-open-btn" type="button" aria-label="Menyunu aç" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface border border-outline-subtle text-on-surface hover:bg-surface-subtle transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+
+          <div class="flex flex-col min-w-0">
+            <nav aria-label="Yol göstəricisi" class="flex items-center gap-1.5 text-on-surface-muted">
+              <a href="../index.html" class="font-label text-label-sm">Career Arena</a>
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">chevron_right</span>
+              <a href="dashboard.html" class="font-label text-label-sm">Interview Arena</a>
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">chevron_right</span>
+              <span class="font-label text-label-sm text-forest-green">Video Müsahibə</span>
+            </nav>
+            <h2 class="font-headline text-headline-sm text-on-surface">Video Müsahibə</h2>
+          </div>
+        </div>
+
+        <!-- Right: Search, Notifications, User Profile -->
+        <div class="flex items-center gap-gutter-sm md:gap-gutter-md shrink-0">
+          <!-- Search Input -->
+          <div class="relative hidden md:flex items-center w-64 lg:w-72">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input id="global-search" type="search" placeholder="Modul və ya bacarıq axtar..." aria-label="Modul və ya bacarıq axtar" class="w-full pl-9 pr-12 py-2 rounded bg-surface-page border border-outline-subtle font-body text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-forest-green focus:ring-1 focus:ring-forest-green transition-colors duration-state-change">
+            <span class="font-mono text-mono-sm text-on-surface-muted bg-surface border border-outline-subtle rounded-sm px-1.5 py-0.5 absolute right-2 pointer-events-none">⌘K</span>
+          </div>
+
+          <!-- Notifications Button + Popover -->
+          <div class="relative">
+            <button id="notifications-btn" type="button" aria-label="Bildirişlər" aria-expanded="false" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline-subtle text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+              <span role="status" aria-label="Yeni bildiriş" class="absolute top-2 right-2.5 inline-block w-2 h-2 rounded-full bg-gold-accent ring-2 ring-surface"></span>
+            </button>
+
+            <!-- Notification Popover -->
+            <div id="notifications-popover" class="hidden absolute right-0 mt-2 w-80 bg-surface border border-outline-subtle rounded-lg shadow-[0_10px_30px_-5px_rgba(22,29,27,0.12)] p-gutter-md z-50">
+              <div class="flex items-center justify-between pb-gutter-sm border-b border-outline-subtle">
+                <span class="font-title text-title-md text-on-surface">Bildirişlər</span>
+                <span class="font-label text-label-sm text-forest-green">2 yeni</span>
+              </div>
+              <div class="flex flex-col gap-gutter-sm pt-gutter-sm">
+                <div class="p-2.5 rounded bg-surface-subtle/60">
+                  <p class="font-body text-body-sm text-on-surface">Son müsahibə hesabatı hazırdır</p>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Baş Məhsul Meneceri simulyasiyasında 84/100 bal topladınız.</p>
+                </div>
+                <div class="p-2.5 rounded hover:bg-surface-page transition-colors duration-state-change">
+                  <p class="font-body text-body-sm text-on-surface">Yeni texniki müsahibə ssenarisi</p>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Fintex və data analitikası üzrə 5 yeni sual əlavə edildi.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- User Profile -->
+          <a href="settings.html" aria-label="Profil və ayarlar" class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-outline-subtle">
+            <div role="img" aria-label="İstifadəçi profil nişanı" data-user-avatar class="w-10 h-10 rounded-full bg-forest-green text-on-forest-green border border-outline-subtle flex items-center justify-center shrink-0">
+              <span class="font-label text-label-md" data-user-initials>İ</span>
+            </div>
+            <div class="hidden sm:flex flex-col">
+              <span class="font-label text-label-lg text-on-surface leading-tight" data-user-name>İstifadəçi</span>
+              <span class="font-label text-label-sm text-on-surface-muted" data-user-headline>Namizəd</span>
+            </div>
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main id="main-content" tabindex="-1" class="flex-1 p-gutter-md md:p-gutter-xl max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- ========================================================= -->
+        <!-- 1. INTERVIEW OVERVIEW                                     -->
+        <!-- ========================================================= -->
+        <section aria-label="Müsahibə icmalı" class="flex flex-col gap-gutter-md">
+          <div class="bg-surface border border-outline-subtle rounded-xl p-gutter-lg md:p-gutter-xl shadow-[0_1px_2px_rgba(22,29,27,0.04),0_6px_20px_-4px_rgba(22,29,27,0.03)] flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs max-w-2xl">
+              <span role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-subtle text-forest-green w-fit mb-1">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">videocam</span>
+                <span class="font-label text-label-sm">AI Video Müsahibə Simulyatoru</span>
+              </span>
+              <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+                Real müsahibə mühitinə hazırlaşın
+              </h1>
+              <p class="font-body text-body-md text-on-surface-muted text-pretty">
+                Vəzifəyə uyğun suallarla sınaq müsahibəsi keçin, cavab strukturunuzu və təqdimat tərzinizi obyektiv göstəricilərlə təhlil edin.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+              <button id="start-new-interview-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded bg-forest-green text-on-forest-green font-label hover:bg-forest-green-hover transition-colors duration-state-change shadow-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+                <span class="font-label text-label-lg">Yeni müsahibəyə başla</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Overview Metrics -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+            <article class="h-full bg-surface border border-outline-subtle rounded-xl p-gutter-lg flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface-muted">Müsahibə hazırlığı</span>
+                <span class="material-symbols-outlined text-[18px] text-forest-green" aria-hidden="true">verified</span>
+              </div>
+              <p id="vi-readiness" class="font-headline text-headline-lg text-on-surface tabular-nums">79%</p>
+              <span class="font-body text-body-sm text-forest-green tabular-nums">+7% son sessiyadan</span>
+            </article>
+
+            <article class="h-full bg-surface border border-outline-subtle rounded-xl p-gutter-lg flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface-muted">Tamamlanmış müsahibə</span>
+                <span class="material-symbols-outlined text-[18px] text-forest-green" aria-hidden="true">video_library</span>
+              </div>
+              <p id="vi-completed-count" class="font-headline text-headline-lg text-on-surface tabular-nums">6 sessiya</p>
+              <span class="font-body text-body-sm text-on-surface-muted">4 Azərbaycan • 2 İngilis</span>
+            </article>
+
+            <article class="h-full bg-surface border border-outline-subtle rounded-xl p-gutter-lg flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface-muted">Orta nəticə</span>
+                <span class="material-symbols-outlined text-[18px] text-gold-text" aria-hidden="true">star</span>
+              </div>
+              <p id="vi-avg-score" class="font-headline text-headline-lg text-on-surface tabular-nums">82 / 100</p>
+              <span class="font-body text-body-sm text-on-surface-muted">Ən yüksək: 84 / 100</span>
+            </article>
+
+            <article class="h-full bg-surface border border-outline-subtle rounded-xl p-gutter-lg flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface-muted">Tövsiyə olunan məşq</span>
+                <span class="material-symbols-outlined text-[18px] text-gold-text" aria-hidden="true">lightbulb</span>
+              </div>
+              <p class="font-title text-title-md text-on-surface">STAR və Məhsul Keysi</p>
+              <span class="font-body text-body-sm text-on-surface-muted">20 dəq • Vəzifəyə uyğun</span>
+            </article>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- STAGE SWITCHER: SETUP vs INTERVIEW ROOM                   -->
+        <!-- ========================================================= -->
+        <div class="bg-surface border border-outline-subtle rounded-lg p-3 px-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Video müsahibə mərhələləri">
+            <button type="button" role="tab" aria-selected="false" data-vi-tab="setup" class="vi-tab inline-flex items-center gap-2 px-3.5 py-2 rounded font-label text-label-md text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+              <span>1. Müsahibə Parametrləri</span>
+            </button>
+            <button type="button" role="tab" aria-selected="true" data-vi-tab="room" class="vi-tab inline-flex items-center gap-2 px-3.5 py-2 rounded font-label text-label-md bg-forest-green text-on-forest-green transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">videocam</span>
+              <span>2. Müsahibə Otağı</span>
+            </button>
+          </div>
+          <span class="font-body text-body-sm text-on-surface-muted">Məşq sessiyası</span>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- 2. INTERVIEW SETUP (Toggleable)                           -->
+        <!-- ========================================================= -->
+        <section id="vi-setup" aria-label="Müsahibə parametrləri" class="hidden bg-surface border border-outline-subtle rounded-xl p-gutter-lg md:p-gutter-xl shadow-[0_1px_2px_rgba(22,29,27,0.04),0_6px_20px_-4px_rgba(22,29,27,0.03)] flex-col gap-gutter-lg">
+          <header class="border-b border-outline-subtle pb-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Müsahibə Parametrlərini Seçin</h2>
+              <p class="font-body text-body-md text-on-surface-muted mt-0.5">Hədəflədiyiniz vəzifəyə uyğun sual toplusu və çətinlik səviyyəsi avtomatik hazırlanacaq.</p>
+            </div>
+            <span class="font-label text-label-md px-3 py-1 rounded-full bg-surface-subtle text-forest-green tabular-nums w-fit">Təxmini müddət: 20 dəq</span>
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <div class="flex flex-col gap-2">
+              <label for="vi-role-select" class="font-title text-title-md text-on-surface">Hədəflənən vəzifə</label>
+              <select id="vi-role-select" class="w-full px-4 py-3 rounded-md bg-surface-page border border-outline-subtle font-body text-body-md text-on-surface focus:outline-none focus:border-forest-green focus:ring-1 focus:ring-forest-green">
+                <option selected>Baş Məhsul Meneceri (Senior Product Manager)</option>
+                <option>Məhsul və Data Analitiki</option>
+                <option>Məhsul Sahibi (Product Owner)</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <span class="font-title text-title-md text-on-surface">Müsahibə dili</span>
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <button type="button" data-setup-group="lang" class="setup-chip p-3 rounded-md border-2 border-forest-green bg-surface-subtle font-label text-label-md text-forest-green transition-colors duration-state-change">Azərbaycan dili</button>
+                <button type="button" data-setup-group="lang" class="setup-chip p-3 rounded-md border border-outline-subtle bg-surface-page font-label text-label-md text-on-surface hover:border-forest-green transition-colors duration-state-change">İngilis dili</button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <span class="font-title text-title-md text-on-surface">Çətinlik səviyyəsi</span>
+              <div class="grid grid-cols-3 gap-gutter-sm">
+                <button type="button" data-setup-group="diff" class="setup-chip p-3 rounded-md border border-outline-subtle bg-surface-page font-label text-label-md text-on-surface hover:border-forest-green transition-colors duration-state-change">Başlanğıc</button>
+                <button type="button" data-setup-group="diff" class="setup-chip p-3 rounded-md border-2 border-forest-green bg-surface-subtle font-label text-label-md text-forest-green transition-colors duration-state-change">Orta</button>
+                <button type="button" data-setup-group="diff" class="setup-chip p-3 rounded-md border border-outline-subtle bg-surface-page font-label text-label-md text-on-surface hover:border-forest-green transition-colors duration-state-change">Yüksək</button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <span class="font-title text-title-md text-on-surface">Müsahibə növü</span>
+              <div class="grid grid-cols-3 gap-gutter-sm">
+                <button type="button" data-setup-group="type" class="setup-chip p-3 rounded-md border border-outline-subtle bg-surface-page font-label text-label-md text-on-surface hover:border-forest-green transition-colors duration-state-change">Ümumi</button>
+                <button type="button" data-setup-group="type" class="setup-chip p-3 rounded-md border border-outline-subtle bg-surface-page font-label text-label-md text-on-surface hover:border-forest-green transition-colors duration-state-change">Texniki</button>
+                <button type="button" data-setup-group="type" class="setup-chip p-3 rounded-md border-2 border-forest-green bg-surface-subtle font-label text-label-md text-forest-green transition-colors duration-state-change">Vəzifəyə uyğun</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-gutter-md rounded-lg bg-surface-page border border-outline-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-title-md text-on-surface">Müsahibə təlimatı</span>
+              <p class="font-body text-body-sm text-on-surface-muted">5 sualdan ibarət sessiya • Hər sual üçün 2–3 dəqiqə cavab müddəti • Sakit və yaxşı işıqlandırılmış mühit seçin.</p>
+            </div>
+            <button type="button" id="enter-room-btn" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-forest-green text-on-forest-green font-label text-label-lg hover:bg-forest-green-hover transition-colors duration-state-change shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">videocam</span>
+              <span>Müsahibə otağına keç</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. INTERVIEW ROOM (Default Active Video-Call Layout)      -->
+        <!-- ========================================================= -->
+        <section id="vi-room" aria-label="Video müsahibə otağı" class="bg-surface border border-outline-subtle rounded-xl p-gutter-lg md:p-gutter-xl shadow-[0_1px_2px_rgba(22,29,27,0.04),0_6px_20px_-4px_rgba(22,29,27,0.03)] flex flex-col gap-gutter-lg">
+
+          <!-- Top Status Bar: Recording Indicator, Timer, Progress Tracker -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-subtle pb-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-error-container text-on-error-container">
+                <span class="w-2 h-2 rounded-full bg-error" aria-hidden="true"></span>
+                <span class="font-label text-label-sm">Qeyd aktivdir</span>
+              </span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums">04:18 / 20:00</span>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <span id="question-progress-label" class="font-label text-label-md text-forest-green tabular-nums">Sual 2 / 5</span>
+              <div class="w-32 h-1.5 rounded-full bg-surface-muted overflow-hidden">
+                <div id="question-progress-bar" class="h-full rounded-full bg-forest-green w-[40%]"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Video Call Grid: AI Interviewer + Candidate PiP & Question Panel -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+            <!-- Left 7 Cols: Aren AI Interviewer Stage & Candidate PiP -->
+            <div class="lg:col-span-7 relative rounded-xl overflow-hidden border border-outline-subtle bg-forest-green min-h-[360px] flex flex-col justify-between p-gutter-md">
+              <!-- Subtle ambient rings behind Aren -->
+              <div class="absolute inset-0 pointer-events-none flex items-center justify-center" aria-hidden="true">
+                <div class="w-64 h-64 rounded-full border border-on-forest-green/10 aren-ring-pulse"></div>
+                <div class="absolute w-44 h-44 rounded-full bg-gold-accent/10"></div>
+              </div>
+
+              <!-- Top-left AI Interviewer Nameplate -->
+              <div class="relative z-10 flex items-center justify-between gap-2">
+                <div class="px-3 py-1.5 rounded-md bg-on-surface/80 text-surface flex items-center gap-2 w-fit">
+                  <span class="w-2 h-2 rounded-full bg-gold-accent" aria-hidden="true"></span>
+                  <span class="font-label text-label-sm">Aren — AI Müsahibə Aparıcısı</span>
+                </div>
+              </div>
+
+              <!-- Centerpiece: Official Green-and-White Aren AI Mascot -->
+              <div class="relative z-10 flex flex-col items-center justify-center my-auto py-4">
+                <div class="aren-float flex flex-col items-center">
+                  <svg width="164" height="164" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aren — Career Arena AI Müsahibə Aparıcısı">
+                    <!-- Soft floor shadow -->
+                    <ellipse cx="90" cy="166" rx="44" ry="7" fill="#161D1B" fill-opacity="0.28"></ellipse>
+
+                    <!-- Antenna -->
+                    <line x1="90" y1="22" x2="90" y2="38" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"></line>
+                    <circle cx="90" cy="17" r="7" fill="#CFAA5B" stroke="#FFFFFF" stroke-width="2.5"></circle>
+
+                    <!-- Left & Right Ear Pods -->
+                    <rect x="26" y="68" width="14" height="30" rx="7" fill="#CFAA5B" stroke="#FFFFFF" stroke-width="2.5"></rect>
+                    <rect x="140" y="68" width="14" height="30" rx="7" fill="#CFAA5B" stroke="#FFFFFF" stroke-width="2.5"></rect>
+
+                    <!-- Robot Head (White shell with Forest Green visor) -->
+                    <rect x="38" y="38" width="104" height="76" rx="30" fill="#FFFFFF" stroke="#DDE4E0" stroke-width="3"></rect>
+                    <rect x="50" y="50" width="80" height="50" rx="18" fill="#161D1B"></rect>
+
+                    <!-- Blinking Eyes -->
+                    <ellipse class="aren-eye" cx="72" cy="73" rx="7" ry="9" fill="#59FFA4"></ellipse>
+                    <ellipse class="aren-eye" cx="108" cy="73" rx="7" ry="9" fill="#59FFA4"></ellipse>
+                    <circle cx="74" cy="70" r="2.2" fill="#FFFFFF"></circle>
+                    <circle cx="110" cy="70" r="2.2" fill="#FFFFFF"></circle>
+
+                    <!-- Friendly Smile -->
+                    <path d="M80 87C83.5 91.5 96.5 91.5 100 87" stroke="#CFAA5B" stroke-width="3" stroke-linecap="round"></path>
+
+                    <!-- Neck Connector -->
+                    <rect x="78" y="114" width="24" height="8" rx="4" fill="#DDE4E0"></rect>
+
+                    <!-- Robot Torso (White & Forest Green chest badge) -->
+                    <rect x="52" y="121" width="76" height="36" rx="18" fill="#FFFFFF" stroke="#DDE4E0" stroke-width="3"></rect>
+                    <rect x="68" y="129" width="44" height="20" rx="10" fill="#2F5D50"></rect>
+                    <circle cx="90" cy="139" r="4.5" fill="#CFAA5B"></circle>
+
+                    <!-- Floating Arms -->
+                    <rect x="34" y="124" width="13" height="24" rx="6.5" fill="#FFFFFF" stroke="#DDE4E0" stroke-width="2.5"></rect>
+                    <rect x="133" y="124" width="13" height="24" rx="6.5" fill="#FFFFFF" stroke="#DDE4E0" stroke-width="2.5"></rect>
+                  </svg>
+                </div>
+
+                <!-- Aren Question Voice-Wave Pill -->
+                <div class="mt-2 px-3.5 py-1.5 rounded-full bg-on-surface/75 text-surface flex items-center gap-2.5 border border-on-forest-green/15">
+                  <div class="flex items-center gap-1 h-4" aria-hidden="true">
+                    <span class="w-1 h-2.5 rounded-full bg-gold-accent voice-bar-active" style="animation-delay: 0ms;"></span>
+                    <span class="w-1 h-4 rounded-full bg-gold-accent voice-bar-active" style="animation-delay: 120ms;"></span>
+                    <span class="w-1 h-3 rounded-full bg-gold-container voice-bar-active" style="animation-delay: 240ms;"></span>
+                    <span class="w-1 h-4 rounded-full bg-gold-accent voice-bar-active" style="animation-delay: 160ms;"></span>
+                    <span class="w-1 h-2.5 rounded-full bg-gold-accent voice-bar-active" style="animation-delay: 320ms;"></span>
+                  </div>
+                  <span class="font-label text-label-sm text-gold-container">Aren sualı təqdim edir...</span>
+                </div>
+              </div>
+
+              <!-- Bottom-right Candidate PiP Camera Preview (Neutral Placeholder, No AI Portrait) -->
+              <div class="relative z-10 flex items-end justify-end">
+                <div class="w-40 rounded-lg overflow-hidden border-2 border-surface shadow-md bg-surface-page">
+                  <div id="pip-cam-preview" class="w-full h-24 bg-on-surface flex flex-col items-center justify-center gap-1 text-surface">
+                    <div class="w-11 h-11 rounded-full bg-forest-green border border-gold-accent/60 flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[24px] text-gold-container" aria-hidden="true">person</span>
+                    </div>
+                    <span id="pip-cam-state" class="font-label text-label-sm text-surface/80">Kamera aktivdir</span>
+                  </div>
+                  <div class="px-2.5 py-1 bg-on-surface text-surface flex items-center justify-between border-t border-surface/10">
+                    <span class="font-label text-label-sm">Siz (<span data-user-first-name>İstifadəçi</span>)</span>
+                    <span id="pip-mic-icon" class="material-symbols-outlined text-[14px] text-gold-accent" aria-hidden="true">mic</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 5 Cols: Active Question + Audio Waveform + Controls -->
+            <div class="lg:col-span-5 flex flex-col justify-between gap-gutter-md bg-surface-page border border-outline-subtle rounded-xl p-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm text-gold-text">Aktiv Müsahibə Sualı</span>
+                <h3 id="vi-question-text" class="font-headline text-headline-sm text-on-surface text-balance">
+                  “Məhsulunuzda istifadəçi saxlama (retention) göstəricisi 12% azaldıqda ilk olaraq hansı məlumatları təhlil edərdiniz və komanda ilə necə qərar verərdiniz?”
+                </h3>
+                <p class="font-body text-body-sm text-on-surface-muted">
+                  Tövsiyə: Problemi seqmentlərə bölün, fərziyyə qurun və konkret KPI-larla əsaslandırın.
+                </p>
+              </div>
+
+              <!-- Animated Audio Waveform -->
+              <div class="p-gutter-md rounded-lg bg-surface border border-outline-subtle flex flex-col items-center gap-2">
+                <div id="vi-waveform" class="flex items-center justify-center gap-1.5 h-8" aria-hidden="true">
+                  <span class="w-1.5 h-4 rounded-full bg-forest-green voice-bar-active" style="animation-delay: 0ms;"></span>
+                  <span class="w-1.5 h-7 rounded-full bg-forest-green voice-bar-active" style="animation-delay: 100ms;"></span>
+                  <span class="w-1.5 h-5 rounded-full bg-gold-accent voice-bar-active" style="animation-delay: 200ms;"></span>
+                  <span class="w-1.5 h-8 rounded-full bg-forest-green voice-bar-active" style="animation-delay: 300ms;"></span>
+                  <span class="w-1.5 h-6 rounded-full bg-forest-green voice-bar-active" style="animation-delay: 400ms;"></span>
+                  <span class="w-1.5 h-7 rounded-full bg-gold-accent voice-bar-active" style="animation-delay: 150ms;"></span>
+                  <span class="w-1.5 h-5 rounded-full bg-forest-green voice-bar-active" style="animation-delay: 250ms;"></span>
+                  <span class="w-1.5 h-4 rounded-full bg-forest-green voice-bar-active" style="animation-delay: 350ms;"></span>
+                </div>
+                <span id="vi-mic-status" class="font-body text-body-sm text-forest-green">Cavabınız dinlənilir...</span>
+              </div>
+
+              <!-- Mic, Camera, Next Question, End Interview Controls -->
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="grid grid-cols-2 gap-gutter-sm">
+                  <button id="toggle-mic-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded bg-surface border border-outline-subtle text-on-surface font-label text-label-md hover:bg-surface-subtle transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px] text-forest-green" aria-hidden="true">mic</span>
+                    <span>Mikrofon: Açıq</span>
+                  </button>
+                  <button id="toggle-cam-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded bg-surface border border-outline-subtle text-on-surface font-label text-label-md hover:bg-surface-subtle transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px] text-forest-green" aria-hidden="true">videocam</span>
+                    <span>Kamera: Açıq</span>
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                  <button id="next-question-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded bg-forest-green text-on-forest-green font-label text-label-md hover:bg-forest-green-hover transition-colors duration-state-change">
+                    <span>Növbəti sual</span>
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                  </button>
+                  <a id="end-interview-btn" href="#vi-results" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded bg-error-container text-on-error-container font-label text-label-md hover:bg-error hover:text-on-error transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call_end</span>
+                    <span>Müsahibəni bitir</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 4. RESULTS REPORT + 5. PRESENTATION FEEDBACK              -->
+        <!-- ========================================================= -->
+        <section id="vi-results" aria-label="Müsahibə nəticə hesabatı" class="bg-surface border border-outline-subtle rounded-xl p-gutter-lg md:p-gutter-xl shadow-[0_1px_2px_rgba(22,29,27,0.04),0_6px_20px_-4px_rgba(22,29,27,0.03)] flex flex-col gap-gutter-lg">
+
+          <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md border-b border-outline-subtle pb-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Müsahibə Nəticə Hesabatı</h2>
+              <p id="vi-report-subtitle" class="font-body text-body-md text-on-surface-muted mt-0.5">Baş Məhsul Meneceri simulyasiyası üzrə 6 meyarlı ətraflı qiymətləndirmə.</p>
+            </div>
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-success-container text-on-success-container w-fit">
+              <span id="vi-report-score" class="font-headline text-headline-sm tabular-nums">84 / 100</span>
+              <span class="font-label text-label-sm">Ümumi bal</span>
+            </div>
+          </header>
+
+          <!-- 6 Assessment Metrics -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+            <div class="p-gutter-md rounded-lg bg-surface-page flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-on-surface">Cavabın uyğunluğu</span>
+                <span class="font-label text-label-md text-forest-green tabular-nums">88%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-surface-muted overflow-hidden"><div class="h-full rounded-full bg-forest-green w-[88%]"></div></div>
+            </div>
+
+            <div class="p-gutter-md rounded-lg bg-surface-page flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-on-surface">Ünsiyyət aydınlığı</span>
+                <span class="font-label text-label-md text-forest-green tabular-nums">85%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-surface-muted overflow-hidden"><div class="h-full rounded-full bg-forest-green w-[85%]"></div></div>
+            </div>
+
+            <div class="p-gutter-md rounded-lg bg-surface-page flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-on-surface">Danışıq tempi</span>
+                <span class="font-label text-label-md text-forest-green tabular-nums">80%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-surface-muted overflow-hidden"><div class="h-full rounded-full bg-forest-green w-[80%]"></div></div>
+            </div>
+
+            <div class="p-gutter-md rounded-lg bg-surface-page flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-on-surface">Söz ehtiyatı</span>
+                <span class="font-label text-label-md text-forest-green tabular-nums">83%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-surface-muted overflow-hidden"><div class="h-full rounded-full bg-forest-green w-[83%]"></div></div>
+            </div>
+
+            <div class="p-gutter-md rounded-lg bg-surface-page flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-on-surface">Texniki bilik</span>
+                <span class="font-label text-label-md text-forest-green tabular-nums">86%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-surface-muted overflow-hidden"><div class="h-full rounded-full bg-forest-green w-[86%]"></div></div>
+            </div>
+
+            <div class="p-gutter-md rounded-lg bg-surface-page flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-on-surface">Cavab strukturu</span>
+                <span class="font-label text-label-md text-warning tabular-nums">79%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-surface-muted overflow-hidden"><div class="h-full rounded-full bg-gold-accent w-[79%]"></div></div>
+            </div>
+          </div>
+
+          <!-- Strengths, Improvement Areas, Practical Recommendations -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-md items-stretch">
+            <div class="p-gutter-lg rounded-lg bg-success-container/35 border border-forest-green/25 flex flex-col gap-2">
+              <span class="font-title text-title-md text-forest-green">Güclü tərəflərin</span>
+              <p class="font-body text-body-sm text-on-surface">• Məhsul metrikalarını və biznes təsirini konkret rəqəmlərlə əsaslandırdınız.</p>
+              <p class="font-body text-body-sm text-on-surface">• Texniki və biznes maraqları arasında tarazlığı aydın izah etdiniz.</p>
+            </div>
+
+            <div class="p-gutter-lg rounded-lg bg-warning-container/45 border border-gold-accent/40 flex flex-col gap-2">
+              <span class="font-title text-title-md text-on-warning-container">Təkmilləşdirmə sahələri</span>
+              <p class="font-body text-body-sm text-on-surface">• Bəzi cavablarda nəticə hissəsi (STAR-ın “Result” mərhələsi) qısa qaldı.</p>
+              <p class="font-body text-body-sm text-on-surface">• Keçid ifadələrində qısa pauzalar əvəzinə doldurucu sözlər işlədildi.</p>
+            </div>
+
+            <div class="p-gutter-lg rounded-lg bg-surface-page border border-outline-subtle flex flex-col gap-2">
+              <span class="font-title text-title-md text-on-surface">Praktik tövsiyələr</span>
+              <p class="font-body text-body-sm text-on-surface">• Hər davranış sualını 90 saniyəlik STAR çərçivəsində yekunlaşdırın.</p>
+              <p class="font-body text-body-sm text-on-surface">• Cavabın sonunda “Əldə olunan ölçülə bilən nəticə” cümləsi əlavə edin.</p>
+            </div>
+          </div>
+
+          <!-- 5. PRESENTATION FEEDBACK (Observable elements only) -->
+          <div class="p-gutter-lg rounded-xl bg-surface-page border border-outline-subtle flex flex-col gap-gutter-md">
+            <div>
+              <h3 class="font-headline text-headline-sm text-on-surface">Təqdimat və Kadr Rəyi</h3>
+              <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Yalnız müşahidə olunan təqdimat elementləri — duruş, kamera təması və danışıq tempi üzrə texniki rəy.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+              <div class="p-gutter-md rounded-lg bg-surface border border-outline-subtle flex flex-col gap-1">
+                <span class="font-label text-label-md text-forest-green">Duruş və kadrda yerləşmə</span>
+                <p class="font-body text-body-sm text-on-surface">Kadrın mərkəzində sabit və peşəkar duruş qorunub.</p>
+              </div>
+              <div class="p-gutter-md rounded-lg bg-surface border border-outline-subtle flex flex-col gap-1">
+                <span class="font-label text-label-md text-forest-green">Kamera ilə göz təması</span>
+                <p class="font-body text-body-sm text-on-surface">Cavabların 82%-də obyektivə birbaşa baxış saxlanılıb.</p>
+              </div>
+              <div class="p-gutter-md rounded-lg bg-surface border border-outline-subtle flex flex-col gap-1">
+                <span class="font-label text-label-md text-gold-text">Danışıq tempi</span>
+                <p class="font-body text-body-sm text-on-surface">Dəqiqədə 134 söz — aydın və izlənilməsi rahat ritm.</p>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 6. INTERVIEW HISTORY + 7. INTEGRATION                     -->
+        <!-- ========================================================= -->
+        <section aria-label="Müsahibə tarixçəsi və inteqrasiya" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+          <!-- Left 7 Cols: Interview History -->
+          <div class="lg:col-span-7 bg-surface border border-outline-subtle rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-sm text-on-surface">Müsahibə Tarixçəsi</h2>
+              <p class="font-body text-body-sm text-on-surface-muted">Əvvəlki sınaq müsahibələri və irəliləyiş müqayisələri.</p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="p-3.5 rounded-lg bg-surface-page border border-outline-subtle flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <p class="font-title text-title-md text-on-surface">Baş Məhsul Meneceri — Vəzifəyə uyğun</p>
+                  <p class="font-body text-body-sm text-on-surface-muted tabular-nums">10 Dekabr 2026 • Azərbaycan dili</p>
+                </div>
+                <span class="font-label text-label-md px-3 py-1 rounded-full bg-success-container text-on-success-container tabular-nums shrink-0">84 / 100 (+7)</span>
+              </div>
+
+              <div class="p-3.5 rounded-lg bg-surface-page border border-outline-subtle flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <p class="font-title text-title-md text-on-surface">Məhsul və Data Analitiki — Texniki</p>
+                  <p class="font-body text-body-sm text-on-surface-muted tabular-nums">04 Dekabr 2026 • İngilis dili</p>
+                </div>
+                <span class="font-label text-label-md px-3 py-1 rounded-full bg-surface-subtle text-forest-green tabular-nums shrink-0">77 / 100 (+4)</span>
+              </div>
+
+              <div class="p-3.5 rounded-lg bg-surface-page border border-outline-subtle flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <p class="font-title text-title-md text-on-surface">Ümumi Liderlik və STAR Müsahibəsi</p>
+                  <p class="font-body text-body-sm text-on-surface-muted tabular-nums">28 Noyabr 2026 • Azərbaycan dili</p>
+                </div>
+                <span class="font-label text-label-md px-3 py-1 rounded-full bg-surface text-on-surface-muted border border-outline-subtle tabular-nums shrink-0">73 / 100</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 5 Cols: Integration with Roadmap & Speaking Mentor -->
+          <div class="lg:col-span-5 bg-forest-green text-on-forest-green rounded-xl p-gutter-lg shadow-[0_1px_2px_rgba(22,29,27,0.06),0_10px_28px_-6px_rgba(47,93,80,0.28)] flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm text-gold-container">Platforma İnteqrasiyası</span>
+              <h2 class="font-headline text-headline-md text-on-forest-green text-balance">
+                Zəif sahələri İnkişaf Planına əlavə edin
+              </h2>
+              <p class="font-body text-body-md text-on-forest-green/85 text-pretty">
+                Müsahibədə müəyyən edilən “STAR cavab strukturu” və “pauzaların idarə olunması” boşluqlarını bir kliklə İnkişaf Yol Xəritənizə köçürün və uyğun Danışıq Mentoru məşqlərinə başlayın.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <a href="roadmap.html" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-3 rounded bg-gold-accent text-on-gold-accent font-label text-label-lg hover:bg-gold-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">route</span>
+                <span>İnkişaf Planına əlavə et</span>
+              </a>
+              <a href="speaking-mentor.html" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-surface/15 border border-on-forest-green/25 text-on-forest-green font-label text-label-md hover:bg-surface/25 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">record_voice_over</span>
+                <span>Danışıq Mentoru məşqlərinə keç</span>
+              </a>
+            </div>
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Interactive Behavior Script -->
+
+
+  <script src="../config/integration.config.js"></script>
+  <script src="../assets/js/seed-data.js"></script>
+  <script src="../assets/js/store.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/integration.js"></script>
+  <script src="../assets/js/pages/video-interview.js"></script>
+  <script src="../assets/js/journey.js"></script>
+  <script src="../assets/js/soft-skills.js"></script>
+</body></html>

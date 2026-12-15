@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <script>try{var t=localStorage.getItem('career_arena_theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Arena — Karyera inkişafı ekosistemi</title>
+  <meta name="theme-color" content="#2F5D50">
+  <meta name="description" content="Career Arena: CV analizi, karyera uyğunluğu, müsahibə hazırlığı və imtahanlar bir platformada.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/img/aren.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta property="og:title" content="Career Arena — Karyera inkişafı ekosistemi">
+  <meta property="og:description" content="CV analizi, karyera uyğunluğu, müsahibə hazırlığı və imtahanlar bir platformada.">
+  <meta property="og:type" content="website">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tailwind.css">
+  <link rel="stylesheet" href="assets/css/shared.css">
+  <link rel="stylesheet" href="assets/css/dark.css">
+</head>
+<body class="bg-surface-page text-on-surface font-body antialiased">
+  <a href="#main-content" class="skip-link">Əsas məzmuna keç</a>
+  <header class="bg-surface border-b border-outline-subtle">
+    <div class="max-w-[1100px] mx-auto px-gutter-md md:px-gutter-xl min-h-[72px] flex items-center justify-between gap-gutter-md">
+      <a href="index.html" class="flex items-center gap-gutter-sm rounded-sm" aria-label="Career Arena">
+        <span class="w-9 h-9 rounded-md bg-forest-green flex items-center justify-center" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3L4 8V16L12 21L20 16V8L12 3Z" stroke="#FFFFFF" stroke-width="1.75" stroke-linejoin="round"/><path d="M12 7.5L16 10V14L12 16.5L8 14V10L12 7.5Z" fill="#CFAA5B"/></svg>
+        </span>
+        <span class="font-headline text-headline-sm">Career Arena</span>
+      </a>
+      <span data-theme-slot></span>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="max-w-[1100px] mx-auto px-gutter-md md:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+    <section aria-label="Salamlama" class="bg-surface border border-outline-subtle rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col md:flex-row md:items-center gap-gutter-lg shadow-[0_1px_2px_rgba(22,29,27,0.04),0_6px_20px_-4px_rgba(22,29,27,0.03)]">
+      <img src="assets/img/aren.svg" alt="Aren — Career Arena AI köməkçisi" width="120" height="120" class="shrink-0 self-center">
+      <div class="flex flex-col gap-gutter-sm">
+        <h1 class="font-display text-display-lg-mobile md:text-display-lg">Karyera hədəfinə bir platformada</h1>
+        <p class="font-body text-body-lg text-on-surface-muted max-w-prose">Mən Arenəm. CV-ni təhlil etməkdən müsahibəyə hazırlığa və imtahanlara qədər bütün addımlarda yanındayam.</p>
+      </div>
+    </section>
+
+    <section aria-label="Modullar" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+      <article class="bg-surface border border-outline-subtle rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <span class="w-10 h-10 rounded-md bg-surface-subtle text-forest-green flex items-center justify-center" aria-hidden="true"><span class="material-symbols-outlined">record_voice_over</span></span>
+        <div><h2 class="font-headline text-headline-sm">Interview Arena</h2>
+        <p class="font-body text-body-sm text-on-surface-muted mt-1">CV analizi, karyera uyğunluğu, yol xəritəsi, danışıq mentoru və AI video müsahibə.</p></div>
+        <a id="open-interview-arena" href="pages/dashboard.html" class="mt-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-forest-green text-on-forest-green font-label text-label-lg hover:bg-forest-green-hover">Interview Arena-ya keç <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
+      </article>
+      <article class="bg-surface border border-outline-subtle rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <span class="w-10 h-10 rounded-md bg-surface-subtle text-forest-green flex items-center justify-center" aria-hidden="true"><span class="material-symbols-outlined">fact_check</span></span>
+        <div><h2 class="font-headline text-headline-sm">Exam Arena</h2>
+        <p class="font-body text-body-sm text-on-surface-muted mt-1">Mövcud imtahan hazırlığı platforması. Yeni tabda açılır.</p></div>
+        <a id="open-exam-arena" href="pages/exam-arena-preview.html" data-exam-arena-link class="mt-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-surface border border-outline-subtle text-forest-green font-label text-label-lg hover:bg-surface-subtle">Exam Arena-nı aç <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span></a>
+      </article>
+      <article class="bg-surface border border-outline-subtle rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <span class="w-10 h-10 rounded-md bg-gold-container text-gold-text flex items-center justify-center" aria-hidden="true"><span class="material-symbols-outlined">business_center</span></span>
+        <div><h2 class="font-headline text-headline-sm">Şirkət portalı <span class="ml-1 align-middle px-2 py-0.5 rounded-full bg-gold-container text-on-gold-container font-label text-label-sm">Gələcək modul</span></h2>
+        <p class="font-body text-body-sm text-on-surface-muted mt-1">İşəgötürənlər üçün vakansiya və namizəd kəşfi (konsept).</p></div>
+        <a href="pages/recruiter-portal.html" class="mt-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-surface border border-outline-subtle text-forest-green font-label text-label-lg hover:bg-surface-subtle">Konsepti göstər</a>
+      </article>
+    </section>
+  </main>
+  <script src="config/integration.config.js"></script>
+  <script src="assets/js/seed-data.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/integration.js"></script>
+</body>
+</html>

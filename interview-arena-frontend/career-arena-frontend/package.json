@@ -1,0 +1,17 @@
+{
+  "name": "career-arena-frontend",
+  "version": "4.0.0",
+  "private": true,
+  "description": "Career Arena — Interview Arena frontend (static HTML + Tailwind build)",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i src/tailwind.css -o assets/css/tailwind.css --minify",
+    "watch:css": "tailwindcss -c tailwind.config.js -i src/tailwind.css -o assets/css/tailwind.css --watch",
+    "serve": "python3 -m http.server 8080",
+    "test": "python3 tests/smoke.test.py"
+  },
+  "devDependencies": {
+    "@tailwindcss/container-queries": "0.1.1",
+    "@tailwindcss/forms": "0.5.9",
+    "tailwindcss": "3.4.17"
+  }
+}

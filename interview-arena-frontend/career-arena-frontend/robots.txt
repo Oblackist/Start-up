@@ -1,0 +1,4 @@
+# Replace with the production policy before launch.
+User-agent: *
+Allow: /
+Disallow: /pages/

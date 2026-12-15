@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <script>try{var t=localStorage.getItem('career_arena_theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Məxfilik siyasəti | Career Arena</title>
+  <meta name="description" content="Career Arena məlumatları necə toplayır, saxlayır və qoruyur.">
+  <meta name="theme-color" content="#2F5D50">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tailwind.css">
+  <link rel="stylesheet" href="../assets/css/shared.css">
+  <link rel="stylesheet" href="../assets/css/dark.css">
+</head>
+<body class="bg-surface-page text-on-surface font-body antialiased">
+  <a href="#main-content" class="skip-link">Əsas məzmuna keç</a>
+  <header class="bg-surface border-b border-outline-subtle">
+    <div class="max-w-[1100px] mx-auto px-gutter-md md:px-gutter-xl min-h-[72px] flex items-center justify-between gap-gutter-md">
+      <a href="../index.html" class="flex items-center gap-gutter-sm rounded-sm" aria-label="Career Arena">
+        <span class="w-9 h-9 rounded-md bg-forest-green flex items-center justify-center" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3L4 8V16L12 21L20 16V8L12 3Z" stroke="#FFFFFF" stroke-width="1.75" stroke-linejoin="round"/><path d="M12 7.5L16 10V14L12 16.5L8 14V10L12 7.5Z" fill="#CFAA5B"/></svg>
+        </span>
+        <span class="font-headline text-headline-sm">Career Arena</span>
+      </a>
+      <span data-theme-slot></span>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1" class="max-w-[760px] mx-auto px-gutter-md md:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+    <div>
+      <h1 class="font-display text-display-lg-mobile md:text-display-lg">Məxfilik siyasəti</h1>
+      <p class="font-body text-body-sm text-on-surface-muted mt-1">Son yenilənmə: 15 dekabr 2026</p>
+    </div>
+      <section class="flex flex-col gap-gutter-xs">
+        <h2 class="font-headline text-headline-sm">Hansı məlumatlar toplanır</h2>
+        <p class="font-body text-body-md text-on-surface-muted">Hesab məlumatları (ad, e-poçt), yüklədiyin CV faylı, müsahibə və danışıq məşqlərinin nəticələri, ayarların və platformadakı fəaliyyətin.</p>
+      </section>
+      <section class="flex flex-col gap-gutter-xs">
+        <h2 class="font-headline text-headline-sm">Səs və video</h2>
+        <p class="font-body text-body-md text-on-surface-muted">Danışıq Mentoru və AI Video Müsahibə yalnız sən icazə verdikdən sonra mikrofon və kameradan istifadə edir. İcazəni brauzer ayarlarından istənilən vaxt geri ala bilərsən.</p>
+      </section>
+      <section class="flex flex-col gap-gutter-xs">
+        <h2 class="font-headline text-headline-sm">Məlumatlardan istifadə</h2>
+        <p class="font-body text-body-md text-on-surface-muted">Məlumatlar yalnız sənə CV təhlili, karyera uyğunluğu, inkişaf planı və məşq nəticələrini göstərmək üçün istifadə olunur. Şəxsi məlumatların işəgötürənlərə yalnız sənin ayrıca razılığınla açılır.</p>
+      </section>
+      <section class="flex flex-col gap-gutter-xs">
+        <h2 class="font-headline text-headline-sm">Hüquqların</h2>
+        <p class="font-body text-body-md text-on-surface-muted">Məlumatlarına baxmaq, yükləmək, düzəltmək və hesabını silmək hüququn var. Bunları Ayarlar səhifəsindəki Məxfilik bölməsindən idarə edə bilərsən.</p>
+      </section>
+      <section class="flex flex-col gap-gutter-xs">
+        <h2 class="font-headline text-headline-sm">Əlaqə</h2>
+        <p class="font-body text-body-md text-on-surface-muted">Məxfilik sualları üçün platformanın dəstək kanalına müraciət et.</p>
+      </section>
+  </main>
+  <script src="../config/integration.config.js"></script>
+  <script src="../assets/js/seed-data.js"></script>
+  <script src="../assets/js/store.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/ui.js"></script>
+</body>
+</html>

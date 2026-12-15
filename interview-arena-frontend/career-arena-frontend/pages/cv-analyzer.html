@@ -1,0 +1,926 @@
+<!DOCTYPE html><html lang="az"><head>
+  <meta charset="UTF-8">
+  <script>try{var t=localStorage.getItem('career_arena_theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interview Arena — CV Analizatoru | Career Arena</title>
+  <meta name="description" content="CV Analizatoru: CV-ni yüklə, ATS uyğunluğunu və bacarıq boşluqlarını gör.">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/img/aren.svg">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta property="og:title" content="Interview Arena — CV Analizatoru | Career Arena">
+  <meta property="og:description" content="CV Analizatoru: CV-ni yüklə, ATS uyğunluğunu və bacarıq boşluqlarını gör.">
+  <meta property="og:type" content="website">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="../assets/css/tailwind.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <meta name="theme-color" content="#2F5D50">
+  <link rel="stylesheet" href="../assets/css/shared.css">
+  <link rel="stylesheet" href="../assets/css/dark.css">
+</head>
+<body class="bg-surface-page text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <a href="#main-content" class="skip-link">Əsas məzmuna keç</a>
+
+  <!-- Root App Shell (min-h-screen, never h-screen) -->
+  <div class="min-h-[1024px] flex bg-surface-page">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 z-30 bg-on-surface/30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Persistent Left Sidebar (264px on desktop, slide-over drawer on mobile/tablet) -->
+    <aside id="app-sidebar" aria-label="Əsas naviqasiya" class="fixed inset-y-0 left-0 z-40 w-[264px] min-h-[1024px] bg-surface border-r border-outline-subtle flex flex-col justify-between transition-transform duration-surface-enter ease-surface-enter -translate-x-full lg:translate-x-0 lg:static lg:shrink-0">
+      <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+        <!-- Career Arena Brand Logo + Mobile Close -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <a href="dashboard.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green rounded-sm">
+            <div class="w-9 h-9 rounded-md bg-forest-green flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 3L4 8V16L12 21L20 16V8L12 3Z" stroke="#FFFFFF" stroke-width="1.75" stroke-linejoin="round"></path>
+                <path d="M12 7.5L16 10V14L12 16.5L8 14V10L12 7.5Z" fill="#CFAA5B"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-on-surface tracking-tight">Career Arena</span>
+            </div>
+          </a>
+          <button id="sidebar-close-btn" type="button" aria-label="Menyunu bağla" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Active Product Workspace Switcher: Interview Arena -->
+        <div class="px-3 py-2.5 rounded-md bg-surface-subtle border border-outline-subtle flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="w-2 h-2 rounded-full bg-gold-accent shrink-0" aria-hidden="true"></span>
+            <span class="font-label text-label-lg text-forest-green truncate">Interview Arena</span>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-forest-green shrink-0" aria-hidden="true">unfold_more</span>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav class="flex flex-col gap-1" aria-label="Interview Arena bölmələri">
+          <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span class="font-body text-body-md">Ümumi baxış</span>
+          </a>
+
+          <a href="cv-analyzer.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-forest-green text-on-forest-green transition-colors duration-state-change shadow-sm">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">description</span>
+            <span class="font-label text-label-lg">CV Analizatoru</span>
+          </a>
+
+          <a href="career-matching.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">work_outline</span>
+            <span class="font-body text-body-md">Karyera Uyğunluğu</span>
+          </a>
+
+          <a href="roadmap.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">route</span>
+            <span class="font-body text-body-md">İnkişaf Yol Xəritəsi</span>
+          </a>
+
+          <a href="speaking-mentor.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">record_voice_over</span>
+            <span class="font-body text-body-md">Danışıq Mentoru</span>
+          </a>
+
+          <a href="video-interview.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">videocam</span>
+            <span class="font-body text-body-md">Video Müsahibə</span>
+          </a>
+
+          <a href="course-library.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+            <span class="font-body text-body-md">Kurs Kitabxanası</span>
+          </a>
+
+          <a href="personal-branding.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person_pin</span>
+            <span class="font-body text-body-md">Şəxsi Brendinq</span>
+          </a>
+
+          <a href="analytics.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">analytics</span>
+            <span class="font-body text-body-md">Analitika</span>
+          </a>
+
+          <div class="my-1.5 border-t border-outline-subtle"></div>
+
+          <a data-exam-arena-link href="exam-arena-preview.html" title="Exam Arena veb-saytını yeni tabda açır" class="flex items-center justify-between gap-2 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="flex items-center gap-3 min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-forest-green" aria-hidden="true">fact_check</span>
+              <span class="font-body text-body-md">Exam Arena</span>
+            </span>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-muted shrink-0" aria-hidden="true">open_in_new</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Sidebar: Settings & Plan Status -->
+      <div class="p-gutter-lg pt-gutter-md border-t border-outline-subtle flex flex-col gap-gutter-md">
+        <a href="settings.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span class="font-body text-body-md">Ayarlar</span>
+        </a>
+
+        <a id="sidebar-journey" href="dashboard.html" class="p-3 rounded-md bg-surface-page border border-outline-subtle flex flex-col gap-2 hover:border-forest-green"></a>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Persistent Top Bar (72px) -->
+      <header class="sticky top-0 z-20 min-h-[72px] bg-surface border-b border-outline-subtle px-gutter-md md:px-gutter-xl py-3 flex items-center justify-between gap-gutter-md">
+        <!-- Left: Mobile Toggle + Breadcrumbs & Page Title -->
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button id="sidebar-open-btn" type="button" aria-label="Menyunu aç" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface border border-outline-subtle text-on-surface hover:bg-surface-subtle transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+
+          <div class="flex flex-col min-w-0">
+            <nav aria-label="Yol göstəricisi" class="flex items-center gap-1.5 text-on-surface-muted">
+              <a href="../index.html" class="font-label text-label-sm">Career Arena</a>
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">chevron_right</span>
+              <a href="dashboard.html" class="font-label text-label-sm">Interview Arena</a>
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">chevron_right</span>
+              <span class="font-label text-label-sm text-forest-green">CV Analizatoru</span>
+            </nav>
+            <h2 class="font-headline text-headline-sm text-on-surface">CV Analizatoru</h2>
+          </div>
+        </div>
+
+        <!-- Right: Search, Notifications, User Profile -->
+        <div class="flex items-center gap-gutter-sm md:gap-gutter-md shrink-0">
+          <!-- Search Input -->
+          <div class="relative hidden md:flex items-center w-64 lg:w-72">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input id="global-search" type="search" placeholder="Modul və ya bacarıq axtar..." aria-label="Modul və ya bacarıq axtar" class="w-full pl-9 pr-12 py-2 rounded bg-surface-page border border-outline-subtle font-body text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-forest-green focus:ring-1 focus:ring-forest-green transition-colors duration-state-change">
+            <span class="font-mono text-mono-sm text-on-surface-muted bg-surface border border-outline-subtle rounded-sm px-1.5 py-0.5 absolute right-2 pointer-events-none">⌘K</span>
+          </div>
+
+          <!-- Notifications Button + Popover -->
+          <div class="relative">
+            <button id="notifications-btn" type="button" aria-label="Bildirişlər" aria-expanded="false" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline-subtle text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+              <span role="status" aria-label="Yeni bildiriş" class="absolute top-2 right-2.5 inline-block w-2 h-2 rounded-full bg-gold-accent ring-2 ring-surface"></span>
+            </button>
+
+            <!-- Notification Popover -->
+            <div id="notifications-popover" class="hidden absolute right-0 mt-2 w-80 bg-surface border border-outline-subtle rounded-lg shadow-[0_10px_30px_-5px_rgba(22,29,27,0.12)] p-gutter-md z-50">
+              <div class="flex items-center justify-between pb-gutter-sm border-b border-outline-subtle">
+                <span class="font-title text-title-md text-on-surface">Bildirişlər</span>
+                <span class="font-label text-label-sm text-forest-green">2 yeni</span>
+              </div>
+              <div class="flex flex-col gap-gutter-sm pt-gutter-sm">
+                <div class="p-2.5 rounded bg-surface-subtle/60">
+                  <p class="font-body text-body-sm text-on-surface">CV Analizi yeniləndi</p>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-0.5">ATS uyğunluq balınız 88/100 oldu.</p>
+                </div>
+                <div class="p-2.5 rounded hover:bg-surface-page transition-colors duration-state-change">
+                  <p class="font-body text-body-sm text-on-surface">Video müsahibə xatırlatması</p>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Bu həftə üçün 1 simulyasiya planlanıb.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- User Profile (Neutral Initials Avatar) -->
+          <a href="settings.html" aria-label="Profil və ayarlar" class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-outline-subtle">
+            <div role="img" aria-label="İstifadəçi profil nişanı" data-user-avatar class="w-10 h-10 rounded-full bg-forest-green text-on-forest-green border border-outline-subtle flex items-center justify-center shrink-0">
+              <span class="font-label text-label-md" data-user-initials>İ</span>
+            </div>
+            <div class="hidden sm:flex flex-col">
+              <span class="font-label text-label-lg text-on-surface leading-tight" data-user-name>İstifadəçi</span>
+              <span class="font-label text-label-sm text-on-surface-muted" data-user-headline>Namizəd</span>
+            </div>
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main id="main-content" tabindex="-1" class="flex-1 p-gutter-md md:p-gutter-xl max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- Stage Switcher Bar (allows seamless switching between Upload, AI Process, and Report states) -->
+        <div class="bg-surface border border-outline-subtle rounded-lg p-3 px-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md shadow-[0_1px_2px_rgba(22,29,27,0.03)]">
+          <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="CV Analizi mərhələləri">
+            <button type="button" role="tab" aria-selected="false" data-stage-btn="upload" class="stage-tab inline-flex items-center gap-2 px-3.5 py-2 rounded font-label text-label-md text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+              <span>1. CV Yükləmə</span>
+            </button>
+            <span class="material-symbols-outlined text-[16px] text-outline hidden sm:inline-block" aria-hidden="true">chevron_right</span>
+            <button type="button" role="tab" aria-selected="false" data-stage-btn="process" class="stage-tab inline-flex items-center gap-2 px-3.5 py-2 rounded font-label text-label-md text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">neurology</span>
+              <span>2. AI Təhlil Prosesi</span>
+            </button>
+            <span class="material-symbols-outlined text-[16px] text-outline hidden sm:inline-block" aria-hidden="true">chevron_right</span>
+            <button type="button" role="tab" aria-selected="true" data-stage-btn="report" class="stage-tab inline-flex items-center gap-2 px-3.5 py-2 rounded font-label text-label-md bg-forest-green text-on-forest-green transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assessment</span>
+              <span>3. Təhlil Hesabatı</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-body text-body-sm text-on-surface-muted hidden md:inline">Fayl: <span class="text-on-surface font-medium">Ad_Soyad_CV.pdf</span></span>
+            <button type="button" data-stage-btn="upload" class="inline-flex items-center justify-center gap-gutter-xs px-3.5 py-2 rounded bg-surface border border-outline-subtle text-on-surface font-label hover:bg-surface-subtle transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+              <span class="font-label text-label-md">Yeni CV yüklə</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- STATE 1: INITIAL CV UPLOAD                                -->
+        <!-- ========================================================= -->
+        <section id="stage-upload" aria-label="CV Yükləmə" class="hidden flex-col gap-gutter-lg">
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+
+            <!-- Left 8 Cols: Heading + Drag & Drop Zone -->
+            <div class="xl:col-span-8 bg-surface border border-outline-subtle rounded-xl p-gutter-lg md:p-gutter-xl shadow-[0_1px_2px_rgba(22,29,27,0.04),0_6px_20px_-4px_rgba(22,29,27,0.03)] flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs max-w-prose">
+                <span role="status" class="self-start inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-container text-on-gold-container mb-1">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">auto_awesome</span>
+                  <span class="font-label text-label-sm">İlk addım • Süni intellekt təhlili</span>
+                </span>
+                <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">Peşəkar profilini tanıyaq</h1>
+                <p class="font-body text-body-lg text-on-surface-muted text-pretty">CV-ni yüklə və karyera potensialını kəşf et.</p>
+              </div>
+
+              <!-- Drag and Drop Upload Area -->
+              <div id="cv-dropzone" tabindex="0" role="button" aria-label="CV faylını buraya sürükləyin və ya seçin" class="border-2 border-dashed border-outline-subtle hover:border-forest-green focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green rounded-xl bg-surface-page p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-md transition-colors duration-state-change cursor-pointer">
+                <div class="w-16 h-16 rounded-full bg-surface-subtle text-forest-green flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[32px]" aria-hidden="true">cloud_upload</span>
+                </div>
+
+                <div class="flex flex-col gap-1 max-w-md">
+                  <p class="font-headline text-headline-sm text-on-surface">CV faylını buraya sürükləyib burax</p>
+                  <p class="font-body text-body-md text-on-surface-muted">və ya cihazından sənəd seçərək dərhal AI təhlilini başlat</p>
+                </div>
+
+                <!-- Format Support Badges -->
+                <div class="flex flex-wrap items-center justify-center gap-2">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface border border-outline-subtle text-on-surface">
+                    <span class="material-symbols-outlined text-[16px] text-forest-green" aria-hidden="true">picture_as_pdf</span>
+                    <span class="font-label text-label-sm">PDF dəstəyi</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface border border-outline-subtle text-on-surface">
+                    <span class="material-symbols-outlined text-[16px] text-forest-green" aria-hidden="true">article</span>
+                    <span class="font-label text-label-sm">DOCX dəstəyi</span>
+                  </span>
+                  <span class="inline-flex items-center px-3 py-1 rounded-full bg-surface border border-outline-subtle text-on-surface-muted">
+                    <span class="font-label text-label-sm">Maksimum 10 MB</span>
+                  </span>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-gutter-sm pt-1">
+                  <input id="cv-file-input" type="file" accept=".pdf,.doc,.docx" class="hidden">
+                  <button id="cv-select-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded bg-forest-green text-on-forest-green font-label hover:bg-forest-green-hover transition-colors duration-state-change shadow-sm">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+                    <span class="font-label text-label-lg">Fayl seç və yüklə</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Upload Progress Animation Bar (visible during simulated upload) -->
+              <div id="upload-progress-box" class="hidden p-gutter-md rounded-lg bg-surface-subtle/60 border border-outline-subtle flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="material-symbols-outlined text-[20px] text-forest-green shrink-0" aria-hidden="true">description</span>
+                    <span id="upload-filename" class="font-label text-label-lg text-on-surface truncate">Ad_Soyad_CV.pdf</span>
+                  </div>
+                  <span id="upload-percent" class="font-label text-label-md text-forest-green tabular-nums">0%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-muted overflow-hidden">
+                  <div id="upload-bar" class="h-full rounded-full bg-forest-green transition-all duration-150 w-0"></div>
+                </div>
+                <p id="upload-step-note" class="font-body text-body-sm text-on-surface-muted">Sənəd emal olunur və mətn çıxarılır...</p>
+              </div>
+
+              <!-- Upload Error State Box -->
+              <div id="upload-error-box" role="alert" class="hidden p-gutter-md rounded-lg bg-error-container border border-error/30 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                <div class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-[20px] text-on-error-container shrink-0 mt-0.5" aria-hidden="true">report</span>
+                  <div>
+                    <p class="font-title text-title-md text-on-error-container">CV faylının emalı zamanı xəta baş verdi</p>
+                    <p id="upload-error-msg" class="font-body text-body-sm text-on-error-container/90 mt-0.5">Fayl formatı dəstəklənmir (yalnız PDF və ya DOCX, maksimum 10 MB) və ya mətn çıxarıla bilmədi.</p>
+                  </div>
+                </div>
+                <button id="upload-retry-btn" type="button" class="px-4 py-2 rounded bg-surface border border-error/40 text-error font-label text-label-md hover:bg-surface-page transition-colors shrink-0">Yenidən cəhd et</button>
+              </div>
+            </div>
+
+            <!-- Right 4 Cols: Why CV is needed + Privacy -->
+            <div class="xl:col-span-4 flex flex-col gap-gutter-lg">
+              <!-- Why CV is needed -->
+              <article class="bg-surface border border-outline-subtle rounded-lg p-gutter-lg shadow-[0_1px_2px_rgba(22,29,27,0.04),0_6px_20px_-4px_rgba(22,29,27,0.03)] flex flex-col gap-gutter-md">
+                <header class="flex items-center gap-gutter-sm">
+                  <div class="w-9 h-9 rounded-md bg-surface-subtle text-forest-green flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">psychology</span>
+                  </div>
+                  <h3 class="font-headline text-headline-sm text-on-surface">CV nə üçün lazımdır?</h3>
+                </header>
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="p-3 rounded bg-surface-page flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-[18px] text-forest-green mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+                    <div>
+                      <p class="font-title text-title-md text-on-surface">Dəqiq bacarıq xəritəsi</p>
+                      <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Mövcud texniki və yumşaq bacarıqların bazardakı tələblərlə müqayisəsi aparılır.</p>
+                    </div>
+                  </div>
+                  <div class="p-3 rounded bg-surface-page flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-[18px] text-forest-green mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+                    <div>
+                      <p class="font-title text-title-md text-on-surface">ATS uyğunluq yoxlanışı</p>
+                      <p class="font-body text-body-sm text-on-surface-muted mt-0.5">İşəgötürənlərin avtomatik seçim sistemlərindən keçmə şansınız ölçülür.</p>
+                    </div>
+                  </div>
+                  <div class="p-3 rounded bg-surface-page flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-[18px] text-forest-green mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+                    <div>
+                      <p class="font-title text-title-md text-on-surface">Fərdi inkişaf planı</p>
+                      <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Müsahibə sualları və yol xəritəsi sizin real təcrübənizə əsasən qurulur.</p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Privacy and Data Protection -->
+              <article class="bg-surface border border-outline-subtle rounded-lg p-gutter-lg shadow-[0_1px_2px_rgba(22,29,27,0.04),0_6px_20px_-4px_rgba(22,29,27,0.03)] flex flex-col gap-gutter-sm">
+                <header class="flex items-center gap-gutter-sm">
+                  <div class="w-9 h-9 rounded-md bg-gold-container text-on-gold-container flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+                  </div>
+                  <h3 class="font-title text-title-md text-on-surface">Məxfilik və məlumatların qorunması</h3>
+                </header>
+                <p class="font-body text-body-sm text-on-surface-muted text-pretty">
+                  Yüklədiyiniz sənəd TLS/AES-256 standartı ilə şifrələnir. Məlumatlarınız yalnız fərdi karyera təhliliniz üçün istifadə olunur və icazəniz olmadan üçüncü tərəflərlə paylaşılmır.
+                </p>
+              </article>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- STATE 2: CV ANALYSIS PROCESS                              -->
+        <!-- ========================================================= -->
+        <section id="stage-process" aria-label="AI Təhlil Prosesi" class="hidden flex-col gap-gutter-lg">
+          <div class="max-w-3xl mx-auto w-full bg-surface border border-outline-subtle rounded-xl p-gutter-lg md:p-gutter-xl shadow-[0_1px_2px_rgba(22,29,27,0.04),0_6px_20px_-4px_rgba(22,29,27,0.03)] flex flex-col gap-gutter-lg">
+
+            <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md border-b border-outline-subtle pb-gutter-lg">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-12 h-12 rounded-lg bg-forest-green text-on-forest-green flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">neurology</span>
+                </div>
+                <div>
+                  <h1 class="font-headline text-headline-md text-on-surface">Süni intellekt CV-nizi təhlil edir</h1>
+                  <p class="font-body text-body-md text-on-surface-muted mt-0.5">Ad_Soyad_CV.pdf • Mərhələli qiymətləndirmə</p>
+                </div>
+              </div>
+              <span id="process-overall-pct" class="font-headline text-headline-md text-forest-green tabular-nums shrink-0">68%</span>
+            </header>
+
+            <!-- Master Animated Progress Bar -->
+            <div class="flex flex-col gap-2">
+              <div class="w-full h-2.5 rounded-full bg-surface-muted overflow-hidden">
+                <div id="process-master-bar" class="h-full rounded-full bg-forest-green transition-all duration-300 w-[68%]"></div>
+              </div>
+              <div class="flex items-center justify-between">
+                <span id="process-status-label" class="font-body text-body-sm text-on-surface-muted">4 / 6 addım icra olunur...</span>
+                <span class="font-label text-label-sm text-gold-text">Təxmini vaxt: ~4 saniyə</span>
+              </div>
+            </div>
+
+            <!-- 6 Sequential Analysis Steps -->
+            <div id="process-steps-list" class="flex flex-col gap-gutter-sm">
+              <div data-step="0" class="process-step p-3.5 rounded-md bg-surface-subtle/60 border border-outline-subtle flex items-center justify-between gap-gutter-md transition-colors duration-state-change">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="step-icon material-symbols-outlined text-[20px] text-forest-green shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                  <span class="font-title text-title-md text-on-surface">CV strukturu yoxlanılır.</span>
+                </div>
+                <span class="step-badge font-label text-label-sm px-2.5 py-1 rounded-full bg-success-container text-on-success-container shrink-0">Tamamlandı</span>
+              </div>
+
+              <div data-step="1" class="process-step p-3.5 rounded-md bg-surface-subtle/60 border border-outline-subtle flex items-center justify-between gap-gutter-md transition-colors duration-state-change">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="step-icon material-symbols-outlined text-[20px] text-forest-green shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                  <span class="font-title text-title-md text-on-surface">Təhsil məlumatları təhlil edilir.</span>
+                </div>
+                <span class="step-badge font-label text-label-sm px-2.5 py-1 rounded-full bg-success-container text-on-success-container shrink-0">Tamamlandı</span>
+              </div>
+
+              <div data-step="2" class="process-step p-3.5 rounded-md bg-surface-subtle/60 border border-outline-subtle flex items-center justify-between gap-gutter-md transition-colors duration-state-change">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="step-icon material-symbols-outlined text-[20px] text-forest-green shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                  <span class="font-title text-title-md text-on-surface">İş təcrübəsi müəyyən edilir.</span>
+                </div>
+                <span class="step-badge font-label text-label-sm px-2.5 py-1 rounded-full bg-success-container text-on-success-container shrink-0">Tamamlandı</span>
+              </div>
+
+              <div data-step="3" class="process-step p-3.5 rounded-md bg-gold-container/50 border border-gold-accent/40 flex items-center justify-between gap-gutter-md transition-colors duration-state-change">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="step-icon material-symbols-outlined text-[20px] text-gold-text shrink-0" aria-hidden="true">autorenew</span>
+                  <span class="font-title text-title-md text-on-surface">Texniki və şəxsi bacarıqlar aşkarlanır.</span>
+                </div>
+                <span class="step-badge font-label text-label-sm px-2.5 py-1 rounded-full bg-gold-container text-on-gold-container shrink-0">Təhlil edilir</span>
+              </div>
+
+              <div data-step="4" class="process-step p-3.5 rounded-md bg-surface-page border border-outline-subtle flex items-center justify-between gap-gutter-md transition-colors duration-state-change">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="step-icon material-symbols-outlined text-[20px] text-on-surface-muted shrink-0" aria-hidden="true">radio_button_unchecked</span>
+                  <span class="font-title text-title-md text-on-surface-muted">Güclü və zəif tərəflər qiymətləndirilir.</span>
+                </div>
+                <span class="step-badge font-label text-label-sm px-2.5 py-1 rounded-full bg-surface-muted text-on-surface-muted shrink-0">Gözləyir</span>
+              </div>
+
+              <div data-step="5" class="process-step p-3.5 rounded-md bg-surface-page border border-outline-subtle flex items-center justify-between gap-gutter-md transition-colors duration-state-change">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="step-icon material-symbols-outlined text-[20px] text-on-surface-muted shrink-0" aria-hidden="true">radio_button_unchecked</span>
+                  <span class="font-title text-title-md text-on-surface-muted">İlkin karyera profili hazırlanır.</span>
+                </div>
+                <span class="step-badge font-label text-label-sm px-2.5 py-1 rounded-full bg-surface-muted text-on-surface-muted shrink-0">Gözləyir</span>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-md border-t border-outline-subtle flex flex-wrap items-center justify-between gap-gutter-md">
+              <button id="replay-process-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-4 py-2 rounded bg-surface border border-outline-subtle text-on-surface font-label hover:bg-surface-subtle transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">replay</span>
+                <span class="font-label text-label-lg">Prosesi yenidən oynat</span>
+              </button>
+
+              <button type="button" data-stage-btn="report" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-forest-green text-on-forest-green font-label hover:bg-forest-green-hover transition-colors duration-state-change shadow-sm">
+                <span class="font-label text-label-lg">Təhlil hesabatına keç</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- STATE 3: CV ANALYSIS REPORT (Default Active State)        -->
+        <!-- ========================================================= -->
+        <section id="stage-report" aria-label="CV Təhlil Hesabatı" class="flex flex-col gap-gutter-lg">
+
+          <!-- Ecosystem Sync Banner -->
+          <div id="cv-ecosystem-sync" class="rounded-lg bg-surface-subtle border border-forest-green/25 px-gutter-md py-3 flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="material-symbols-outlined text-[18px] text-forest-green shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">sync_saved_locally</span>
+              <p id="cv-sync-text" class="font-body text-body-sm text-on-surface">
+                Mərkəzi Profil sinxronizasiya edilib: Çıxarılan bacarıqlar <span class="font-label text-forest-green">Karyera Uyğunluğu</span>, <span class="font-label text-forest-green">İnkişaf Planım</span> və <span class="font-label text-forest-green">Şəxsi Brendinq</span> modullarına ötürüldü.
+              </p>
+            </div>
+            <span id="cv-sync-file-badge" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-surface border border-outline-subtle text-forest-green tabular-nums">Ad_Soyad_CV.pdf • 88/100</span>
+          </div>
+
+          <!-- Top Summary Row: Overall CV Score (5 cols) + CV Structure Evaluation (7 cols) -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-stretch">
+
+            <!-- Card: Ümumi CV balı -->
+            <article class="xl:col-span-5 h-full bg-surface border border-outline-subtle rounded-lg p-gutter-lg shadow-[0_1px_2px_rgba(22,29,27,0.04),0_6px_20px_-4px_rgba(22,29,27,0.03)] flex flex-col justify-between gap-gutter-lg">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div>
+                  <h1 class="font-headline text-headline-md text-on-surface">Ümumi CV balı</h1>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Son təhlil: 10 Dekabr 2026</p>
+                </div>
+                <span role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-success-container text-on-success-container shrink-0">
+                  <span class="font-label text-label-sm">Top 15% namizəd</span>
+                </span>
+              </header>
+
+              <div class="flex flex-col sm:flex-row items-center gap-gutter-lg">
+                <!-- Radial Score Ring SVG -->
+                <div class="relative w-36 h-36 shrink-0 flex items-center justify-center">
+                  <svg class="w-36 h-36 -rotate-90" viewBox="0 0 120 120" aria-hidden="true">
+                    <circle cx="60" cy="60" r="50" fill="none" stroke="#DDE4E0" stroke-width="10"></circle>
+                    <circle cx="60" cy="60" r="50" fill="none" stroke="#2F5D50" stroke-width="10" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="37.7"></circle>
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                    <span class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tabular-nums leading-none">88</span>
+                    <span class="font-label text-label-sm text-on-surface-muted mt-1">/ 100 bal</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-gutter-sm flex-1 w-full">
+                  <div class="p-3 rounded-md bg-surface-page flex items-center justify-between">
+                    <span class="font-body text-body-sm text-on-surface-muted">ATS uyğunluğu</span>
+                    <span class="font-label text-label-lg text-forest-green tabular-nums">91%</span>
+                  </div>
+                  <div class="p-3 rounded-md bg-surface-page flex items-center justify-between">
+                    <span class="font-body text-body-sm text-on-surface-muted">Müəyyən edilən rol</span>
+                    <span class="font-label text-label-md text-on-surface">Məhsul Meneceri</span>
+                  </div>
+                  <div class="p-3 rounded-md bg-gold-container/50 flex items-center justify-between">
+                    <span class="font-body text-body-sm text-on-gold-container">İnkişaf potensialı</span>
+                    <span class="font-label text-label-md text-gold-text tabular-nums">+12 bal mümkün</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card: CV strukturunun qiymətləndirilməsi -->
+            <article class="xl:col-span-7 h-full bg-surface border border-outline-subtle rounded-lg p-gutter-lg shadow-[0_1px_2px_rgba(22,29,27,0.04),0_6px_20px_-4px_rgba(22,29,27,0.03)] flex flex-col justify-between gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div>
+                  <h2 class="font-headline text-headline-md text-on-surface">CV strukturunun qiymətləndirilməsi</h2>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-0.5">4 əsas meyar üzrə detallı yoxlama</p>
+                </div>
+                <span class="font-label text-label-md text-forest-green tabular-nums">Orta: 86,5%</span>
+              </header>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div class="p-gutter-md rounded-md bg-surface-page flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <span class="font-title text-title-md text-on-surface">Format və oxunaqlılıq</span>
+                    <span class="font-label text-label-lg text-forest-green tabular-nums">94%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-surface-muted overflow-hidden">
+                    <div class="h-full rounded-full bg-forest-green w-[94%]"></div>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-muted">Təmiz bölmə bölgüsü və vahid şrift iyerarxiyası.</p>
+                </div>
+
+                <div class="p-gutter-md rounded-md bg-surface-page flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <span class="font-title text-title-md text-on-surface">Bölmə ardıcıllığı</span>
+                    <span class="font-label text-label-lg text-forest-green tabular-nums">90%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-surface-muted overflow-hidden">
+                    <div class="h-full rounded-full bg-forest-green w-[90%]"></div>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-muted">Xronoloji iş təcrübəsi və təhsil düzgün sıralanıb.</p>
+                </div>
+
+                <div class="p-gutter-md rounded-md bg-surface-page flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <span class="font-title text-title-md text-on-surface">Açar söz sıxlığı</span>
+                    <span class="font-label text-label-lg text-forest-green tabular-nums">84%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-surface-muted overflow-hidden">
+                    <div class="h-full rounded-full bg-forest-green w-[84%]"></div>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-muted">Sənaye terminləri yaxşıdır, 2 strateji termin çatışmır.</p>
+                </div>
+
+                <div class="p-gutter-md rounded-md bg-surface-page flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <span class="font-title text-title-md text-on-surface">Ölçülə bilən nəticələr</span>
+                    <span class="font-label text-label-lg text-gold-text tabular-nums">78%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-surface-muted overflow-hidden">
+                    <div class="h-full rounded-full bg-gold-accent w-[78%]"></div>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-muted">Son layihələrdə rəqəmsal KPI göstəricilərini artırın.</p>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- Skills Row: Texniki bacarıqlar (6 cols) + Yumşaq bacarıqlar (6 cols) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+            <!-- Texniki bacarıqlar -->
+            <article class="lg:col-span-6 h-full bg-surface border border-outline-subtle rounded-lg p-gutter-lg shadow-[0_1px_2px_rgba(22,29,27,0.04),0_6px_20px_-4px_rgba(22,29,27,0.03)] flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="w-9 h-9 rounded-md bg-surface-subtle text-forest-green flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">code</span>
+                  </div>
+                  <div>
+                    <h3 class="font-headline text-headline-sm text-on-surface">Texniki bacarıqlar</h3>
+                    <p class="font-body text-body-sm text-on-surface-muted">CV-dən çıxarılan 5 əsas kompetensiya</p>
+                  </div>
+                </div>
+                <span class="font-label text-label-md text-forest-green tabular-nums">85% orta</span>
+              </header>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-body text-body-md text-on-surface">Məhsul Strategiyası və Yol Xəritəsi</span>
+                    <span class="font-label text-label-md text-forest-green tabular-nums">92%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-surface-muted overflow-hidden">
+                    <div class="h-full rounded-full bg-forest-green w-[92%]"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-body text-body-md text-on-surface">Agile / Scrum İdarəetməsi</span>
+                    <span class="font-label text-label-md text-forest-green tabular-nums">90%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-surface-muted overflow-hidden">
+                    <div class="h-full rounded-full bg-forest-green w-[90%]"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-body text-body-md text-on-surface">SQL və Məhsul Analitikası</span>
+                    <span class="font-label text-label-md text-forest-green tabular-nums">85%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-surface-muted overflow-hidden">
+                    <div class="h-full rounded-full bg-forest-green w-[85%]"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-body text-body-md text-on-surface">A/B Testləşdirmə və Eksperimentlər</span>
+                    <span class="font-label text-label-md text-forest-green tabular-nums">82%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-surface-muted overflow-hidden">
+                    <div class="h-full rounded-full bg-forest-green w-[82%]"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-body text-body-md text-on-surface">Figma və Prototipləşdirmə</span>
+                    <span class="font-label text-label-md text-gold-text tabular-nums">76%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-surface-muted overflow-hidden">
+                    <div class="h-full rounded-full bg-gold-accent w-[76%]"></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Yumşaq bacarıqlar -->
+            <article class="lg:col-span-6 h-full bg-surface border border-outline-subtle rounded-lg p-gutter-lg shadow-[0_1px_2px_rgba(22,29,27,0.04),0_6px_20px_-4px_rgba(22,29,27,0.03)] flex flex-col justify-between gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="w-9 h-9 rounded-md bg-gold-container text-on-gold-container flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">diversity_3</span>
+                  </div>
+                  <div>
+                    <h3 class="font-headline text-headline-sm text-on-surface">Yumşaq bacarıqlar</h3>
+                    <p class="font-body text-body-sm text-on-surface-muted">Liderlik və komanda göstəriciləri</p>
+                  </div>
+                </div>
+                <span class="font-label text-label-md text-gold-text tabular-nums">87% orta</span>
+              </header>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="p-gutter-md rounded-md bg-surface-page flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <span class="font-title text-title-md text-on-surface">Strateji Ünsiyyət</span>
+                    <span class="font-label text-label-md text-forest-green tabular-nums">91%</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-surface-muted overflow-hidden">
+                    <div class="h-full rounded-full bg-forest-green w-[91%]"></div>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-muted">Rəhbərlik və texniki komanda arasında aydın körpü.</p>
+                </div>
+
+                <div class="p-gutter-md rounded-md bg-surface-page flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <span class="font-title text-title-md text-on-surface">Liderlik</span>
+                    <span class="font-label text-label-md text-forest-green tabular-nums">88%</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-surface-muted overflow-hidden">
+                    <div class="h-full rounded-full bg-forest-green w-[88%]"></div>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-muted">12 nəfərlik kross-funksional heyətin koordinasiyası.</p>
+                </div>
+
+                <div class="p-gutter-md rounded-md bg-surface-page flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <span class="font-title text-title-md text-on-surface">Problem Həlli</span>
+                    <span class="font-label text-label-md text-forest-green tabular-nums">86%</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-surface-muted overflow-hidden">
+                    <div class="h-full rounded-full bg-forest-green w-[86%]"></div>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-muted">Mürəkkəb ödəniş axınlarında sürətli qərarvermə.</p>
+                </div>
+
+                <div class="p-gutter-md rounded-md bg-surface-page flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <span class="font-title text-title-md text-on-surface">Təqdimat Bacarığı</span>
+                    <span class="font-label text-label-md text-gold-text tabular-nums">84%</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-surface-muted overflow-hidden">
+                    <div class="h-full rounded-full bg-gold-accent w-[84%]"></div>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-muted">Məhsul vizyonunun investorlara təqdimatı.</p>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- Profile Details Row: Təhsil, İş təcrübəsi, Dil bilikləri, Layihələr və sertifikatlar -->
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+
+            <!-- Təhsil -->
+            <article class="h-full bg-surface border border-outline-subtle rounded-lg p-gutter-lg shadow-[0_1px_2px_rgba(22,29,27,0.04),0_6px_20px_-4px_rgba(22,29,27,0.03)] flex flex-col gap-gutter-md">
+              <header class="flex items-center gap-gutter-sm">
+                <div class="w-9 h-9 rounded-md bg-surface-subtle text-forest-green flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-on-surface">Təhsil</h3>
+              </header>
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="p-3 rounded-md bg-surface-page">
+                  <p class="font-title text-title-md text-on-surface">Bakı Mühəndislik Universiteti</p>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Sənaye Mühəndisliyi • Bakalavr</p>
+                  <p class="font-label text-label-sm text-forest-green tabular-nums mt-1.5">2016 – 2020 • Fərqlənmə</p>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted">Təhsil göstəricisi hədəf məhsul idarəetməsi rolları ilə yüksək səviyyədə uyğunlaşır.</p>
+              </div>
+            </article>
+
+            <!-- İş təcrübəsi -->
+            <article class="h-full bg-surface border border-outline-subtle rounded-lg p-gutter-lg shadow-[0_1px_2px_rgba(22,29,27,0.04),0_6px_20px_-4px_rgba(22,29,27,0.03)] flex flex-col gap-gutter-md">
+              <header class="flex items-center gap-gutter-sm">
+                <div class="w-9 h-9 rounded-md bg-surface-subtle text-forest-green flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">business_center</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-on-surface">İş təcrübəsi</h3>
+              </header>
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="p-3 rounded-md bg-surface-page">
+                  <p class="font-title text-title-md text-on-surface">Azərpoçt Rəqəmsal</p>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Məhsul Meneceri • 2022–2026</p>
+                </div>
+                <div class="p-3 rounded-md bg-surface-page">
+                  <p class="font-title text-title-md text-on-surface">BakuTech Solutions</p>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Məhsul Analitiki • 2020–2022</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Dil bilikləri -->
+            <article class="h-full bg-surface border border-outline-subtle rounded-lg p-gutter-lg shadow-[0_1px_2px_rgba(22,29,27,0.04),0_6px_20px_-4px_rgba(22,29,27,0.03)] flex flex-col gap-gutter-md">
+              <header class="flex items-center gap-gutter-sm">
+                <div class="w-9 h-9 rounded-md bg-gold-container text-on-gold-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">translate</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-on-surface">Dil bilikləri</h3>
+              </header>
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="p-2.5 rounded bg-surface-page flex items-center justify-between">
+                  <span class="font-body text-body-md text-on-surface">Azərbaycan dili</span>
+                  <span class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">Ana dili (C2)</span>
+                </div>
+                <div class="p-2.5 rounded bg-surface-page flex items-center justify-between">
+                  <span class="font-body text-body-md text-on-surface">İngilis dili</span>
+                  <span class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">İrəli (C1)</span>
+                </div>
+                <div class="p-2.5 rounded bg-surface-page flex items-center justify-between">
+                  <span class="font-body text-body-md text-on-surface">Rus dili</span>
+                  <span class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-gold-container text-on-gold-container">Orta-yuxarı (B2)</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Layihələr və sertifikatlar -->
+            <article class="h-full bg-surface border border-outline-subtle rounded-lg p-gutter-lg shadow-[0_1px_2px_rgba(22,29,27,0.04),0_6px_20px_-4px_rgba(22,29,27,0.03)] flex flex-col gap-gutter-md">
+              <header class="flex items-center gap-gutter-sm">
+                <div class="w-9 h-9 rounded-md bg-surface-subtle text-forest-green flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">workspace_premium</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-on-surface">Layihələr və sertifikatlar</h3>
+              </header>
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="p-2.5 rounded bg-surface-page">
+                  <p class="font-title text-title-md text-on-surface">Mobil Ödəniş Ekosistemi</p>
+                  <p class="font-body text-body-sm text-forest-green tabular-nums mt-0.5">Aktiv istifadəçi +28%</p>
+                </div>
+                <div class="p-2.5 rounded bg-surface-page">
+                  <p class="font-title text-title-md text-on-surface">Product School Sertifikatı</p>
+                  <p class="font-body text-body-sm text-on-surface-muted tabular-nums mt-0.5">2024 • Məhsul İdarəetməsi</p>
+                </div>
+                <div class="p-2.5 rounded bg-surface-page">
+                  <p class="font-title text-title-md text-on-surface">Google Data Analytics</p>
+                  <p class="font-body text-body-sm text-on-surface-muted tabular-nums mt-0.5">2023 • Peşəkar Sertifikat</p>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- Strengths and Weaknesses: Two Separate Sections -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+
+            <!-- Güclü tərəflərin -->
+            <section aria-label="Güclü tərəflərin" class="h-full bg-surface border border-outline-subtle rounded-lg p-gutter-lg shadow-[0_1px_2px_rgba(22,29,27,0.04),0_6px_20px_-4px_rgba(22,29,27,0.03)] flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="w-9 h-9 rounded-md bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">thumb_up</span>
+                  </div>
+                  <h2 class="font-headline text-headline-sm text-on-surface">Güclü tərəflərin</h2>
+                </div>
+                <span class="font-label text-label-sm text-forest-green">3 əsas üstünlük</span>
+              </header>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="p-gutter-md rounded-md bg-surface-subtle/50 flex items-start gap-3">
+                  <span class="material-symbols-outlined text-[20px] text-forest-green mt-0.5 shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                  <div>
+                    <p class="font-title text-title-md text-on-surface">Fintex və rəqəmsal məhsul təcrübəsi aydın ifadə edilib</p>
+                    <p class="font-body text-body-sm text-on-surface-muted mt-0.5">5+ illik ardıcıl karyera artımı və mobil ödəniş məhsulundakı +28% böyümə göstəricisi işəgötürənlər üçün güclü sübutdur.</p>
+                  </div>
+                </div>
+
+                <div class="p-gutter-md rounded-md bg-surface-subtle/50 flex items-start gap-3">
+                  <span class="material-symbols-outlined text-[20px] text-forest-green mt-0.5 shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                  <div>
+                    <p class="font-title text-title-md text-on-surface">Texniki analitika və idarəetmə balansı güclüdür</p>
+                    <p class="font-body text-body-sm text-on-surface-muted mt-0.5">SQL, A/B test və Scrum metodologiyalarının birlikdə təqdimatı sizi Baş Məhsul Meneceri rollarında fərqləndirir.</p>
+                  </div>
+                </div>
+
+                <div class="p-gutter-md rounded-md bg-surface-subtle/50 flex items-start gap-3">
+                  <span class="material-symbols-outlined text-[20px] text-forest-green mt-0.5 shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                  <div>
+                    <p class="font-title text-title-md text-on-surface">ATS sistemləri üçün təmiz və oxunaqlı struktur</p>
+                    <p class="font-body text-body-sm text-on-surface-muted mt-0.5">91% ATS uyğunluğu ilə CV-niz avtomatik filtrlərdən itkisiz keçir.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Təkmilləşdirməli olduğun sahələr -->
+            <section aria-label="Təkmilləşdirməli olduğun sahələr" class="h-full bg-surface border border-outline-subtle rounded-lg p-gutter-lg shadow-[0_1px_2px_rgba(22,29,27,0.04),0_6px_20px_-4px_rgba(22,29,27,0.03)] flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="w-9 h-9 rounded-md bg-gold-container text-on-gold-container flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lightbulb</span>
+                  </div>
+                  <h2 class="font-headline text-headline-sm text-on-surface">Təkmilləşdirməli olduğun sahələr</h2>
+                </div>
+                <span class="font-label text-label-sm text-gold-text">3 konkret tövsiyə</span>
+              </header>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="p-gutter-md rounded-md bg-gold-container/40 flex items-start gap-3">
+                  <span class="material-symbols-outlined text-[20px] text-gold-text mt-0.5 shrink-0" aria-hidden="true">arrow_circle_up</span>
+                  <div>
+                    <p class="font-title text-title-md text-on-surface">BakuTech dövrünə rəqəmsal KPI nəticələri əlavə et</p>
+                    <p class="font-body text-body-sm text-on-surface-muted mt-0.5">“Analitika hesabatları hazırladım” əvəzinə “İstifadəçi axıcılığını 14% azaldan panel qurdum” kimi ölçülə bilən ifadə yazın.</p>
+                  </div>
+                </div>
+
+                <div class="p-gutter-md rounded-md bg-gold-container/40 flex items-start gap-3">
+                  <span class="material-symbols-outlined text-[20px] text-gold-text mt-0.5 shrink-0" aria-hidden="true">arrow_circle_up</span>
+                  <div>
+                    <p class="font-title text-title-md text-on-surface">2 strateji açar sözü əlavə et: “Unit Economics” və “Retention”</p>
+                    <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Bu terminlər Senior PM vakansiyalarında axtarış uyğunluğunu 84%-dən 94%-ə yüksəldir.</p>
+                  </div>
+                </div>
+
+                <div class="p-gutter-md rounded-md bg-gold-container/40 flex items-start gap-3">
+                  <span class="material-symbols-outlined text-[20px] text-gold-text mt-0.5 shrink-0" aria-hidden="true">arrow_circle_up</span>
+                  <div>
+                    <p class="font-title text-title-md text-on-surface">Giriş xülasəsini (Summary) 3 sətirə qədər qısalt</p>
+                    <p class="font-body text-body-sm text-on-surface-muted mt-0.5">İlk 6 saniyəlik skan zamanı əsas dəyər təklifinizin dərhal oxunması üçün yığcamlaşdırın.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+          </div>
+
+          <!-- Next Step Prominent Recommendation Card -->
+          <section aria-label="Növbəti addım" class="bg-forest-green text-on-forest-green rounded-xl p-gutter-lg md:p-gutter-xl shadow-[0_10px_30px_-5px_rgba(47,93,80,0.25)] flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs max-w-2xl">
+              <span class="self-start inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface/15 text-on-forest-green mb-1">
+                <span class="w-2 h-2 rounded-full bg-gold-accent" aria-hidden="true"></span>
+                <span class="font-label text-label-sm">Növbəti addım • Fərdi karyera səyahəti</span>
+              </span>
+              <h2 class="font-headline text-headline-lg text-on-forest-green text-balance">İndi karyera hədəfini müəyyənləşdirək.</h2>
+              <p class="font-body text-body-md text-on-forest-green/85 text-pretty">
+                CV təhlili sizin fərdi inkişaf yolunuzun yalnız başlanğıcıdır. Hədəf vəzifənizi seçin ki, süni intellekt sizin üçün xüsusi müsahibə sualları, bacarıq planı və video simulyasiyalar hazırlasın.
+              </p>
+            </div>
+
+            <div class="shrink-0">
+              <a href="career-matching.html" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3.5 rounded bg-gold-accent text-on-gold-accent font-label hover:bg-gold-container transition-colors duration-state-change shadow-sm">
+                <span class="font-label text-label-lg">Karyera hədəfimi seç</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </section>
+
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+
+
+  <script src="../config/integration.config.js"></script>
+  <script src="../assets/js/seed-data.js"></script>
+  <script src="../assets/js/store.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/integration.js"></script>
+  <script src="../assets/js/pages/cv-analyzer.js"></script>
+  <script src="../assets/js/journey.js"></script>
+</body></html>
